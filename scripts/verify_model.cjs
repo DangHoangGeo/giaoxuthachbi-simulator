@@ -443,6 +443,22 @@ for(const sign of [-1,1]) {
   const sideRay=new T.Raycaster(new T.Vector3(16.725,1.8,sign*18),new T.Vector3(0,0,-sign));
   assert(!sideRay.intersectObjects(bays.flatMap(g=>g.children).filter(o=>o.isMesh&&o.name==='Outer arcade wall with arched openings'),false).some(h=>Math.abs(h.point.z)>10),'Outer wall must leave side doorway clear');
 }
+// Indexed carving expands to the same triangle stream as the original builder,
+// including transformed normals and UVs on a mirrored part.
+{
+  const carving=sandbox.window.CHURCH_CARVING;
+  const legacy=carving.create(T), compact=carving.create(T,{indexed:true});
+  const leaf=legacy.leaf({len:.18,seg:8});
+  const mirrored=legacy.place(legacy.SC(-1,1,.8),legacy.RZ(.4),legacy.TR(.12,0,.02));
+  const parts=[[leaf,null],[leaf,mirrored]];
+  const expected=legacy.merge(parts), indexed=compact.merge(parts), expanded=indexed.toNonIndexed();
+  assert(indexed.attributes.position.count<expected.attributes.position.count,'Repeated indices retain vertex sharing in the relief');
+  for(const name of ['position','normal','uv']){
+    const a=expected.attributes[name].array,b=expanded.attributes[name].array;
+    assert.equal(b.length,a.length,'Indexed carving retains every triangle attribute');
+    assert(a.every((value,i)=>Math.abs(value-b[i])<1e-6),`Indexed carving preserves ${name} under mirroring`);
+  }
+}
 // Display buffers retain the full source triangle stream and original vertices.
 // Verify transformed position, normal and UV against the previous expanded path.
 let displayBytes=0, expandedBytes=0;
@@ -716,7 +732,8 @@ assert(bounds(corpus).min.x>niche.mouthX+.3&&bounds(cross).min.x>niche.mouthX+.3
   const carved=nodes.filter(o=>o.isMesh&&o.name==='Illustrative corpus · carved figure'),arm=nodes.find(o=>o.name==='Proposed sanctuary crucifix crossarm'),b=bounds(corpus),a=bounds(arm),f=bounds(carved[0]);
   assert.equal(carved.length,1,'one carved corpus');
   assert(!nodes.some(o=>/^Illustrative corpus (head|torso|upper arm|forearm|hand|upper leg|lower leg)$/.test(o.name)),'jointed proxy parts removed');
-  assert(carved[0].geometry.attributes.position.count/3>20000,'corpus is modelled in the round');
+  const figureGeometry=carved[0].geometry;
+  assert((figureGeometry.index?.count??figureGeometry.attributes.position.count)/3>20000,'corpus is modelled in the round');
   assert(f.max.x<=a.min.x+.012&&f.min.x>a.min.x-.45,'corpus hangs on the face of the cross, towards the nave');
   assert(f.max.z-f.min.z>1.6&&f.max.z-f.min.z<a.max.z-a.min.z&&f.max.y-f.min.y>1.9&&f.max.y-f.min.y<2.2,'corpus span and height fit the cross');
   assert(Math.abs(f.max.y-(a.min.y+a.max.y)/2)<.12&&f.min.y>bounds(cross).min.y+.3,'hands at the crossarm, feet above the base');

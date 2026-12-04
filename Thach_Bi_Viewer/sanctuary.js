@@ -172,7 +172,7 @@
     const root=new T.Group();root.name='Reference sanctuary · red lacquer and gilded relief';building.add(root);
     const tabernacle=[];
     const material=(name,color,metalness=0,roughness=.42)=>{const m=new T.MeshStandardMaterial({color,metalness,roughness});m.name=name;return m;};
-    const K=window.CHURCH_CARVING.create(T);
+    const K=window.CHURCH_CARVING.create(T,{indexed:true});
     // Polished lacquer as on the 7 October interior views: a clear coat over a faint long grain.
     const wood=new T.MeshPhysicalMaterial({color:LACQUER,roughness:.26,clearcoat:.7,clearcoatRoughness:.12,map:K.grain()});wood.name='Sanctuary · oxblood lacquer';
     const gold=material('Sanctuary · carved gilding','#c7983f',.72,.3),blue=material('Sanctuary · blue niche','#187eaf',0,.8),stone=material('Sanctuary · pale stone','#e5dbc8'),leafGold=material('Sanctuary · gilded vault boarding','#c9a045',.35,.42);
@@ -367,11 +367,6 @@
     // Each blade starts on its branch; the shared stem ties the whole panel together.
     // Sanctuary-only carving. Folded blades and their tapered midribs share the same
     // curved axis, so veins stay on the leaf instead of floating above its tip.
-    function mergeRelief(parts){
-      const identity=new T.Matrix4();
-      return window.CHURCH_BATCHES.merge(T,parts.map(([geo,matrix])=>({geo,matrix:matrix||identity})));
-    }
-
     function carvedBlade(len,wid,curl=.85,lobes=5,segments=14) {
       const blade=K.leaf({len,wid,thick:len*.085,curl,lobes,cup:.32,seg:segments});
       const vein=[];
@@ -385,7 +380,7 @@
         const a=curl*Math.pow(t,2.5),ridge=len*.085*(1-.55*t);
         vein.push([0,y-Math.sin(a)*ridge,z+Math.cos(a)*ridge]);
       }
-      return mergeRelief([[blade,null],[K.stem(vein,len*.018,len*.002,segments,4),null]]);
+      return K.merge([[blade,null],[K.stem(vein,len*.018,len*.002,segments,4),null]]);
     }
 
     // A running vine with alternating curled leaves, rooted side scrolls and small
@@ -409,7 +404,7 @@
           K.place(K.RZ(angle),K.TR(p.x,p.y,p.z+.002))]);
         if(i%3===1)parts.push([bud,K.TR(p.x,p.y,p.z+.009)]);
       }
-      return mergeRelief(parts);
+      return K.merge(parts);
     }
 
     // A solid rolled ribbon gives each scroll a broad carved shoulder and
@@ -446,7 +441,7 @@
         for(let i=0;i<n;i++)pieces.push([petal,K.place(K.RX(tilt),K.RZ((i+.35*scale)/n*Math.PI*2))]);
       }
       pieces.push([new T.SphereGeometry(radius*.15,10,6),K.TR(0,0,radius*.07)]);
-      return mergeRelief(pieces);
+      return K.merge(pieces);
     }
 
     // Paired volutes carry broad overlapping fronds. This is a complete
@@ -472,26 +467,41 @@
           pieces.push([small,K.place(K.RZ(angle-side*1.45),K.TR(p.x,p.y,p.z+.009))]);
         }
       }
-      const geometry=mergeRelief(pieces);
+      const geometry=K.merge(pieces);
       scrollRepeats.set(key,geometry);return geometry;
     }
 
-    function insideReliefShape(x,y,shape){
-      const inside=polygon=>{
-        let hit=false;
-        for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
-          const a=polygon[i],b=polygon[j];
-          if((a.y>y)!==(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)hit=!hit;
+    function polygonContainment(points) {
+      // Only edges crossing the sample's horizontal strip can change its
+      // ray parity. Index them once, then do the original crossing test.
+      const strip = y => Math.floor(y * 10);
+      const strips = new Map();
+      for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+        const a = points[i], b = points[j];
+        if (a.y === b.y) continue;
+        const edge = [a, b];
+        const first = strip(Math.min(a.y, b.y)), last = strip(Math.max(a.y, b.y));
+        for (let cell = first; cell <= last; cell++) {
+          if (!strips.has(cell)) strips.set(cell, []);
+          strips.get(cell).push(edge);
+        }
+      }
+      return (x, y) => {
+        const edges = strips.get(strip(y));
+        if (!edges) return false;
+        let hit = false;
+        for (const [a, b] of edges) {
+          if ((a.y > y) !== (b.y > y) && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) hit = !hit;
         }
         return hit;
       };
-      return inside(shape.contour)&&!shape.holes.some(inside);
     }
 
     // Whole repeats are fitted to the actual supporting shape. A repeat is
     // omitted at a tight corner instead of cutting leaves across an opening.
     function reliefBand(g,shape,points,{name,face,offset,w,h,count}){
       const mask={contour:shape.getPoints(36),holes:shape.holes.map(hole=>hole.getPoints(36))};
+      const inContour=polygonContainment(mask.contour), inHoles=mask.holes.map(polygonContainment);
       const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(p.x,p.y,0)));
       const repeat=scrollRepeat(w,h),parts=[],p=new T.Vector3();
       for(let i=0;i<count;i++){
@@ -502,11 +512,11 @@
         let fits=true;
         for(let v=0;v<vertices.count;v++){
           p.fromBufferAttribute(vertices,v).applyMatrix4(matrix);
-          if(!insideReliefShape(p.x,p.y,mask)){fits=false;break;}
+          if(!inContour(p.x,p.y)||inHoles.some(inside=>inside(p.x,p.y))){fits=false;break;}
         }
         if(fits)parts.push([repeat,matrix]);
       }
-      const relief=mesh(mergeRelief(parts),gold,g,name,0,0,face);
+      const relief=mesh(K.merge(parts),gold,g,name,0,0,face);
       relief.userData={status:'CONCEPT · fitted rolled-scroll and layered foliage relief',
         engineeringApproved:false,source:'Approved sanctuary concept; owner review, 7 Nov 2026',
         repeats:parts.length,reliefMask:{contour:mask.contour.map(p=>[p.x,p.y]),holes:mask.holes.map(hole=>hole.map(p=>[p.x,p.y]))},face};
@@ -549,7 +559,7 @@
           if(i%2===0)pieces.push([bloom,K.place(K.SC(1,1,.8),K.TR(x,y,.006))]);
         }
       }
-      const relief=mesh(mergeRelief(pieces),gold,g,name+' · carved foliage',u,y0,front+.004);
+      const relief=mesh(K.merge(pieces),gold,g,name+' · carved foliage',u,y0,front+.004);
       relief.userData={status:'CONCEPT · parcel-gilt relief on lacquer; artisan, material and fixing pending',engineeringApproved:false,source:'Approved sanctuary concept; owner detail review, 7 Nov 2026; docs/sanctuary-model.md'};
       return relief;
     }
@@ -659,7 +669,7 @@
     // outer canopy, behind the separate lower reredos ground.
     const crownParts=[[K.bloom({r:.14,petals:11,rings:3,seg:7}),K.TR(0,9.20,.008)]];
     for(const e of [-1,1])crownParts.push([carvedVine([[0,9.20,0],[e*.34,9.32,0],[e*.72,9.04,0],[e*1.16,8.83,0],[e*1.31,8.99,0],[e*1.05,9.17,0],[e*.90,9.02,0]],{size:.16,count:16,mirror:e}),null]);
-    const crownScroll=mesh(mergeRelief(crownParts),gold,center,'Canopy · paired crown scroll',0,0,-.085);
+    const crownScroll=mesh(K.merge(crownParts),gold,center,'Canopy · paired crown scroll',0,0,-.085);
     crownScroll.userData={status:'CONCEPT · raised crown scroll on the existing canopy',engineeringApproved:false,source:'Approved sanctuary concept; owner detail review, 7 Nov 2026'};
 
     // Deep crucifix niche. Local v runs towards the nave: mouth at the reredos face, blue wall
@@ -705,7 +715,7 @@
       const chasedHead=outline(.095).getPoints(36).filter(p=>p.y>=N.spring-.001).map(p=>[p.x,p.y,0]);
       const chasing=[[carvedVine(chasedHead,{size:.024,count:70}),null]];
       for(const e of [-1,1])chasing.push([carvedVine([[e*(N.half+.095),N.floor+.12,0],[e*(N.half+.095),N.spring-.04,0]],{size:.024,count:28,mirror:e}),null]);
-      const chased=mesh(mergeRelief(chasing),gold,center,'Crucifix niche · chased foliage band',0,0,.245);
+      const chased=mesh(K.merge(chasing),gold,center,'Crucifix niche · chased foliage band',0,0,.245);
       chased.userData={status:'CONCEPT · shallow foliate chasing on the existing architrave',engineeringApproved:false,source:'Owner detail review, 7 Nov 2026; docs/sanctuary-model.md'};
 
       const head=outline(.15).getPoints(28).filter(p=>p.y>=N.spring+.05&&Math.abs(p.x)<=1.8).map(p=>[p.x,p.y]);
@@ -746,7 +756,7 @@
 
       // A connected, mirrored foliate spray fills the clear field above the niche.
       // It stops inside the pilasters and below the outer canopy instead of crossing them.
-      const ornament=mesh(mergeRelief([
+      const ornament=mesh(K.merge([
         [carvedVine([[-1.76,6.42,0],[-1.52,6.91,0],[-1.10,7.18,0],[-.69,7.58,0],[0,7.82,0]],{size:.22,count:13,mirror:-1}),null],
         [carvedVine([[1.76,6.42,0],[1.52,6.91,0],[1.10,7.18,0],[.69,7.58,0],[0,7.82,0]],{size:.22,count:13}),null],
         [K.bloom({r:.21,petals:11,rings:3,seg:7}),K.TR(0,7.85,.012)],
@@ -760,7 +770,7 @@
       // of leaves fills the red ground above the spray.
       const status={status:'CONCEPT · raised gilded carving on the red reredos; artisan, substrate and fixing pending',engineeringApproved:false,source:'Owner requests, 3 and 7 Nov 2026; approved sanctuary concept; docs/sanctuary-model.md'};
       for(const e of [-1,1]){
-        const scroll=mesh(mergeRelief([
+        const scroll=mesh(K.merge([
           [carvedVine([[-.42,-.08,0],[-.28,.16,0],[0,.23,0],[.28,.16,0],[.42,-.08,0]],{size:.16,count:9,mirror:e}),null],
           [K.bloom({r:.13,petals:9,rings:3,seg:6}),K.TR(0,.23,.008)]
         ]),gold,center,'Reredos · gilded spandrel scroll',e*2.45,8.02,-.085);
@@ -794,7 +804,7 @@
       lowerParts.push([new T.BoxGeometry(.008,.62,.008),K.TR(e*.29,0,0)],
         [new T.BoxGeometry(.58,.008,.008),K.TR(0,e*.31,0)]);
     }
-    const lowerCarving=mergeRelief(lowerParts);
+    const lowerCarving=K.merge(lowerParts);
     for(let u=-2.7;u<3;u+=.9){
       panel(center,u,1.72,.78,.86,.4,satin);
       mesh(lowerCarving,gold,center,'Reredos lower panel · carved lotus',u,1.72,.482);
@@ -854,7 +864,7 @@
         pieces.push([bloom,K.place(K.SC(1,1,.26),K.TR(0,y+pitch*.51,0))],
           [K.stem([[0,y+.11,0],[.034,y+.25,.005],[0,y+pitch*.51,.01]],.009,.005,6,5),null]);
       }
-      const g=mergeRelief(pieces), pos=g.attributes.position,n=g.attributes.normal;
+      const g=K.merge(pieces), pos=g.attributes.position,n=g.attributes.normal;
       const v=new T.Vector3(),facetAngle=2*Math.PI/radialSegments;
       for(let i=0;i<pos.count;i++){
         const y=pos.getY(i), fraction=(y-shaft.position.y)/height+.5;

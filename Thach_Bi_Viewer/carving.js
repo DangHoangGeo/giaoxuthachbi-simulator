@@ -4,7 +4,7 @@
    fixing or load path is implied by any of them. */
 (() => {
   window.CHURCH_CARVING = { create };
-  function create(T) {
+  function create(T, { indexed = false } = {}) {
     const V = (x, y, z) => new T.Vector3(x, y, z), M = () => new T.Matrix4();
     const TR = (x, y, z) => M().makeTranslation(x, y, z), SC = (x, y = x, z = x) => M().makeScale(x, y, z);
     const RX = a => M().makeRotationX(a), RY = a => M().makeRotationY(a), RZ = a => M().makeRotationZ(a);
@@ -15,6 +15,15 @@
 
     // One geometry from many placed parts [geometry, matrix]; mirrored parts keep their outward faces.
     function merge(parts) {
+      if (indexed) {
+        return window.CHURCH_BATCHES.merge(T, parts.map(([geo, matrix]) => ({
+          // Without source normals, still calculate them per face as in the
+          // expanded path. The ornament generators normally supply normals.
+          geo: !geo.attributes.normal && geo.index ? geo.toNonIndexed() : geo,
+          matrix,
+          flipWinding: matrix?.determinant() < 0
+        })));
+      }
       const list = [];
       let count = 0;
       for (const [source, matrix] of parts) {

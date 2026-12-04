@@ -23,6 +23,20 @@ matrix recomputation. Equipment and fan heads remain dynamic. If future code mov
 an architectural source after batching, it must explicitly update its matrices and
 rebuild the corresponding display geometry.
 
+### Sanctuary carving · 4 December 2026
+
+Sanctuary ornament keeps its indices from the original leaf, stem and sculpted
+parts through each merge. Mirrored parts reverse the triangle indices so the
+outward faces, normals and texture coordinates match the expanded version. The
+fit test for each scroll also indexes the backing contour and opening edges by
+0.10 m height strips. Each vertex uses the same crossing rule against the edges
+that can intersect its horizontal ray.
+
+From `0a199fb`, the model check went from 331,783,270 to 288,866,246 bytes of
+display geometry buffers (12.9% lower). It counted 7,441,781 triangles in 174
+architectural batches in both revisions. These figures cover positions, normals,
+UVs and indices. Sustained frame-rate improvement remains unverified. [Sanctuary model](../sanctuary-model.md#sanctuary-carving-storage--4-december-2026)
+
 ## Lighting work
 
 [light-grid.js](../../Thach_Bi_Viewer/simulator/light-grid.js) divides the display

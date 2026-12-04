@@ -48,6 +48,16 @@ Coordination review covered this document, [finish specifications](decoration-fi
 
 Desktop before/after views, rendering counts, verification scope and results are recorded in [the review handover](../review/sanctuary-gilding-2026-11-07/README.md). Earlier generated images retain their concept provenance and recorded revisions.
 
+## Sanctuary carving storage · 4 December 2026
+
+The 20 fitted bands retain complete repeats through the same masks and backing
+contours. The builder indexes the crossing edges by height to avoid retesting
+the whole contour for each vertex. Sanctuary relief, the carved corpus and the
+timber ornaments built here retain their indexed vertices through nested merges.
+The model check compares the expanded triangle attributes for mirrored parts and
+checks the original fit, carving clearances and dimensions.
+[Measured buffer sizes](simulator/performance.md#sanctuary-carving--4-december-2026)
+
 ## Centre of the sanctuary · 3 November 2026
 
 Owner request, 3 November 2026: improve the centre of the sanctuary (crucifix niche, reredos, altar), then more gold on the red, lower pilasters beside the crucifix, the altar back to stone and the two palms removed. All parts are `CONCEPT` display geometry in `sanctuary.js`; artisan, material, substrate, fixing and security are pending. Not for construction.
