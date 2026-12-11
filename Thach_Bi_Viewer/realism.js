@@ -1229,8 +1229,9 @@
     // Reset from the interior's registered values, so repeated toggles never compound.
     interior.setLighting(mode);
     window.CHURCH_INTERIOR_FINISH?.lighting(lightMode,interior);
-    // Sky light through the side windows and doors, for the display by day only.
-    window.CHURCH_SIMULATOR?.persistentLighting?.daylight?.(night?0:1);
+    const dayBounce=window.CHURCH_FACADE_GRANDEUR?.lighting(lightMode) ?? 0;
+    // Display daylight stays with the scene as the camera crosses an opening.
+    window.CHURCH_SIMULATOR?.persistentLighting?.daylight?.(night?0:1,dayBounce);
     interior.lights.forEach(light=>{light.intensity*=night?1.9:.95;});
     facadeLights.forEach((light,index)=>{light.intensity=night?(index<2?430:index===4?450:230):0;});
     renderer.shadowMap.needsUpdate=true;

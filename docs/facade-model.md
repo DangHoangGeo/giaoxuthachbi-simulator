@@ -237,6 +237,11 @@ The six E01B T12 leaves above the three entrance arches sit in the assembled wal
 
 The pinnacle crowns on the gable piers and the tower corners are redrawn as single crocketed spires (departure DX-06, owner, 20 November 2026), with the same base and apex. [Design excellence](design-excellence.md#façade-grandeur)
 
+Since 4 December 2026 the same raking sun also lights the interior through the
+modelled openings. Reflected daylight is added only to interior surfaces, so
+entering the church keeps the direction of the outdoor shadows and the veranda
+remains visibly shaded. [Continuous daylight study](interior-finish.md#continuous-daylight--4-december-2026)
+
 ## Central niche columns uncovered · 21 November 2026
 
 **In development / Đang phát triển · Not for construction / Không dùng để thi công.** Owner, 21 November 2026: the two round columns beside the Assumption statue were missing.

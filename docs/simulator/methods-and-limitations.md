@@ -39,6 +39,12 @@ Since 10 November 2026 the standard display adds contact shading, a highlight ro
 
 Listening mode uses speaker direction, propagation/DSP delays and synthesized room reverberation. Headphone output depends on playback hardware and volume. Digital output dBFS is separate from predicted acoustic dBA. Playing a STIPA sample does not perform a calibrated STIPA measurement. Listening signals are prepared in cooperative tasks with sample-for-sample parity to the original generator; stationary propagation calculations are reused without skipping fan movement, source gating or listener orientation. See the [audio performance checks](performance.md#listening-mode).
 
+Since 4 December 2026 the sun and outdoor fill stay fixed as the camera moves.
+The display shader assigns warmer reflected daylight to interior surfaces using
+the existing model-space room mask. This gain is set by eye. Calculated lux
+continues to use the simulator inputs in the table above.
+[Continuous daylight study](../interior-finish.md#continuous-daylight--4-december-2026)
+
 ## Comparing design options
 
 1. Define the agreed targets and hold the comparison scenario constant. Save/export the baseline before editing.

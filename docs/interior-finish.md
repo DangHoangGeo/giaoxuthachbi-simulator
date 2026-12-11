@@ -107,3 +107,23 @@ No simulator equipment ID, type, position, aim, load, circuit, route or control 
 ## Roof hidden · 21 November 2026
 
 With the roof hidden, the roof-lining ornament (fillets, gilded beads, lacquer roundels and rosettes) floated in the air, and the 14 side beams from the columns to the wall piers disappeared. The lining ornament now belongs to the roof assembly and hides with the lining. The side beams, with their carving and truss posts, now belong to the frame and stay visible (`interior-finish.js`, `simulator/engine.js`). Nothing moved or changed shape. [Before and after](../review/roof-off-2026-11-21/README.md)
+
+## Continuous daylight · 4 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The late-morning sun and the open-air fill now light the model from one fixed
+direction and balance from courtyard to sanctuary. Previously the sun direction,
+sky fill and environment intensity switched together when the camera crossed
+the exterior envelope. The porch now retains its shaded arcade while the nave
+receives a warmer reflected daylight term on its interior surfaces. The added
+fill uses the existing nave and wing mask and fades through the walls and roof.
+It favours vertical timber and ceiling undersides. The opening sky patches still
+give a local lift beside the doors and windows.
+
+The raking sun comes from the [20 November façade study](facade-model.md#façade-grandeur-first-pass--20-november-2026).
+The warm fill uses the display ground colour and an artistic gain of 0.48.
+The day and evening switch restores each display state. The photometric methods,
+equipment positions and electrical route inputs follow their existing project
+records. The rendered daylight gain is a visual calibration with no measured
+daylight basis. [Simulator limits](simulator/methods-and-limitations.md)

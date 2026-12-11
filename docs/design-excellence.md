@@ -40,7 +40,7 @@ The judgement below comes from the desktop captures of 19–20 November ([wall s
 | 3 | **Nave timber and ceiling to the concept:** deeper carved capitals, lotus friezes on the ties, coffered ceiling panels, carved pew ends, a composed entrance wall | Pending |
 | 4 | **Exterior depth:** stone tones and trim, deeper reveals, window tracery and glass seen from outside, real jointed plinth stone, a richer rear elevation | Plinth masonry and a first façade grandeur pass done, 20 Nov 2026 (see [stages 4 and 5](#stages-4-and-5-plinth-masonry-and-courtyard) and [façade grandeur](#façade-grandeur)); portal archivolts, skyline, tracery and rear elevation pending |
 | 5 | **Site and grounds:** tree species and canopies, courtyard paving pattern, gates and fence, garden and Marian grotto, grounds lighting | Tree canopies, granite paving and a designed courtyard done, 20 Nov 2026 (see [stages 4 and 5](#stages-4-and-5-plinth-masonry-and-courtyard)); gates, garden, grotto and grounds lighting need site and engineering information |
-| 6 | **Rendering:** baked or approximate bounce light and soft shadow for the interior | Pending: technical study first |
+| 6 | **Rendering:** baked or approximate bounce light and soft shadow for the interior | First pass, 4 December 2026. Fixed sun, opening sky light and approximate interior bounce. [Daylight study](interior-finish.md#continuous-daylight--4-december-2026) |
 | Separate | Concealment of the fans (engineering item in the central-view constraint) | Engineering hold |
 
 The owner's working preference (10 November 2026) still applies. Each stage is built in full, and the owner then reviews it visually once. Each stage ends with captures from the fixed viewpoints below and a record of changes.
