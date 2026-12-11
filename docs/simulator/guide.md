@@ -40,6 +40,11 @@ Why it felt cramped:
 2. **Invented roof members.** Diagonal braces, king posts and two sets of knee braces filled the space above the nave, but they are not on section sheet 4. The roof now shows the frame as drawn. The earlier bracing can be switched back on for comparison.
 3. **Walking speed and eye height.** Walking at 2.05 m/s (jogging pace) makes rooms feel smaller. It is now 1.4 m/s. The standing eye height is 1.60 m, which suits an average adult in Việt Nam; both are adjustable.
 
+In the desktop walk, the eye eases up or down over each riser and returns to the
+selected height on the landing. The model checks each short movement against
+the actual floor and clearances. Choosing a destination places the eye at the
+selected height immediately. [Desktop walk review](../../review/desktop-realism-2026-12-04/README.md)
+
 Real constraints remain. The columns really are about 0.6 m timber shafts on 0.84 m bases, 4.5 m apart. From the outer seats they block part of the view, as the earlier sightline study showed. They now carry the red lacquer and gilding of the sanctuary, as do the beams and roof timbers; *Settings → Structural timber tone* changes the beams and roof timbers back to natural, light or dark timber.
 
 ---

@@ -39418,9 +39418,16 @@ void main() {
         }
       return ge;
     }
-    function ve() {
-      ((O.ground = lt(O.x, O.z)),
-        a.position.set(O.x, O.ground + O.eyeHeight, O.z));
+    function ve(walkFrameSeconds) {
+      O.ground = lt(O.x, O.z);
+      const eyeY = O.ground + O.eyeHeight;
+      let viewY = eyeY;
+      if (walkFrameSeconds !== undefined && Math.abs(a.position.y - eyeY) > 0.001) {
+        // Ease the view over risers while floor and collision tests use the actual level.
+        const easedY = e.MathUtils.damp(a.position.y, eyeY, 12, walkFrameSeconds);
+        viewY = e.MathUtils.clamp(easedY, eyeY - 0.2, eyeY + 0.2);
+      }
+      a.position.set(O.x, viewY, O.z);
       let V = Math.cos(O.pitch);
       (a.up.set(0, 1, 0),
         a.lookAt(
@@ -39457,8 +39464,7 @@ void main() {
           Math.abs(lt(O.x, O.z + on) - lt(O.x, O.z)) <= 0.36 &&
           (O.z += on),
         (O.moved += Math.hypot(O.x - On, O.z - Bs)),
-        (O.blocked = Math.hypot(O.x - On, O.z - Bs) < 0.001),
-        ve());
+        (O.blocked = Math.hypot(O.x - On, O.z - Bs) < 0.001));
     }
     function Ae(V) {
       ((b = V),
@@ -39847,7 +39853,7 @@ void main() {
       if (!J) return;
       let _e = Math.min(J.targetX, O.x + J.speed * V);
       (de(_e, O.z)
-        ? ((O.x = _e), O.x > 3 && O.pitch > 0.04 && (O.pitch -= V * 0.03), ve())
+        ? ((O.x = _e), O.x > 3 && O.pitch > 0.04 && (O.pitch -= V * 0.03))
         : (Ce(), Re("Continue from here using the movement controls.")),
         J &&
           O.x >= J.targetX &&
@@ -39945,7 +39951,7 @@ void main() {
           S === "walk" &&
             ((O.yaw -= _e * 0.0032),
             (O.pitch = e.MathUtils.clamp(O.pitch + ge * 0.0032, -1.35, 1.3)),
-            ve(),
+            ve(0),
             tt()));
       }),
       n.domElement.addEventListener("pointerup", (V) => {
@@ -40152,10 +40158,20 @@ void main() {
       if (z) return;
       Z = requestAnimationFrame(St);
       if (document.hidden) { K = V; return; }
-      let _e = Math.min(0.05, Math.max(0, (V - K) / 1e3));
+      const elapsed = Math.max(0, (V - K) / 1e3);
+      const _e = Math.min(0.05, elapsed);
       if (((K = V), J?.cinema)) window.CHURCH_CINEMA.frame(_e);
-      else if (S === "walk") (Me(_e), Ie(_e), ve());
-      else if (k) {
+      else if (S === "walk") {
+        // Short collision steps preserve the walking pace through occasional slow frames.
+        const walkSeconds = Math.min(0.12, elapsed);
+        const steps = Math.max(1, Math.ceil(walkSeconds / 0.025));
+        const step = walkSeconds / steps;
+        for (let i = 0; i < steps; i++) {
+          Me(step);
+          Ie(step);
+        }
+        ve(walkSeconds);
+      } else if (k) {
         let ge = e.MathUtils.clamp((V - k.start) / k.duration, 0, 1),
           Qe = ge * ge * (3 - 2 * ge);
         (b.position.lerpVectors(k.from, k.to, Qe),
@@ -40247,7 +40263,7 @@ void main() {
         let Qe = { ...N };
         ((N.forward = V), (N.strafe = _e));
         for (let ot = 0; ot < ge; ot += 0.02) Me(Math.min(0.02, ge - ot));
-        return (Object.assign(N, Qe), Ke(), tt(), vi.walkState());
+        return (Object.assign(N, Qe), ve(), Ke(), tt(), vi.walkState());
       },
       setPresentation(V) {
         (document.body.classList.toggle("presentation", !!V), Se());

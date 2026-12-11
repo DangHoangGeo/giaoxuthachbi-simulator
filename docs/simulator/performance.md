@@ -89,6 +89,12 @@ headless Chrome on an Apple M1 Pro. Light graphics and `?finish=off` skip it, an
 failure switches it off for the session. It changes no lamp, material or analytical
 sample.
 
+On a slow Walk frame the viewer consumes up to 120 ms of elapsed time and
+checks movement in steps of at most 25 ms. The original floor, clearances and
+collision rules govern every substep. The displayed eye eases between floor
+levels. The minimap reports the actual floor. Cinematic playback retains its
+shot timing. [Desktop walk review](../../review/desktop-realism-2026-12-04/README.md)
+
 Navigation renders at the available frame rate. A stationary view renders up to
 approximately 30 fps while fans and other simulation updates remain current. Hidden
 tabs stop the main viewer work; resume resets timing. The minimap writes to the DOM
