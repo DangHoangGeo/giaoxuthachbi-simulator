@@ -161,10 +161,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         maxVariation = Math.max(maxVariation, column[90] - column[5]);
         darkestContact = Math.max(darkestContact, column[48]);
       }
-      return { visitOnly, active: stats.active, reason: stats.reason, daylight, furniture, results, plane, maxVariation, darkestContact };
+      return { visitOnly, relief: CHURCH_EXTERIOR_RELIEF.stats, active: stats.active, reason: stats.reason, daylight, furniture, results, plane, maxVariation, darkestContact };
     });
 
     assert.deepEqual(errors, []);
+    assert(result.relief.parts > 1000 && result.relief.bytes <= 13e6,
+      'Masonry contact field covers the assembled exterior within the two-channel texture budget');
     for (const state of result.daylight) assert.deepEqual(state, result.daylight[0], 'The sun and sky stay fixed across the threshold and day/evening/day');
     assert(result.visitOnly && result.active, result.reason || 'Visit-only display pass must be active');
     for (const { layout, name, clear, shade } of result.furniture) {

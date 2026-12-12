@@ -281,3 +281,28 @@ Status:
 **Change (`facade.js`).** The four blocks of the drawn central pedestal (E01B, 930 mm wide at its mouldings, 686 mm high, +15.997 to +16.683) are no longer built. `spec.aedicule.pedestal` keeps the drawn levels as the record. The niche floor step, jambs, columns, recess and arch are unchanged.
 
 Status: **departure from the drawing, USER CONFIRMED.** The figure, globe and plinth are a simulator decoration record (`D-FACADE-C`, catalogue `statueOurLadyOfGrace`), described in [outlets and façade statues](engineering/outlets-and-facade-statues.md#5-more-realistic-statues). The arch crown (+19.604) limits the top, so the halo keeps its height. The figure gains height downward, into the space the pedestal took. Support, anchorage, weight and niche-floor drainage are `ENGINEERING HOLD`.
+
+## Front and exterior stone study · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+[Exterior comparison](../review/exterior-stone-2026-12-13/README.md) ·
+[Stone and display method](decoration-finishes.md#exterior-mineral-finish-and-relief--13-december-2026) ·
+[Flute section](exterior-23102026/decoration-inventory.md#hollow-pier-flutes--13-december-2026)
+
+The E01B central rose above the triple window (23 October 2026, sheet 1,
+C49977–C49A3E) retains the twelve-foil tracery at Y +13.709352439 m.
+A slate-coloured field separates the spokes from their backing. The
+E03 rose behind the sanctuary uses the same display treatment at
++9.988500640 m. Neither treatment establishes a new opening. At ground
+level the five fixed rear window bodies now show a graded reflection
+below their existing stained heads. The wall remains closed behind them.
+The reflection is painted and does not survey or reproduce a real site.
+
+Relief shading follows the existing E01B and E02 profiles, including the
+stepped arch orders, tower capitals and lanterns. The previous portal
+colour is superseded. The three openings at the rear pier line still
+use their original jamb and head coordinates. The façade builder exposes
+the same spring elevation to the interior painter. There is no change to
+the door or sign arrangement, tower departures, roofline, fixings, survey
+status or ENG-027, ENG-036, ENG-039, ENG-040, ENG-041 and ENG-043 holds.

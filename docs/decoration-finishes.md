@@ -123,3 +123,44 @@ removed in the model. Carving depth, edge treatment, residual section, finish
 durability and safe fabrication remain open. The footprint, height, aisles,
 kneelers and both seating schedules retain their earlier dimensions.
 [Desktop study](../review/pew-and-dais-2026-12-12/README.md)
+
+## Exterior mineral finish and relief · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+[Compare three elevations](../review/exterior-stone-2026-12-13/compare.html)
+or see the [capture and test record](../review/exterior-stone-2026-12-13/README.md).
+The owner asked to concentrate on the outside walls, twin towers and front
+façade. The existing #c1beb4 continuous wall colour and #c5c1b7 mouldings
+remain the base palette. A warmer #a79070 sandstone accent picks out the
+tower ornament and recessed flutes, the niche crests, the veranda corner
+leaves and capitals, and selected rear carvings. The six portal sprays and
+their backs take a deeper #9b886b stone. Cream continues around the
+passage faces. Colours and local darkening are for the desktop display.
+
+[Exterior relief](../Thach_Bi_Viewer/exterior-relief.js) runs once after the
+arch orders are in place. It projects the static masonry triangles into a
+two-channel texture. One channel stores the local shading estimate and
+one stores the frontmost depth over an 8 m range. The front, rear, both
+sides and upper tower sides have separate rectangles. At the standard 40
+pixels per metre, eight directions sample neighbouring depths at offsets
+of 1, 3 and 8 pixels. Larger discontinuities are rejected. A short filter
+softens the stepping at curved borders. The shader checks the surface
+normal and depth before applying the shading and samples the original
+mineral map at two scales to break up broad patches of uniform plaster.
+
+This approximation favours outward faces. Deep returns, the inner faces
+between the towers and surfaces behind a projecting element can receive
+little of the new shade. No additional shadow pass runs while navigating.
+Light graphics skips the texture. Neutral drawing colours and isolated site
+layers omit the projected contact effect. It adds no design light, changes
+no simulator reflectance and provides no evidence of illuminance.
+
+[Decoration](../Thach_Bi_Viewer/decoration.js) also retains the entrance,
+ceiling and altar study from 12 December, documented in the
+[interior record](interior-finish.md#entrance-and-ceiling-finishes--13-december-2026).
+The new local artwork consists of original procedural paths and colour
+fields. No third-party artwork, network resources or measured product
+finishes were introduced. Architect and artisan review of samples in sun,
+shade and evening light is pending. The physical finish, exposure, runoff,
+support and cleaning arrangements stay open.

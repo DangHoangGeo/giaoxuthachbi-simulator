@@ -17,7 +17,7 @@
 (() => {
   'use strict';
   const spec = {
-    revision: '2026-11-18-carved-finishes',
+    revision: '2026-12-13-embroidered-linen',
     status: 'CONCEPT · display finish and ornament proxy',
     source: 'Owner appearance review 18 Nov 2026; nave concept of 9 Nov 2026 (review/interior-concept-2026-11-09)',
     bays: [['2′', '3'], ['3', '4'], ['4', '5'], ['5', '6'], ['6', '7'], ['7', '8'], ['8', '9']],
@@ -418,7 +418,7 @@
     const front = building.getObjectByName('Proposed altar front panel');
     if (front) {
       const inset=front.material.clone();
-      inset.name='Altar · honed ivory stone field'; inset.color.set('#cdbda4');
+      inset.name='Altar · honed ivory stone field'; inset.color.set('#b39a74');
       inset.roughness=.66; front.material=inset;
       palettes?.set(inset,{color:inset.color.clone(),map:inset.map,bump:inset.bumpMap});
       const b = new T.Box3().setFromObject(front), x = b.min.x - .004, cy = (b.min.y + b.max.y) / 2, h = b.max.y - b.min.y - .1, w = b.max.z - b.min.z - .1;
@@ -461,17 +461,27 @@
           g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(i,0,1,n);
         }
         const vine = t => 171 + 19 * Math.sin(t * 2 * Math.PI);
-        g.strokeStyle = '#b29356'; g.lineWidth = 2.2; g.beginPath();
+        g.strokeStyle = '#88602d'; g.lineWidth = 3; g.beginPath();
         for (let x=0; x<=n; x+=2) g.lineTo(x,vine(x/n));
         g.stroke();
         for (let i=0; i<8; i++) {
           const x=(i+.5)*n/8, y=vine(x/n), side=i%2?1:-1;
           g.save(); g.translate(x,y); g.scale(1,side);
-          g.fillStyle = '#c5aa74'; g.beginPath(); g.moveTo(0,0);
+          g.fillStyle = '#a07b39'; g.beginPath(); g.moveTo(0,0);
           g.bezierCurveTo(-1,-11,6,-19,12,-23);
           g.bezierCurveTo(14,-11,7,-3,0,0); g.fill(); g.restore();
         }
-        for (const y of [130,216,222]) { g.fillStyle='#bca16a'; g.fillRect(0,y,n,2); }
+        // Small gold-thread florets at the two turns of each vine repeat.
+        for (const x of [64,192]) {
+          g.save(); g.translate(x,171);
+          for (let i=0; i<8; i++) {
+            g.rotate(Math.PI/4); g.fillStyle='#895424';
+            g.beginPath(); g.ellipse(0,10,3.5,8,0,0,2*Math.PI); g.fill();
+            g.fillStyle='#dfb653'; g.fillRect(0,4,1.6,10);
+          }
+          g.restore();
+        }
+        for (const y of [126,132,214,222]) { g.fillStyle='#936832'; g.fillRect(0,y,n,3); }
       }, true);
       const drape = (width, height, folds) => {
         const geo = new T.PlaneGeometry(width,height,folds*8,5);

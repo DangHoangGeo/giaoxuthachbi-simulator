@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Thạch Bi · Exterior stone study</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 20px auto; width:min(94vw,1440px); background:#1f201e; color:#fff8ea; font:16px system-ui }
+  h1 { font:normal 30px Georgia,serif; margin:0 }
+  header,nav { display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:14px }
+  header p { text-align:right; margin:0; color:#eed7ad }
+  button { background:transparent; border:1px solid #767369; color:inherit; padding:7px 15px; font:inherit; cursor:pointer }
+  button[aria-pressed=true] { background:#ebd7b3; color:#231e17 }
+  label { margin-left:auto }
+  input { width:30%; accent-color:#eed7ad }
+  figure { position:relative; margin:auto; width:min(100%,(100vh - 150px)*1.6); aspect-ratio:1.6; --split:45% }
+  img { width:100%; position:absolute; inset:0 }
+  #before { clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+  figure::after { content:''; position:absolute; inset:0 auto 0 var(--split); width:2px; background:#fff9e7 }
+  span { position:absolute; bottom:10px; padding:5px 12px; background:#1f201ee0 }
+  span:first-of-type { left:10px }
+  span:last-of-type { right:10px }
+</style>
+<header>
+  <h1>Thạch Bi · Exterior stone study</h1>
+  <p>CONCEPT · In development / Đang phát triển<br>Not for construction / Không dùng để thi công</p>
+</header>
+<nav aria-label="Comparison">
+  <button data-view="centre" aria-pressed="true">Front façade</button>
+  <button data-view="tower" aria-pressed="false">Twin towers</button>
+  <button data-view="arcade" aria-pressed="false">Side arcade</button>
+  <label for="split">Before</label>
+  <input id="split" type="range" value="45" aria-label="Percentage showing the previous finish">
+  After
+</nav>
+<figure>
+  <img id="after" src="centre-day.jpg" alt="Revised central façade">
+  <img id="before" src="centre-before.jpg" alt="Previous central façade">
+  <span>Before</span><span>After</span>
+</figure>
+<script>
+  const buttons = document.querySelectorAll('button');
+  for (const button of buttons) button.onclick = () => {
+    for (const item of buttons) item.setAttribute('aria-pressed', String(button === item));
+    for (const id of ['before','after']) {
+      const image = document.getElementById(id);
+      image.src = button.dataset.view + (id === 'before' ? '-before.jpg' : '-day.jpg');
+      image.alt = button.textContent + ' · ' + id;
+    }
+  };
+  const split = document.querySelector('#split');
+  split.oninput = () => document.querySelector('figure').style.setProperty('--split',split.value+'%');
+</script>
+</html>

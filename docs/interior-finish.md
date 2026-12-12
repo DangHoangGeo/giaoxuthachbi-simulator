@@ -159,3 +159,23 @@ also grounds the stone bases of the nave and sanctuary columns.
   maps. [Timber finish and source](decoration-finishes.md#walnut-pew-panels--12-december-2026)
 
 [Desktop checks and captures](../review/pew-and-dais-2026-12-12/README.md)
+
+## Entrance and ceiling finishes · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The 12 December study now fits a lacquer-coloured border, flower heads,
+low dado and lotus frieze to the nave side of the entrance. The half-wall
+pattern uses the jamb edges, spring and crown from the three door openings
+in [facade.js](../Thach_Bi_Viewer/facade.js). The [9 November concept](../review/interior-concept-2026-11-09/README.md)
+guides the ivory and gold ceiling fields. A repeat from axes 2′ to 9 follows
+the 4.50 m bay and 0.50 m purlin pitch in the existing model. The 546
+panels keep their beads and 274 existing raised rosettes. The painted
+sprays are on the lining itself and disappear with the roof.
+
+The sanctuary keeps its pale altar. A warmer field gives the carved stone
+flowers contrast, with a darker stitched edge and eight-petal florets in
+the woven border. Highlights still wash out some thread detail in the
+evening. These are surface studies only. Furniture, equipment, routes,
+ceiling supports and the central-view hold are unchanged.
+[Desktop day and evening sheets](../review/exterior-stone-2026-12-13/README.md)

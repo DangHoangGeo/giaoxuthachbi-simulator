@@ -14,13 +14,13 @@
 (() => {
   'use strict';
   const spec = {
-    revision: '2026-11-20-facade-grandeur-2',
+    revision: '2026-12-13-stone-relief',
     status: 'CONCEPT · design excellence stage 4 · display only',
     exterior: { hemisphere: .5, fill: .1, sun: 3.5, environment: .45,
       // Late-morning sun high in the south-east (bearing 150°, elevation 40°) rakes across the east front.
       sunFrom: [-0.383, 0.643, -0.663] },
     interiorDayBounce: .48,
-    tones: { darkTrim: '#aea591', cap: '#bdb4a2', recess: '#1e1712' },
+    tones: { darkTrim: '#a79070', cap: '#bdb4a2', recess: '#1e1712' },
     archivolt: { outer: 1.80, step: .07, wall: 2.21 }
   };
   let ctx, eveningSun, daylightSun;
@@ -40,6 +40,7 @@
     tint(mat.cap, spec.tones.cap);
     if (mat.recess) mat.recess.color.set(spec.tones.recess);
     archivolts(c);
+    window.CHURCH_EXTERIOR_RELIEF?.prepare(c);
     if (c.sun) {
       const target = c.sun.target.position;
       eveningSun = c.sun.position.clone();

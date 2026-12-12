@@ -725,7 +725,7 @@
         slab('Entrance door wall arch moulding', S, ring, [EN.wall[0] - .05, EN.wall[0]], DRAWN);
         for (const e of [-1, 1]) block('Entrance door wall jamb moulding', S, [EN.wall[0] - .05, EN.wall[0]], [0, o.spring], [o.zc + e * (o.half + .06) - .06, o.zc + e * (o.half + .06) + .06]);
       }
-      spec.entrance.openings = openings.map(o => ({ z0: o.zc - o.half, z1: o.zc + o.half, y1: o.spring + o.rise }));
+      spec.entrance.openings = openings.map(o => ({ z0: o.zc - o.half, z1: o.zc + o.half, spring: o.spring, y1: o.spring + o.rise }));
       spec.entrance.moved = moved.length;
     }
 
