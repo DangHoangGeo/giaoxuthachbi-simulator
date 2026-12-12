@@ -165,6 +165,12 @@
       s.lineTo(zc - r0, y0); s.lineTo(zc - r0, yc); s.absarc(zc, yc, r0, Math.PI, 0, true); s.lineTo(zc + r0, y0);
       return s;
     };
+    const order = (name, z, spring, r0, r1, [front, back], bottom = spring) => {
+      const g = window.CHURCH_EXTERIOR_ORNAMENT.archOrder(T, {
+        radius: r0, width: r1 - r0, depth: back - front, leg: spring - bottom, steps: 40 // match the adjacent wall arcs
+      });
+      add(name, S, g, facing(back, spring, z), DRAWN + ' / ROLLED SECTION CONCEPT');
+    };
     const annulus = (zc, yc, r0, r1) => {
       const s = new T.Shape(); s.absarc(zc, yc, r1, 0, Math.PI * 2, false);
       const hole = new T.Path(); hole.absarc(zc, yc, r0, 0, Math.PI * 2, true);
@@ -362,8 +368,8 @@
       const wall = rect(-CB.half, CB.half, Y0, Y1);
       wall.holes.push(archOpening(0, A.r[2], Y0, A.y));
       slab('Central bay upper wall', W, wall, [CB.face, CB.tympanum[0]]);
-      slab('Central bay great arch moulding', S, band(0, A.y, A.r[1], A.r[2], 12.217), [2.786, CB.face]);
-      slab('Central bay great arch inner ring', S, band(0, A.y, A.r[0], A.r[1], 12.217), [3.006, CB.tympanum[0]]);
+      order('Central bay great arch moulding', 0, A.y, A.r[1], A.r[2], [2.786, CB.face], 12.217);
+      order('Central bay great arch inner ring', 0, A.y, A.r[0], A.r[1], [3.006, CB.tympanum[0]], 12.217);
       // The jambs below the springing step back to the tympanum.
       both(s => {
         block('Central bay arch jamb', W, [2.786, CB.tympanum[0]], [Y0, 12.217], s > 0 ? [A.r[0], A.r[2]] : [-A.r[2], -A.r[0]]);
@@ -440,8 +446,8 @@
       slab('Side bay upper wall', W, wall, [SB.face, SB.back]);
       hood('Side bay niche', zc, N.half, [Y0, N.spring], N.x);
       block('Side bay niche back', W, [N.x + N.half, SB.back], [Y0, N.spring + N.half], [zc - N.half, zc + N.half]);
-      slab('Side bay great arch moulding', S, band(zc, SB.arch.y, SB.arch.r[0], SB.arch.r[1], Y0), [3.686, SB.face]);
-      slab('Side bay great arch moulding', S, band(zc, SB.arch.y, SB.arch.r[1], SB.arch.r[2]), [3.85, SB.face]);
+      order('Side bay great arch moulding', zc, SB.arch.y, SB.arch.r[0], SB.arch.r[1], [3.686, SB.face], Y0);
+      order('Side bay great arch moulding', zc, SB.arch.y, SB.arch.r[1], SB.arch.r[2], [3.85, SB.face]);
       for (const e of [-1, 1]) {
         const [p, q] = [zc + e * 1.47, zc + e * 1.80].sort((m, n) => m - n);
         block('Side bay arch impost', S, [3.62, SB.face], [12.85, SB.arch.y], [p, q]);

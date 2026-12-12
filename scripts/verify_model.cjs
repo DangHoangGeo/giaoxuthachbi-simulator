@@ -998,7 +998,20 @@ assert(bounds(amboFoot).min.x-39.345>=1,'Ambo stays 1 m back from the head of th
   assert.equal(rings.length,12,'Three entrance arches carry four archivolt orders each');
   for(const r of rings){const b=bounds(r),A=r.userData.archivoltOrder;
     assert(Math.abs(b.min.x-A.front)<.002&&Math.abs(b.max.x-2.21)<.002,'Archivolt order spans from its front to the wall face');
-    near(A.front,1.80+.07*(4-A.order),'Archivolt order '+A.order+' front');}
+    near(A.front,1.80+.07*(4-A.order),'Archivolt order '+A.order+' front');
+    // Original bundle ellipses, measured through the crown rather than just
+    // the box. The rolled edge must reach the front and return into a hollow.
+    const z=(b.min.z+b.max.z)/2, crown=Math.abs(z)<1 ? 4.9+1.77 : 3.756+1.26;
+    const y=crown+[0,.1,.22,.41][A.order-1], width=[.06,.06,.105,.07][A.order-1];
+    near(b.max.y,y+width,'Unchanged portal crown');
+    const face=t=>{
+      const ray=new T.Raycaster(new T.Vector3(0,y+t*width,z),new T.Vector3(1,0,0));
+      return ray.intersectObject(r,false)[0]?.distance;
+    };
+    assert.equal(face(-.05),undefined,'No moulding in the clear opening');
+    near(face(.31),A.front,'Crown bead reaches the stepped front');
+    assert(face(.74)-face(.31)>.015,'Cove behind the bead');
+  }
 }
 // Designed courtyard and plinth rubble, design excellence stages 4-5 (20 Nov 2026): surface finishes only.
 {

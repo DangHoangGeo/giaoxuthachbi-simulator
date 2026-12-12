@@ -85,3 +85,7 @@ front, veranda and gable piers.
   The finish section, drainage, cleaning access, attachment and durability
   still need architect, artisan and engineer review. ISSUE-R06 and ENG-043
   remain open.
+
+### Front arch orders · 13 December 2026
+
+The [entrance and great arches](../facade-model.md#rolled-entrance-orders--13-december-2026) and [tower fronts](towers.md#front-arch-sections--13-december-2026) now share a rolled stone section. **CONCEPT** within the existing profiles, with no new equipment, scheduled items or finish materials.

@@ -306,3 +306,11 @@ use their original jamb and head coordinates. The façade builder exposes
 the same spring elevation to the interior painter. There is no change to
 the door or sign arrangement, tower departures, roofline, fixings, survey
 status or ENG-027, ENG-036, ENG-039, ENG-040, ENG-041 and ENG-043 holds.
+
+## Rolled entrance orders · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The [desktop comparison](../review/entrance-orders-2026-12-13/README.md) shows a bead, shallow hollow and narrow outer fillet swept round the four orders at each entrance and the two great arch bands above each bay. The original porch ellipses in `bundle.js` remain the model basis. Their centre Z, clear width, spring Y and rise above spring are (0, 3.10, 4.90, 1.77) m and (±5.48, 2.15, 3.756, 1.26) m. The 70 mm steps still run from X 1.80 towards the wall at X 2.21. The door wall remains separate at X 5.035–5.475. The upper arcs follow E01B as transcribed in `facade.js` at Y 12.677 and 12.960 m.
+
+The depth of the hollow in `exterior-ornament.js` equals the smallest of 38 mm, 31% of the radial width and 60% of the existing projection. This is a visual proposal within the model envelope. Stone selection, carving depths, weathering, bearing, drainage and fixing details remain with the architect, artisan and engineer. There is no change to door movement, lighting or the analytical model.

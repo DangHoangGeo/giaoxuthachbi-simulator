@@ -249,3 +249,9 @@ and the existing inner and rear repetitions are unchanged. The section inside
 the raised field is a **CONCEPT** for viewing at close range. The apertures,
 blade rake, cornice levels, balcony, lanterns, equipment envelopes and tower
 wall-plane departure retain their earlier status.
+
+## Front arch sections · 13 December 2026
+
+[Desktop detail](../../review/entrance-orders-2026-12-13/README.md) · [Shared section](../facade-model.md#rolled-entrance-orders--13-december-2026)
+
+The E01B radial limits, spring heights and centres in `towers.js` (arch, blind and upperFront stages 2–4, metres) are retained on both towers. The front great arches, blind arches and paired louvre heads use a roll and cove within bands at least 80 mm wide. Narrow strips remain square. This **CONCEPT** changes surface relief only. The tracery, louvres, working apertures, wall, other elevations and source holds are unchanged.

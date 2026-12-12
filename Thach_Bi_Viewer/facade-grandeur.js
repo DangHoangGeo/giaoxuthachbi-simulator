@@ -51,7 +51,7 @@
 
   // Second pass, 20 Nov 2026: stepped archivolt orders at the three entrance arches. The bundle's
   // four continuous mouldings per arch stood almost flush and inverted (inner ring forward). Their
-  // elevation outlines and the clear opening are kept; only their depth changes: the outer order
+  // elevation outlines and the clear opening are kept; the rolled profiles still step back: the outer order
   // stands forward at X 1.80 and each inner order steps 70 mm deeper, all reaching the wall face.
   function archivolts({ THREE: T, building }) {
     const A = spec.archivolt, groups = new Map(), box = new T.Box3();
@@ -61,20 +61,28 @@
       box.setFromObject(o);
       if (box.max.x > 3 || box.min.x < 1.5) return;
       const key = Math.round((box.min.z + box.max.z) / 2 * 10);
-      (groups.get(key) || groups.set(key, []).get(key)).push({ o, w: box.max.z - box.min.z, min: box.min.x, max: box.max.x });
+      (groups.get(key) || groups.set(key, []).get(key)).push({ o, w: box.max.z - box.min.z, centre: (box.min.z + box.max.z) / 2, bottom: box.min.y, top: box.max.y });
     });
     let rings = 0;
     for (const list of groups.values()) {
       list.sort((a, b) => a.w - b.w);
       list.forEach((r, i) => {
-        const front = A.outer + A.step * (list.length - 1 - i), back = A.wall, g = r.o.geometry.clone();
-        const m = r.o.matrixWorld, inv = m.clone().invert(), v = new T.Vector3(), p = g.attributes.position;
+        const front = A.outer + A.step * (list.length - 1 - i), back = A.wall;
+        // Recover the original ellipse from its two jamb feet and spring. The
+        // centre and side entrances have different spans AND different rises.
+        const m = r.o.matrixWorld, v = new T.Vector3(), p = r.o.geometry.attributes.position;
+        let spring = r.bottom, radius = r.w / 2;
         for (let k = 0; k < p.count; k++) {
           v.fromBufferAttribute(p, k).applyMatrix4(m);
-          v.x = front + (v.x - r.min) * (back - front) / Math.max(1e-6, r.max - r.min);
-          v.applyMatrix4(inv); p.setXYZ(k, v.x, v.y, v.z);
+          const offset = Math.abs(v.z - r.centre);
+          if (Math.abs(v.y - r.bottom) < 1e-5) radius = Math.min(radius, offset);
+          if (Math.abs(offset - r.w / 2) < 1e-5) spring = Math.max(spring, v.y);
         }
-        g.computeVertexNormals(); g.computeBoundingBox(); g.computeBoundingSphere();
+        const width = r.w / 2 - radius;
+        const g = window.CHURCH_EXTERIOR_ORNAMENT.archOrder(T, {
+          radius, rise: r.top - spring - width, width, leg: spring - r.bottom, depth: back - front
+        }).rotateY(-Math.PI / 2).translate(back, spring, r.centre).applyMatrix4(m.clone().invert());
+        g.computeBoundingBox(); g.computeBoundingSphere();
         r.o.geometry = g; r.o.userData.archivoltOrder = { order: i + 1, front, back, revision: spec.revision };
         rings++;
       });

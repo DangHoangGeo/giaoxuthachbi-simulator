@@ -319,5 +319,45 @@
     return { fleur, pilasterCapital, meanderGeo, spray, towerSpandrel, pinnacleCrown, flutedField, drawnPier, drawnEntablature, traced, solidOutline, spandrelRelief };
   }
 
-  window.CHURCH_EXTERIOR_ORNAMENT = { create };
+  // Sweep a closed stone section up both jambs and round the crown. Local +Z faces
+  // the street. Keep each order inside the original radial and projection limits.
+  function archOrder(T, { radius, rise = radius, width, depth, leg = 0, steps = radius > 1 ? 64 : 48 }) {
+    const cut = Math.min(.038, width * .31, depth * .6);
+    // Roll, hollow and a fine outer fillet. CONCEPT offsets in fractions of the
+    // order width and cut. The two broad returns and back have sharp arrises.
+    const face = [[0,.86],[.055,.38],[.16,.1],[.31,0],[.47,.18],
+      [.61,.8],[.74,1],[.87,.69],[.91,.18],[1,.18]]
+      .map(([t,h]) => [t * width, depth - cut * h]);
+    const inner = [0,0], outer = [width,0], pos = [], uv = [], indices = [];
+    const vertex = ([u,z], angle, drop) => {
+      const x = (radius + u) * Math.cos(angle), y = (rise + u) * Math.sin(angle) - drop;
+      pos.push(x, y, z); uv.push(x, y);
+    };
+    for (const strip of [face, [face.at(-1),outer], [outer,inner], [inner,face[0]]]) {
+      const n = strip.length, first = leg ? -1 : 0;
+      for (let i = first; i <= steps - first; i++) {
+        const angle = Math.max(0, Math.min(steps, i)) * Math.PI / steps;
+        for (const point of strip) vertex(point, angle, i < 0 || i > steps ? leg : 0);
+        if (i === first) continue;
+        for (let k = pos.length / 3 - n + 1; k < pos.length / 3; k++) {
+          indices.push(k-n-1,k-n,k-1, k-1,k-n,k);
+        }
+      }
+    }
+    const section = [inner, ...face, outer];
+    const cap = T.ShapeUtils.triangulateShape(section.map(([x,y]) => new T.Vector2(x,y)), []);
+    for (const angle of [0, Math.PI]) {
+      const base = pos.length / 3;
+      for (const point of section) vertex(point, angle, leg);
+      for (const [a,b,c] of cap) indices.push(base+a,base+(angle ? c : b),base+(angle ? b : c));
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(indices);
+    g.computeVertexNormals();
+    return g;
+  }
+
+  window.CHURCH_EXTERIOR_ORNAMENT = { create, archOrder };
 })();

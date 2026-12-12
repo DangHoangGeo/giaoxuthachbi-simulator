@@ -701,6 +701,15 @@
         sh.lineTo(cx - r0, cy - legs); sh.lineTo(cx - r0, cy); sh.absarc(cx, cy, r0, Math.PI, 0, true); sh.lineTo(cx + r0, cy - legs);
         return sh;
       };
+      // Front only. Keep the fine separator bands square so they cast a crisp
+      // shadow between the broad rolled orders. No new material or mesh bins.
+      const frontOrder = (name, material, centre, spring, radii, i, depth, back) => {
+        const radius = radii[i], width = radii[i + 1] - radius;
+        const g = width >= .08
+          ? window.CHURCH_EXTERIOR_ORNAMENT.archOrder(T, { radius, width, depth })
+          : new T.ExtrudeGeometry(ring(0, 0, radius, radii[i + 1]), { depth, bevelEnabled: false, curveSegments: 48 });
+        add(name, material, g, place(RY(-Math.PI / 2), TR(back, spring, Z(centre))), DRAWN + ' / ORDER SECTIONS CONCEPT');
+      };
       const archHole = (cx, half, y0, spring) => { const p = new T.Path(); p.moveTo(cx - half, y0); p.absarc(cx, spring, half, Math.PI, 0, true); p.lineTo(cx + half, y0); p.lineTo(cx - half, y0); return p; };
       // Owner, 3 Nov 2026: a false door in a blind arch, made to read like the main timber doors (frame,
       // two leaves with three raised and carved panels each, a timber fan in the arched head) while
@@ -955,11 +964,11 @@
         uslab('wall with paired louvre apertures', W, face, xf, xb);
         // All radial boundaries are source arcs; only relief depths are illustrative.
         for (let i = 0; i < U.great.rings.length - 1; i++)
-          uslab('great arch ring', i % 2 ? W : S, ring(cg, U.great.y, U.great.rings[i], U.great.rings[i + 1]), xf - .10 - .045 * i, xf + .01); // stepped orders, 45 mm each (was 12 mm)
+          frontOrder(label + 'great arch ring', i % 2 ? W : S, cg, U.great.y, U.great.rings, i, .11 + .045 * i, xf + .01);
         const centres = WI.centres.map(c => c - spec.centre);
         for (const u of centres)
           for (let i = 0; i < WI.rings.length - 1; i++)
-            uslab('paired louvre archivolt', S, ring(u, WI.spring, WI.rings[i], WI.rings[i + 1]), xf - .13 - .045 * i, xf + .01);
+            frontOrder(label + 'paired louvre archivolt', S, u, WI.spring, WI.rings, i, .14 + .045 * i, xf + .01);
         // The louvres sit at the back of the wall so the opening reads as a deep reveal (20 Nov 2026).
         belfry({
           box: (name, m, us, vs, [d0, d1], status) => block(label + name, m, [xf - d1, xf - d0], vs, us, status),
@@ -1065,9 +1074,9 @@
           place(SC(e*s,1,1),RY(-Math.PI/2),TR(wallFace-.025,0,zc)),CARVED);
       }
       // Archivolt: three rings, the outer one proud.
-      for (let i = 0; i < A.rings.length - 1; i++) slab(i ? 'Tower front archivolt' : 'Tower front archivolt inner ring', i % 2 ? W : S, 'front', ring(0, A.spring, A.rings[i], A.rings[i + 1], 0), 0, .1 + i * .01, DRAWN, 48);
+      for (let i = 0; i < A.rings.length - 1; i++) frontOrder(i ? 'Tower front archivolt' : 'Tower front archivolt inner ring', i % 2 ? W : S, 0, A.spring, A.rings, i, .1 + i * .01, -spec.wall);
       // Blind arch: its archivolt, then a recessed panel (the wall stays closed behind it).
-      for (let i = 0; i < B.rings.length - 1; i++) slab('Tower blind-arch archivolt', S, 'front', ring(0, B.spring, B.rings[i], B.rings[i + 1], 0), 0, .1 + i * .04, DRAWN, 48);
+      for (let i = 0; i < B.rings.length - 1; i++) frontOrder('Tower blind-arch archivolt', S, 0, B.spring, B.rings, i, .1 + i * .04, -spec.wall);
       {
         const sh = new T.Shape(); sh.moveTo(-B.r[0], .3); sh.lineTo(B.r[0], .3); sh.lineTo(B.r[0], B.spring); sh.absarc(0, B.spring, B.r[0], 0, Math.PI, false); sh.lineTo(-B.r[0], .3);
         slab('Tower blind-arch recessed panel', D, 'front', sh, 0, .015, DRAWN, 24);
