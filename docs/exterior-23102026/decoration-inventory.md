@@ -54,3 +54,34 @@ The first motif selected for detailed work is recorded in the [tower-front spand
 - Light traced tubes (sagitta ≥ 3 mm) step arcs at up to 45° instead of 30°. The chord error on their 20–60 mm arcs is 1–4 mm.
 - The side-window archivolt bands use 20 curve segments instead of 48.
 - The large single EW/E03 gable carvings use 4-sided tubes instead of 6.
+
+## Hollow pier flutes · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The [shared ornament builder](../../Thach_Bi_Viewer/exterior-ornament.js)
+now returns a curved lining in each of the three existing grooves. Looking
+across the piers, the hollow catches a narrow highlight on one side and
+falls into shade on the other. The same profile serves the towers, central
+front, veranda and gable piers.
+
+- **DRAWING SHOWN / MODEL TRANSCRIPTION** — 23 October 2026 revision, sheet 1
+  E01B, E02 and EW. See the [tower flute centres](towers.md#pier-capitals-and-flute-position),
+  the [front record](front.md) and the [side elevations](sides.md). The
+  end-arc radius remains 0.025 m. Typical centre-to-centre spacing is
+  0.110 m. Narrow gables retain their existing reduced spacing. The two
+  elevation limits of a slot and its offset from the shaft axis stay with
+  each caller. No new dimension was taken from a concept image.
+- **CONCEPT** — In the panel's local outward direction, the groove touches
+  the old bed at 0.002 m and rises 0.018 m at its edges. The field still
+  ends at 0.030 m from the support face. Ten segments across the section,
+  smooth normals and short returns at both stops add 56 triangles per groove
+  inside the existing mesh. No shaft or structural core is cut.
+- [Model checks](../../scripts/verify_model.cjs) cast rays through the three
+  slots and compare opposing normals, section depths, one rounded end and
+  the panel envelope. The central façade has 234,856 triangles, below its
+  existing 240,000 limit. The [drawing comparison](../../scripts/verify_exterior_dwg.cjs)
+  and [site checks](../../scripts/verify_construction.cjs) retain their limits.
+  The finish section, drainage, cleaning access, attachment and durability
+  still need architect, artisan and engineer review. ISSUE-R06 and ENG-043
+  remain open.

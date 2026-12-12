@@ -49,6 +49,26 @@ const dimensions=o=>bounds(o).getSize(new T.Vector3());
   assert(volume>0&&Math.abs(volume-expected)<1e-7,'Ribbon faces point outward and enclose the analytical tapered volume');
   ribbon.dispose();
 }
+// The hollow is entirely within the existing 30 mm applied field. Check
+// the actual section and smooth normals, independently of the shader.
+{
+  const K=sandbox.window.CHURCH_CARVING.create(T);
+  const ornament=sandbox.window.CHURCH_EXTERIOR_ORNAMENT.create(T,K);
+  const {bed,field}=ornament.flutedField({half:.235,y:[0,2],flutes:[.1,1.9]});
+  const material=new T.MeshBasicMaterial({side:T.DoubleSide});
+  const tray=new T.Mesh(bed,material), panel=new T.Mesh(field,material);
+  const ray=(x,y,mesh)=>new T.Raycaster(new T.Vector3(x,y,.1),new T.Vector3(0,0,-1)).intersectObject(mesh,false)[0];
+  for(const c of [-.11,0,.11]){
+    const middle=ray(c,1,tray), left=ray(c-.02,1,tray), right=ray(c+.02,1,tray);
+    near(middle.point.z,.002,'Flute reaches its bed');
+    near(left.point.z,right.point.z,'Flute section is symmetric');
+    assert(left.normal.x>.5 && right.normal.x<-.5 && left.point.z>middle.point.z+.006,'Concave sidewalls');
+    assert(!ray(c,1,panel) && !ray(c,.101,panel) && ray(c,.099,panel),'Round-ended traced slot remains open');
+    assert(ray(c,.107,tray).point.z>middle.point.z,'Flute returns at bottom stop');
+  }
+  bed.computeBoundingBox();
+  assert(bed.boundingBox.min.z>=-1e-6 && bed.boundingBox.max.z<.03,'Relief stays inside the applied panel');
+}
 // Decoration remains within the old station envelope and leaves physical data alone.
 {
   assert(sandbox.window.CHURCH_DECORATION.stats.materials>10,'Decoration finishes are applied');

@@ -81,17 +81,47 @@
       g.setIndex(indices); g.computeVertexNormals();
       return g;
     };
+    // CONCEPT hollow moulding within the existing slot. The centre touches
+    // the 2 mm bed, the lip meets the slot wall below the plaster face.
+    // The same circle parameter traces the cylindrical bowl and both stops.
+    function fluteLining(r, length, depth) {
+      const rise = Math.min(.72*r, depth-.004), half = length/2-r;
+      const positions=[], normals=[], indices=[];
+      const steps=10;
+      for (let i=0;i<=steps;i++) {
+        const a=Math.PI*(i/steps-.5), s=Math.sin(a), c=Math.cos(a);
+        for (const end of [-1,1]) {
+          positions.push(r*s, end*half, .002+rise*(1-c));
+          normals.push(-s*rise, 0, c*r);
+          positions.push(r*s, end*(half+r*c), .002+rise);
+          normals.push(-s*rise, -end*c*rise, 0);
+        }
+        if (!i) continue;
+        const j=4*(i-1);
+        indices.push(j,j+4,j+2, j+2,j+4,j+6);
+        // Skip zero-area triangles where the curved ends meet the sides.
+        if (i>1) indices.push(j+1,j+5,j, j+2,j+6,j+3);
+        if (i<steps) indices.push(j,j+5,j+4, j+3,j+6,j+7);
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+      g.normalizeNormals();
+      g.setIndex(indices);
+      return g;
+    }
     // Fluted field as E01B draws every fluted pier (2 Nov 2026 survey of its flute arcs): a raised
     // panel with three round-ended flutes, r 25 mm and 110 mm apart, cut through it. Built facing +Z
     // from the wall face (z 0) to the field face (z depth), x across the pier, y = world level.
     // Returns the field and the groove beds, so each can take its own material.
     const flutedField = ({ half, y: [y0, y1], flutes: [f0, f1], step = .11, r = .025, depth = .03 }) => {
-      const s = new T.Shape(), beds = [];
+      const s = new T.Shape(), beds = [], lining = fluteLining(r, f1-f0, depth);
       s.moveTo(-half, y0); s.lineTo(half, y0); s.lineTo(half, y1); s.lineTo(-half, y1); s.lineTo(-half, y0);
       for (const k of [-1, 0, 1]) {
         const c = k * step, h = new T.Path();
         h.moveTo(c + r, f0 + r); h.lineTo(c + r, f1 - r); h.absarc(c, f1 - r, r, 0, Math.PI, false);
         h.lineTo(c - r, f0 + r); h.absarc(c, f0 + r, r, Math.PI, Math.PI * 2, false); s.holes.push(h);
+        beds.push([lining, TR(c, (f0 + f1) / 2, 0)]);
         beds.push([new T.BoxGeometry(2 * r, f1 - f0, .002), TR(c, (f0 + f1) / 2, .001)]);
       }
       return { field: new T.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 8 }), bed: merge(beds) };

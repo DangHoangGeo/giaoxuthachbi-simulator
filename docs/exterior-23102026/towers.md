@@ -240,3 +240,12 @@ The inner, outer and rear faces now share the front's deep reveal (their louvres
 **CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.** The close-up showed floodlight bodies above the first cornice and a patchy band behind them. The band came from six superseded `Tower lower band` boxes. Each box shared the wall planes of an upper stage, so the two finishes competed at the same depth. The builder drops the boxes from stages 2–4 on both towers. The E01B sill courses, the E02 outer faces and the derived inner and rear faces keep their existing wall planes, profiles and cornice levels. Existing printed model views that depict the old strips predate this cleanup.
 
 The viewer conceals the 28 ledge light models on the two towers at +8.39, +15.84, +23.14 and +29.09 m during ordinary viewing. The evening wash still uses the same emitters. Installation remains on engineering hold. [Lighting scope and engineering access](../engineering/hidden-fittings.md#tower-ledge-display--22-november-2026) · [Desktop review](../../review/tower-ledges-2026-11-22/README.md)
+
+### Curved flute beds · 13 December 2026
+
+The [shared hollow profile](decoration-inventory.md#hollow-pier-flutes--13-december-2026)
+applies to both towers at all four stages. The E01B and E02 flute offsets above
+and the existing inner and rear repetitions are unchanged. The section inside
+the raised field is a **CONCEPT** for viewing at close range. The apertures,
+blade rake, cornice levels, balcony, lanterns, equipment envelopes and tower
+wall-plane departure retain their earlier status.
