@@ -362,6 +362,24 @@ for(const layout of [2,4]){
     for(const pew of added){const box=bounds(pew);assert(box.min.x>start&&box.max.x<end,'Added rows must be inside the requested bay');}
   }
   for(const pew of pews){
+    const ends=pew.children.filter(o=>o.name==='Shaped pew end');
+    assert.equal(ends.length,2);
+    for(const end of ends){
+      assert.equal(end.material.name,'Pews · lotus panel in walnut');
+      const side=Math.sign(end.position.z),{uv,position,normal}=end.geometry.attributes;
+      let face=0;
+      for(let i=0;i<uv.count;i++){
+        if(normal.getZ(i)*side>.99){
+          near(uv.getX(i)*1.1-.05,position.getY(i),'Pew relief height');
+          near((.5-uv.getY(i))*.7,position.getX(i),'Pew relief width');
+          face++;
+        } else assert(uv.getY(i)<.09,'Inside and edges keep plain grain');
+      }
+      assert(face>0);
+    }
+    const crosses=pew.children.filter(o=>o.name.startsWith('Small pew end cross'));
+    assert.equal(crosses.length,4);
+    assert(crosses.every(o=>o.material===sandbox.window.model.interior.materials.brass),'Both cross members use satin brass');
     const box=bounds(pew);
     for(const column of columnParts)assert(!box.intersectsBox(bounds(column)),'Pews must clear columns/bases');
     for(const aisle of data.seatingStudy.crossAisles){

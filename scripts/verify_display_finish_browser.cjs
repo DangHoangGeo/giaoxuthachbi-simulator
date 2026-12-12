@@ -66,6 +66,24 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         return values;
       };
 
+      // Look straight down from below the seats, avoiding the supports.
+      // A change of layout must leave no contact behind on the empty aisle.
+      const furniture = [];
+      for (const layout of [4, 2, 4]) {
+        CHURCH_PLANNING.setLayout(layout);
+        for (const [name, x, y, z] of [
+          ['short', 8.75, .012, 6.60], ['long', 8.75, .028, 4.45],
+          ['aisle', 8.75, .028, 0], ['altar', 43.61, .8, 0]
+        ]) {
+          church.camera.position.set(x, y + .34, z);
+          church.camera.lookAt(x, y, z);
+          church.camera.updateMatrixWorld(true);
+          settings.contactStrength = 0;
+          const clear = readLuma(strength, 3);
+          settings.contactStrength = 1;
+          furniture.push({ layout, name, clear, shade: readLuma(strength, 3) });
+        }
+      }
       const results = [];
       const frontDirection = new T.Vector3(-1, -.15, -.22).normalize();
       const samples = [
@@ -143,12 +161,17 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
         maxVariation = Math.max(maxVariation, column[90] - column[5]);
         darkestContact = Math.max(darkestContact, column[48]);
       }
-      return { visitOnly, active: stats.active, reason: stats.reason, daylight, results, plane, maxVariation, darkestContact };
+      return { visitOnly, active: stats.active, reason: stats.reason, daylight, furniture, results, plane, maxVariation, darkestContact };
     });
 
     assert.deepEqual(errors, []);
     for (const state of result.daylight) assert.deepEqual(state, result.daylight[0], 'The sun and sky stay fixed across the threshold and day/evening/day');
     assert(result.visitOnly && result.active, result.reason || 'Visit-only display pass must be active');
+    for (const { layout, name, clear, shade } of result.furniture) {
+      const occupied = name === 'altar' || name === (layout === 4 ? 'short' : 'long');
+      assert(occupied ? clear - shade >= 6 : Math.abs(clear - shade) <= 1,
+        `Contact shade on ${name} for ${layout} blocks: ${clear} to ${shade}`);
+    }
     for (const { mode, name, readings } of result.results) {
       const differences = readings.map(({ shaded, reference }) => reference - shaded);
       if (name === 'beside the central moulding') {

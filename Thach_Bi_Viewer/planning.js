@@ -71,20 +71,87 @@
       }
     }
     applyPewColours(interior.materials);
+    window.CHURCH_DISPLAY_FINISH?.prepareContacts(building);
     interior.setSeatingLayout = setLayout;
     interior.seatingState = state;
     data.seatingStudy = {status:'Concept layouts; not approved occupancy',layouts:[2,4],selected:4,longBenchLengthM:4.65,longBenchCentreZ:3.625,additions,crossAisles,note:'The entrance-end row at X 6.49 m is removed in both layouts at the owner’s request. One added row remains in bay 2–3, two in 4–5 and one in 8–9. Proposed door-bay crossings are 1.20 m. Kneeler clearance requires a mock-up.'};
     setLayout(4);
   }
+  // Register a carved walnut panel to the outside of each shaped end. X and
+  // Y below are local millimetres in the existing profile, with Y up. This is
+  // colour and shallow relief only. The two brass pieces remain actual meshes.
+  function endPanel(g, size, channel) {
+    const height = channel === 'height';
+    g.save();
+    g.setTransform(0, size / 700, size / 1100, 0, size / 22, size / 2);
+    g.lineJoin = g.lineCap = 'round';
+    const stroke = (path, width, colour, level) => {
+      g.strokeStyle = height ? level : colour;
+      g.lineWidth = width;
+      g.stroke(path);
+    };
+    function bead(path, w) {
+      stroke(path, w + 6, '#321908', '#383838');
+      stroke(path, w, '#99613a', '#a9a9a9');
+      stroke(path, w * .48, '#be8851', '#dedede');
+    }
+
+    // Outer bead follows the shoulder, curving around the original cross.
+    const rim = new Path2D('M-277 105 L-277 900 Q-277 980 -172 980 Q-71 980 -68 866 L-48 500 Q-47 451 18 463 L213 506 Q278 519 277 387 L277 105 Z');
+    bead(rim, 9);
+    const panel = new Path2D('M-248 170 Q-210 170 -210 132 H210 Q210 170 248 170 V395 Q207 395 203 436 Q0 399 -203 436 Q-207 395 -248 395 Z');
+    g.fillStyle = height ? '#606060' : 'rgba(37,12,4,.32)';
+    g.fill(panel);
+    bead(panel, 12);
+
+    // A lotus with a pair of returning tendrils recalls the gilt nave timber,
+    // in quieter, burnished wood here below the cross.
+    const petal = new Path2D('M0 0 C-29 29 -24 62 0 104 C24 62 29 29 0 0 Z');
+    const scroll = new Path2D('M0 205 C62 187 81 197 118 248 C160 308 208 261 197 230 C189 209 162 216 166 236 Q170 247 177 237');
+    const leaf = new Path2D('M98 223 C141 190 139 147 202 188 Q167 180 154 207 Q142 231 98 223 Z');
+    for (const side of [-1, 1]) {
+      g.save(); g.scale(side, 1);
+      bead(scroll, 6); bead(leaf, 5);
+      g.restore();
+    }
+    g.translate(0, 226);
+    for (const angle of [-1.19, 1.19, -.62, .62, 0]) {
+      g.save(); g.rotate(angle);
+      g.scale(1, 1.37 - .38 * Math.abs(angle));
+      g.fillStyle = height ? '#a0a0a0' : '#995a32';
+      g.fill(petal);
+      bead(petal, 5);
+      stroke(new Path2D('M0 15 Q-6 46 0 77'), 4, '#603617', '#626262');
+      g.restore();
+    }
+    g.restore();
+  }
+
+  function panelUV(part) {
+    const { normal, position, uv } = part.geometry.attributes;
+    const side = Math.sign(part.position.z);
+    for (let i = 0; i < uv.count; i++) {
+      const x = position.getX(i), y = position.getY(i);
+      if (normal.getZ(i) * side > .99) uv.setXY(i, (y + .05) / 1.1, .5 - x / .7);
+      // Use the undecorated margin on the back and narrow edges of the board.
+      else uv.setXY(i, (y + .05) / 1.1, .045 - x * .11);
+    }
+  }
+
   function applyPewColours({ wood, woodInset }) {
     const { stainedTimber: stain, paintTimber } = window.CHURCH_REALISM;
     const body = stain(wood, 'Pews · walnut-brown timber', 'pews', '#9b887a', .60);
+    const end = stain(wood, 'Pews · lotus panel in walnut', 'pews', '#ad9783', .54, endPanel);
+    end.bumpScale = .003;
     const seat = stain(wood, 'Pews · warm walnut seat and handrail', 'pews', '#a28e81', .59);
     const base = stain(woodInset, 'Pews · shaded walnut supports', 'pews', '#8d7e72', .64);
     for (const group of Object.values(groups)) group.traverse(part => {
       if (!part.isMesh) return;
       const phase = part.parent.position.x * .23 + part.parent.position.z * .31 + part.position.y * .53;
-      if (part.material === wood) paintTimber(part, /^(Pew seat|Rounded-profile back rail)$/.test(part.name) ? seat : body, phase);
+      if (part.name === 'Shaped pew end') {
+        paintTimber(part, end);
+        panelUV(part);
+      } else if (part.material === wood) paintTimber(part, /^(Pew seat|Rounded-profile back rail)$/.test(part.name) ? seat : body, phase);
       if (part.material === woodInset) paintTimber(part, base, phase);
     });
   }
@@ -99,6 +166,7 @@
   function setLayout(value) {
     if (![2,4].includes(Number(value))) throw new Error('Choose two or four seating blocks.');
     mode = Number(value);
+    window.CHURCH_DISPLAY_FINISH?.setSeating(mode);
     for (const layout of [2,4]) {
       groups[layout].visible = layout===mode;
       groups[layout].userData.active = layout===mode;

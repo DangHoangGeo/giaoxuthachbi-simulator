@@ -16,6 +16,7 @@
   const query = new URLSearchParams(location.search);
   const settings = {
     enabled: query.get('graphics') !== 'light' && query.get('finish') !== 'off',
+    contactStrength: 1,
     radius: 0.18,       // metres: keep shading local to the join
     strength: 0.75,     // 0 = none
     floor: 0.72,        // darkest multiplier a crease can reach
@@ -38,6 +39,72 @@
   let colour, half, blurA, blurB, glowA, glowB, quad, quadScene, quadCamera, aoMaterial, blurMaterial, brightMaterial, glowMaterial, outMaterial;
   const size = { x: 0, y: 0 };
   const stats = { active: false, width: 0, height: 0, frames: 0, reason: '' };
+
+  // Bake broad contact shade once, from the source meshes before batching.
+  // Red = four seating blocks, green = two. The fixed furniture uses both.
+  // Two channels avoid rebuilding a texture or redrawing the model on a switch.
+  let contacts, longPews = false;
+  function prepareContacts(building) {
+    if (!renderer || !settings.enabled) return;
+    const scale = 40, width = 48 * scale, height = 16 * scale;
+    const bytes = new Uint8Array(width * height * 2);
+    // Peak, penumbra width in metres, and fraction of shade near a solid foot.
+    // These are artistic weights. Suspended seats have only the broad lobe.
+    const solid = [.44, .72, .42], leg = [.46, .26, .56], seat = [.30, .54, 0];
+    const profiles = new Map([
+      ['Pew foot', leg], ['Proposed intermediate pew support', leg],
+      ['Pew seat', seat], ['Kneeler base', [.33, .32, 0]],
+      ['Column base +0.600', solid], ['Carved stone column base on the dais', solid],
+      ['Proposed altar foot', solid], ['Proposed ambo foot', solid],
+      ['Proposed tabernacle pedestal', solid], ['Reredos cornice', solid],
+      ['Chair leg', leg], ['Proposed sanctuary chair seat', seat],
+      ['Proposed credence table top', seat], ['Sanctuary lamp brass stand', leg],
+      ['Proposed stone planter', [.44, .37, .48]]
+    ]);
+    const counts = { fixed: 0, 2: 0, 4: 0 };
+    const box = new T.Box3();
+    building.traverse(part => {
+      const profile = profiles.get(part.name);
+      if (!part.isMesh || !profile) return;
+      // Long pews and added rows have just been reparented. Box3 updates
+      // the mesh but needs its ancestors in the new layout's coordinates.
+      part.updateWorldMatrix(true, false);
+      box.setFromObject(part);
+      const { min, max } = box;
+      const layout = part.parent.userData.seatingLayout;
+      // Limit the study to the nave and upper dais. Exclude elevated planters
+      // and the upper mouldings that share a name with a floor-level member.
+      if (layout == null && !(part.name === 'Column base +0.600' ||
+          (min.x > 38 && Math.abs(min.y - .8) < .05) || profile === seat)) return;
+      counts[layout || 'fixed']++;
+      const [peak, reach, tight] = profile;
+      const x0 = Math.max(0, Math.floor((min.x - 4 - reach) * scale));
+      const x1 = Math.min(width, Math.ceil((max.x - 4 + reach) * scale));
+      const z0 = Math.max(0, Math.floor((min.z + 8 - reach) * scale));
+      const z1 = Math.min(height, Math.ceil((max.z + 8 + reach) * scale));
+      for (let iz = z0; iz < z1; iz++) for (let ix = x0; ix < x1; ix++) {
+        const x = 4 + (ix + .5) / scale, z = -8 + (iz + .5) / scale;
+        const dx = Math.max(0, min.x - x, x - max.x), dz = Math.max(0, min.z - z, z - max.z);
+        const d2 = part.name === 'Proposed stone planter'
+          ? Math.max(0, Math.hypot(x - (min.x + max.x) / 2, z - (min.z + max.z) / 2) - (max.x - min.x) / 2) ** 2
+          : dx * dx + dz * dz;
+        const shade = peak * ((1 - tight) * Math.exp(-5 * d2 / (reach * reach)) + tight * Math.exp(-240 * d2));
+        const i = (iz * width + ix) * 2;
+        // Combine overlapping seats and feet with diminishing returns.
+        for (let c = 0; c < 2; c++) {
+          if (layout && layout !== (c ? 2 : 4)) continue;
+          bytes[i+c] = Math.round(bytes[i+c] + shade * (255 - bytes[i+c]));
+        }
+      }
+    });
+    contacts = new T.DataTexture(bytes, width, height, T.RGFormat, T.UnsignedByteType);
+    contacts.name = 'Nave and dais · furniture shade';
+    contacts.generateMipmaps = true;
+    contacts.magFilter = T.LinearFilter;
+    contacts.minFilter = T.LinearMipmapLinearFilter;
+    contacts.needsUpdate = true;
+    stats.footprints = counts;
+  }
 
   const VERT = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
   const VIEW = `
@@ -142,6 +209,20 @@
     varying vec2 vUv; uniform sampler2D tColor, tAO, tGlow;
     uniform float uStrength, uFloor, uKnee, uRange, uShadeOnly, uGlow, uHaze, uHazeHalf;
     uniform vec3 uHazeColour;
+    uniform sampler2D tContacts, tDepth;
+    uniform vec2 uContactWeights;
+    uniform mat4 uClipToWorld;
+    float furnitureShade() {
+      if (dot(uContactWeights, vec2(1.0)) == 0.0) return 1.0;
+      float depth = texture2D(tDepth, vUv).x;
+      vec4 world = uClipToWorld * vec4(vec3(vUv, depth) * 2.0 - 1.0, 1.0);
+      vec3 p = world.xyz / world.w;
+      vec2 uv = (p.xz - vec2(4.0, -8.0)) / vec2(48.0, 16.0);
+      vec2 occlusion = texture2D(tContacts, uv).rg;
+      // Include the inlays at +0.012 to +0.034 and the upper dais at +0.800.
+      float dy = abs(p.y - (p.x < 38.0 ? .023 : .8));
+      return 1.0 - min(.68, dot(occlusion, uContactWeights)) * (1.0 - smoothstep(.016, .055, dy));
+    }
     void main() {
       vec3 c = texture2D(tColor, vUv).rgb;
       // Roll bright surfaces off by luminance, keeping their hue.
@@ -158,6 +239,7 @@
       #include <tonemapping_fragment>
       // Shade after the tone curve, so a crease reads as well on bright stone as on dark timber.
       float shade = max(uFloor, 1.0 - uStrength * (1.0 - texture2D(tAO, vUv).x));
+      shade *= furnitureShade();
       gl_FragColor.rgb = uShadeOnly > 0.5 ? vec3(shade) : gl_FragColor.rgb * shade;
       #include <colorspace_fragment>
       // Half a display step of noise hides banding on smooth plaster.
@@ -187,6 +269,8 @@
     brightMaterial = pass(BRIGHT_FRAG, { tColor: { value: colour.texture }, uTexel: { value: new T.Vector2() }, uThreshold: { value: 1 } });
     glowMaterial = pass(GLOW_FRAG, { tGlow: { value: null }, uStep: { value: new T.Vector2() } });
     outMaterial = pass(OUT_FRAG, {
+      tContacts: { value: contacts || null }, tDepth: { value: colour.depthTexture },
+      uContactWeights: { value: new T.Vector2() }, uClipToWorld: { value: new T.Matrix4() },
       tColor: { value: colour.texture }, tAO: { value: blurB.texture }, tGlow: { value: glowB.texture }, uGlow: { value: 0 }, uHaze: { value: 0 }, uHazeHalf: { value: 50 }, uHazeColour: { value: new T.Vector3() },
       uStrength: { value: 1 }, uFloor: { value: 0 }, uKnee: { value: 1 }, uRange: { value: 1 }, uShadeOnly: { value: 0 }
     }, true);
@@ -253,6 +337,9 @@
         draw(glowMaterial, glowB);
       }
       const out = outMaterial.uniforms;
+      const strength = contacts && !window.CHURCH_CONSTRUCTION?.state().open ? settings.contactStrength : 0;
+      out.uContactWeights.value.set(longPews ? 0 : strength, longPews ? strength : 0);
+      out.uClipToWorld.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
       out.uGlow.value = settings.glow[mode];
       out.uHaze.value = settings.haze[mode]; out.uHazeHalf.value = settings.hazeHalf;
       out.uHazeColour.value.fromArray(settings.hazeColour[mode]);
@@ -286,7 +373,8 @@
     return true;
   }
   window.CHURCH_DISPLAY_FINISH = {
-    attach, settings, stats,
+    attach, settings, stats, prepareContacts,
+    setSeating: blocks => { longPews = blocks === 2; },
     lighting: value => { mode = value === 'evening' ? 'evening' : 'day'; },
     setEnabled: value => { settings.enabled = !!value; return settings.enabled; }
   };

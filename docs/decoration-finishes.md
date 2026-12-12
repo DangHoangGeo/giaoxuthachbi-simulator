@@ -99,3 +99,27 @@ The owner chose pale yellow cream for interior walls and mineral-finished nave s
 The 20 C/G pedestals have a square foot, shallow stepped mouldings and one small six-petal rosette facing each side. The profile fits inside the previous 0.84 m square model footprint. Each foot meets the veranda paving at −0.320 m and rises through nave floor level to +0.600 m. The 12 smaller feet beside the six doorways use the plain moulding and meet the same paving. The base-top dimension is **DRAWING SHOWN**, from nave finished floor to the top of the side column base, printed section sheet 4, S021. The profile and relief are **CONCEPT** interpretations of the exterior E02/EW pedestal. Substrate, fixings, moisture detailing and final finish samples remain for design review. [Dimension register, Dimensions!A326](layout_design/Thach_Bi_Church_Dimensions.xlsx) · [Side elevation and porch geometry](exterior-23102026/sides.md)
 
 The review image uses the desktop visit-only model by day. The left view looks from the veranda to axis 5/C. The right looks up the same passage. The review session masked the artwork under publication hold H8. The model check measures each foot against the veranda paving mesh, verifies its top and checks the paint on the walls and overhead plaster. Equipment layout, control, route and register fields retain their existing values. [Publication record](open-source/publication-checklist.md)
+
+## Walnut pew panels · 12 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The two ends of each pew carry a burnished bead following the existing
+shoulder. A five-petal lotus and two returning scrolls echo the nave timber
+in a quieter walnut finish. Both members of the small cross retain the
+original satin brass. The previous exterior trim rule had recoloured the
+horizontal member on the earliest short pews.
+
+The original paths in [planning.js](../Thach_Bi_Viewer/planning.js) are
+drawn over the existing [CC0 grain](../Thach_Bi_Viewer/references/materials/provenance.json)
+by [realism.js](../Thach_Bi_Viewer/realism.js). They use the local profile of
+“Shaped pew end” in the bundled pew builder. Only the outward faces receive
+the panel. The backs and edges use a strip of plain grain. The same procedure
+produces the standard 768 × 768 and reduced 384 × 384 colour and height maps.
+The neutral finish removes both maps.
+
+This is a display proposal for parish and woodworker review. No timber was
+removed in the model. Carving depth, edge treatment, residual section, finish
+durability and safe fabrication remain open. The footprint, height, aisles,
+kneelers and both seating schedules retain their earlier dimensions.
+[Desktop study](../review/pew-and-dais-2026-12-12/README.md)

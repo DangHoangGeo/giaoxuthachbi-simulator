@@ -37,6 +37,18 @@ display geometry buffers (12.9% lower). It counted 7,441,781 triangles in 174
 architectural batches in both revisions. These figures cover positions, normals,
 UVs and indices. Sustained frame-rate improvement remains unverified. [Sanctuary model](../sanctuary-model.md#sanctuary-carving-storage--4-december-2026)
 
+### Furniture finish · 12 December 2026
+
+The [pew and dais study](../../review/pew-and-dais-2026-12-12/README.md)
+keeps the 7,441,781 architectural triangles and 288,866,246 geometry bytes.
+The model check now counts 175 batches. The new walnut panel material
+shares one pair of 768 × 768 colour and relief maps across the pews
+(384 × 384 in light graphics). Standard graphics also use one 1920 × 640
+two-channel 8-bit contact map covering X 4–52 m and Z −8 to +8 m. Its base
+data occupies 2,457,600 bytes before mipmaps. The existing final display
+pass reads depth and this map without another render of the church.
+Geometry accounting excludes textures and render targets.
+
 ## Lighting work
 
 [light-grid.js](../../Thach_Bi_Viewer/simulator/light-grid.js) divides the display

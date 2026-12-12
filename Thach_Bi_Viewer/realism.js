@@ -869,7 +869,7 @@
     const nodes=[];building.traverse(o=>{if(o.isMesh)nodes.push(o);});
     // Warm plaster window reveals, bronze rosettes, richer door-leaf panels.
     for(const o of nodes) {
-      if(/rosette ring|rosette ray|cap rib|cross support|cross arm|cross shaft/i.test(o.name))o.material=mat.darkTrim;
+      if(o.name!=='Small pew end cross arm' && /rosette ring|rosette ray|cap rib|cross support|cross arm|cross shaft/i.test(o.name))o.material=mat.darkTrim;
       if(o.name==='Schematic bell louver'){o.material=mat.wood;o.rotation.x=.18;}
       if(/Open side door leaf|Open entrance door leaf|Door leaf panel/.test(o.name)&&o.geometry.type==='BoxGeometry') {
         const {width:w,height:h,depth:d}=o.geometry.parameters;
@@ -1082,9 +1082,10 @@
 
   // Keep the material and texture handles stable through load, batching and
   // neutral/reference switches. The embedded photos work offline on file://.
-  function timberMaps(grain) {
+  function timberMaps(grain, detail) {
     const { THREE: T, renderer, woodGrain } = context;
-    if (woodGrain.has(grain)) return woodGrain.get(grain);
+    const cacheKey = detail || grain;
+    if (woodGrain.has(cacheKey)) return woodGrain.get(cacheKey);
     const entry = window.CHURCH_WOOD_GRAIN_TEXTURES?.[grain];
     if (!entry || typeof window.Image !== 'function') return {};
     const light = new URLSearchParams(location.search).get('graphics') === 'light';
@@ -1094,7 +1095,7 @@
       const g = canvas.getContext('2d');
       g.fillStyle = fallback; g.fillRect(0, 0, canvas.width, canvas.height);
       const map = new T.CanvasTexture(canvas);
-      map.name = `Photographic timber · ${grain} ${key}`;
+      map.name = `Photographic timber · ${grain} ${key}${detail ? " · panel" : ""}`;
       map.colorSpace = space;
       map.wrapS = map.wrapT = T.RepeatWrapping;
       map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
@@ -1110,6 +1111,7 @@
         }
         g.drawImage(image, 0, 0, canvas.width, canvas.height);
         g.globalAlpha = 1;
+        detail?.(g, canvas.width, key);
         map.needsUpdate = true;
         window.CHURCH_PERFORMANCE?.invalidate();
       };
@@ -1121,15 +1123,15 @@
       map: texture('colour', T.SRGBColorSpace, grain === 'pews' ? '#a88972' : '#735140'),
       bumpMap: texture('height', T.NoColorSpace, '#808080')
     };
-    woodGrain.set(grain, maps);
+    woodGrain.set(cacheKey, maps);
     return maps;
   }
 
-  function stainedTimber(source, name, grain, color, roughness) {
+  function stainedTimber(source, name, grain, color, roughness, detail) {
     const material = source.clone();
     material.name = name;
     material.color.set(color);
-    Object.assign(material, timberMaps(grain), { roughness, bumpScale: .00022, envMapIntensity: .30 });
+    Object.assign(material, timberMaps(grain, detail), { roughness, bumpScale: .00022, envMapIntensity: .30 });
     context.palettes.set(material, { color: material.color.clone(), map: material.map, bump: material.bumpMap });
     return material;
   }

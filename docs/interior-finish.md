@@ -127,3 +127,35 @@ The day and evening switch restores each display state. The photometric methods,
 equipment positions and electrical route inputs follow their existing project
 records. The rendered daylight gain is a visual calibration with no measured
 daylight basis. [Simulator limits](simulator/methods-and-limitations.md)
+
+## Furniture shadows and walnut pews · 12 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+At standing and seated eye heights, the pale paving previously stayed almost
+as bright under the pews as in the aisle. The standard desktop finish now
+adds a soft shadow under the seats, kneelers and sanctuary furniture. It
+also grounds the stone bases of the nave and sanctuary columns.
+
+- After both seating layouts are built, [planning.js](../Thach_Bi_Viewer/planning.js)
+  asks [display-finish.js](../Thach_Bi_Viewer/display-finish.js) to read the
+  current world bounds of the selected parts. Their X/Z footprints use
+  rectangles, with circles for the dais planters. The upper dais uses the
+  +0.800 m platform in [sanctuary.js](../Thach_Bi_Viewer/sanctuary.js).
+- At distance *d* metres outside each footprint, the display combines a broad
+  falloff exp(−5d²/reach²) with a tighter exp(−240d²) at solid feet. The
+  reach varies from 0.26 to 0.72 m. Seats use only the broad term. Overlaps
+  multiply the remaining light fraction, with maximum darkening capped at
+  68% for this pass. All weights are visual choices.
+- The viewer projects this texture onto visible points near the paving and
+  dais levels using the existing camera depth. The two seating layouts have
+  separate channels. The effect is off in Site view, orthographic views,
+  light graphics and when the display pass is disabled. Objects close to
+  the floor can pick up some shade. The study covers selected fixed objects
+  and both pew layouts. It omits moveable simulator items and does not trace
+  individual lamps or alter the lighting calculation.
+- Each outward pew end has a walnut bead around the brass cross and a
+  recessed lotus panel below. The relief is drawn into the colour and height
+  maps. [Timber finish and source](decoration-finishes.md#walnut-pew-panels--12-december-2026)
+
+[Desktop checks and captures](../review/pew-and-dais-2026-12-12/README.md)
