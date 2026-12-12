@@ -8,7 +8,7 @@ try {
   model.scene.updateMatrixWorld(true);
   const nodes=[]; model.building.traverse(o=>{if(o.isMesh)nodes.push(o);});
   const named = name => {const found=nodes.filter(o=>o.name===name);assert.equal(found.length,1,name);return found[0];};
-  const shafts={wing:named('Wing lower pilaster shaft'), rear:named('Rear lower pilaster shaft')};
+  const shafts={wing:named('Wing lower pier · EW shaft'), rear:named('Rear lower pier · EW shaft')};
   assert.equal(model.building.getObjectByName('Roofline ornament — CAD file 23 Oct 2026').userData.stats.removedLegacyLower,32,'only the eight legacy lower pilasters are replaced');
   const source=JSON.parse(fs.readFileSync(path.join(root,'docs/exterior-23102026/lower-pilaster-witnesses.json'),'utf8'));
   for(const [handle,expected] of [['DAC697',3.59],['DAC682',4.26],['D969DF',7.025012],['D969C5',7.695012],['D967B5',10.239012],['D967A0',10.909012]]) {

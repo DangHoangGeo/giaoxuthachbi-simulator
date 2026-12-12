@@ -176,3 +176,21 @@ Chủ đầu tư yêu cầu cho đầu nhà phía cung thánh: phần vàng dư�
 - **Tiếp giáp trong mô hình:** mặt đặc nối tới cạnh trụ và lấn 20 mm vào gờ dốc; các ô cong giữa chóp vẫn hở. Nền công-xôn khám lấn 20 mm vào trụ khám. Hai cung EW `DAB6C3` và `DAB6C4` nằm rời tấm nền và không có nét tương ứng trên E03, nên chỉ bỏ ở đầu hồi sau. Độ dày, mối tiếp giáp và gắn kết vẫn là **CONCEPT / ENGINEERING HOLD**.
 
 Đối chiếu DXF theo handle và kiểm tra mặt đặc bằng tia trên cả hai phía. Kiểm tra desktop trực diện, xiên từ hai phía và vào buổi tối. Mái và các dải EW ở hai cánh giữ hình học hiện có; thiết bị, hướng chiếu, tuyến điện và sổ khối lượng lấy cùng dữ liệu như trước. Ảnh hoặc bản PDF có hình đầu hồi cũ vẫn là ảnh của lượt trước. [Ảnh kiểm tra](../../review/rear-gable-2026-11-22/README.md)
+
+## Lower pier verification · 13 December 2026
+
+The [lower pier check](../../scripts/verify_lower_pilasters.cjs) on
+`0a199fb` stopped at the old shaft name. It now looks up the two EW
+shaft batches in [roofline.js](../../Thach_Bi_Viewer/roofline.js). The
+E03 cleanup already removed twelve of the 32 legacy pieces before the
+counter ran. Counting before detachment and removing the union once
+restores the original 32-piece assertion. No mesh is added or moved by
+this accounting change.
+
+The existing comparison checks the four wing corners and the two outer
+pairs of rear piers. It found all eight shaft faces and no intersections
+between the existing test boxes and 399 fixture envelopes or 435 route
+centrelines. These are limited model checks. They exclude the separate
+rear D/E pair, cable thickness, brackets, working space and installation
+access. The architect and engineers still need to review the actual
+profiles, foundations and clearances.

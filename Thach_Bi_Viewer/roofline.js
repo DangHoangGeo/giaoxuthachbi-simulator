@@ -144,7 +144,6 @@
     const rearArch = (m, b) => /^(Opening infill|Schematic joinery mullion|Joinery rail|Window sill|Schematic arch moulding)$/.test(m.name)
       || /^(Schematic round profile|Column base|Capital)$/.test(m.name) && (b.max.y < 3.2 || Math.abs(Math.abs((b.min.z + b.max.z) / 2) - 2.5) < .1);
     rearGroup?.traverse(m => { if (m.isMesh && m.name !== 'Ornate opposite-end gable' && (rearOld.test(m.name) || rearArch(m, box3.setFromObject(m)) || box3.min.y > 7.55)) remove.push(m); });
-    remove.forEach(o => o.removeFromParent());
     sideGroups.forEach(g => g.removeFromParent());
 
     // Replace only the eight legacy lower pilasters at the two wing ends and
@@ -161,7 +160,9 @@
       const rear = Math.abs(centre.x - 53.32) < .09 && [7.36, 10.414].some(z => Math.abs(Math.abs(centre.z) - z) < .02);
       if (wing || rear) legacyLower.push(o);
     });
-    legacyLower.forEach(o => o.removeFromParent());
+    // Count while the E03 shafts, plinths and base caps are still attached.
+    // Twelve of the 32 pieces also belong to rearOld. Remove each only once.
+    for (const o of new Set([...remove, ...legacyLower])) o.removeFromParent();
 
     const root = new T.Group();
     root.name = 'Roofline ornament — CAD file 23 Oct 2026';
