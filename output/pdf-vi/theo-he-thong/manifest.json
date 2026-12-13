@@ -3,8 +3,8 @@
   "language": "vi",
   "status": "Design development - not for construction",
   "basis": "Plain-language system packages split from the full set; same snapshot",
-  "gitRevision": "7e3547d9af017f8a0214c68b0ccf672bb825d83d",
-  "snapshot": "7095e7c2b63d56aea040d3491ac20b1fd94254235fed56c736d015800febc71d",
+  "gitRevision": "b1f9ea510c446725acb930b2ddef94f7446e6903",
+  "snapshot": "c747b02e21015f17d1404f5f0e2c5b5be18936eff21a3b027f688e045dbae393",
   "packages": [
     {
       "file": "01-am-thanh.pdf",
@@ -815,9 +815,10 @@
       "title": "Đèn ngoài trời: hiên, lối đi, bậc thềm",
       "circuits": [
         "L4",
-        "L5"
+        "L5",
+        "LW"
       ],
-      "pages": 10,
+      "pages": 12,
       "equipment": [
         "L119",
         "L120",
@@ -855,6 +856,14 @@
         "L193",
         "L194",
         "L195",
+        "L-WING-GABLE-B-R",
+        "L-WING-GABLE-B-F",
+        "L-WING-STATUE-B-N-1",
+        "L-WING-STATUE-B-N-2",
+        "L-WING-GABLE-H-F",
+        "L-WING-GABLE-H-R",
+        "L-WING-STATUE-H-N-1",
+        "L-WING-STATUE-H-N-2",
         "L-ARCH-B-2P-3-A",
         "L-ARCH-B-2P-3-B",
         "L-ARCH-B-3-4-A",
@@ -969,7 +978,17 @@
         "drop:LC1:L5:light:1:L192",
         "drop:LC1:L5:light:1:L193",
         "drop:LC1:L5:light:1:L194",
-        "drop:LC1:L5:light:1:L195"
+        "drop:LC1:L5:light:1:L195",
+        "trunk:LC1:LW:light:-1",
+        "drop:LC1:LW:light:-1:L-WING-GABLE-B-R",
+        "drop:LC1:LW:light:-1:L-WING-GABLE-B-F",
+        "drop:LC1:LW:light:-1:L-WING-STATUE-B-N-1",
+        "drop:LC1:LW:light:-1:L-WING-STATUE-B-N-2",
+        "trunk:LC1:LW:light:1",
+        "drop:LC1:LW:light:1:L-WING-GABLE-H-F",
+        "drop:LC1:LW:light:1:L-WING-GABLE-H-R",
+        "drop:LC1:LW:light:1:L-WING-STATUE-H-N-1",
+        "drop:LC1:LW:light:1:L-WING-STATUE-H-N-2"
       ],
       "sources": [
         "DB1",
@@ -1003,26 +1022,36 @@
         },
         {
           "page": 6,
+          "sheet": "E-032",
+          "title": "LW / Đầu hồi cánh ngang / đèn hắt và nến tượng"
+        },
+        {
+          "page": 7,
           "sheet": "DS-01",
           "title": "Danh sách thiết bị và tủ điện"
         },
         {
-          "page": 7,
+          "page": 8,
           "sheet": "DS-02",
           "title": "Danh sách thiết bị và tủ điện"
         },
         {
-          "page": 8,
+          "page": 9,
+          "sheet": "DS-03",
+          "title": "Danh sách thiết bị và tủ điện"
+        },
+        {
+          "page": 10,
           "sheet": "IM-01",
           "title": "Bảng mã ghi chú lắp đặt"
         },
         {
-          "page": 9,
+          "page": 11,
           "sheet": "RS-01",
           "title": "Bảng định vị tuyến"
         },
         {
-          "page": 10,
+          "page": 12,
           "sheet": "RS-02",
           "title": "Bảng định vị tuyến"
         }
@@ -1067,30 +1096,6 @@
         "L183",
         "L189",
         "L190",
-        "L196",
-        "L197",
-        "L198",
-        "L199",
-        "L200",
-        "L201",
-        "L202",
-        "L203",
-        "L204",
-        "L205",
-        "L206",
-        "L207",
-        "L208",
-        "L209",
-        "L210",
-        "L211",
-        "L212",
-        "L213",
-        "L214",
-        "L215",
-        "L216",
-        "L217",
-        "L218",
-        "L219",
         "L220",
         "L221",
         "L222",
@@ -1153,32 +1158,8 @@
         "drop:DB2:L6:light:1:L224",
         "drop:DB2:L6:light:1:L225",
         "trunk:EB1:L7:light:-1",
-        "drop:EB1:L7:light:-1:L196",
-        "drop:EB1:L7:light:-1:L197",
-        "drop:EB1:L7:light:-1:L198",
-        "drop:EB1:L7:light:-1:L199",
-        "drop:EB1:L7:light:-1:L200",
-        "drop:EB1:L7:light:-1:L201",
-        "drop:EB1:L7:light:-1:L202",
-        "drop:EB1:L7:light:-1:L203",
-        "drop:EB1:L7:light:-1:L204",
-        "drop:EB1:L7:light:-1:L205",
-        "drop:EB1:L7:light:-1:L206",
-        "drop:EB1:L7:light:-1:L207",
-        "drop:EB1:L7:light:-1:L219",
         "drop:EB1:L7:light:-1:L220",
         "trunk:EB1:L7:light:1",
-        "drop:EB1:L7:light:1:L208",
-        "drop:EB1:L7:light:1:L209",
-        "drop:EB1:L7:light:1:L210",
-        "drop:EB1:L7:light:1:L211",
-        "drop:EB1:L7:light:1:L212",
-        "drop:EB1:L7:light:1:L213",
-        "drop:EB1:L7:light:1:L214",
-        "drop:EB1:L7:light:1:L215",
-        "drop:EB1:L7:light:1:L216",
-        "drop:EB1:L7:light:1:L217",
-        "drop:EB1:L7:light:1:L218",
         "drop:EB1:L7:light:1:L221",
         "trunk:DB2:L10:light:-1",
         "drop:DB2:L10:light:-1:L-STATUE-C-ARCH",
@@ -1478,13 +1459,13 @@
     }
   ],
   "files": {
-    "01-am-thanh.pdf": "260af00c195a6e1097ca96dd6ea47557f743bfc23eac6d26b138f61bec892186",
-    "02-quat-va-thong-gio.pdf": "7184e098f17f749d90bb09681792868bc2b5c4b69aa22e9f89b3db70eed9cfc7",
-    "03-den-trong-nha-tho.pdf": "2b23d34aaa7fdf2948c71ebde19f5d270f16f3b0a2d8b71e7980c827c467e85c",
-    "04-den-ngoai-troi.pdf": "1be6352d1bdfe58cff8b149acf34a1e228cfdbda09e2519c2d445dc1bfb94c76",
-    "05-den-mat-tien-thap-va-le-hoi.pdf": "f7dab7d80474ca0310744386644294c2dfe7207c1d28f940e15cff9e11a1f0bb",
-    "06-den-thoat-hiem.pdf": "e43019711a8b8dc59ae415c7e48bd006f84995a42e2d64f6d19536e1c81761c0",
-    "07-o-cam-va-nguon-su-kien.pdf": "89a00d867067867b3a09a8bd7a856beca68d4b01c4ad0e39cc0dc5bfd8d0ea52",
-    "08-tu-dien-va-duong-cap.pdf": "c5e48d8868091f51de2cd6b0a7877248457cace6a7f5cdd75da26f8013a1dab2"
+    "01-am-thanh.pdf": "96cf7944e680d38821b0a78d440d5be7be8f6c34f8aec979254ce085e7220b72",
+    "02-quat-va-thong-gio.pdf": "98f85a514ca0805e72a46afb36debb1808d2f52a24ed8e38772c420e1c048ec5",
+    "03-den-trong-nha-tho.pdf": "2a7facd488c8419d1e9d1e300f05942eafdd9bc61a88b71bef394b2f04b4a045",
+    "04-den-ngoai-troi.pdf": "3b816ea69582fa09aa1729a5cf140bf8c86d6b28a17b678470660e6cb85dc91b",
+    "05-den-mat-tien-thap-va-le-hoi.pdf": "d773f0b73d38135ce76deb01e1b3e4b1feaafbfbdb3ff68e8dc37638a956a847",
+    "06-den-thoat-hiem.pdf": "8c628fb480eec7b7ffd52f5b85c63f873b42eaa228bc0b3708baab5b6a0689b5",
+    "07-o-cam-va-nguon-su-kien.pdf": "7f68e3715df5eafb494877263f75c9f696bac07b4232dee5e749b779b9270da7",
+    "08-tu-dien-va-duong-cap.pdf": "e4408807472064a925070d1fa814ae2197d2e2563f5e4da3ccc77509f1bdbc1c"
   }
 }

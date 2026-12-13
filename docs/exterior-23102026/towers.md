@@ -240,3 +240,26 @@ The inner, outer and rear faces now share the front's deep reveal (their louvres
 **CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.** The close-up showed floodlight bodies above the first cornice and a patchy band behind them. The band came from six superseded `Tower lower band` boxes. Each box shared the wall planes of an upper stage, so the two finishes competed at the same depth. The builder drops the boxes from stages 2–4 on both towers. The E01B sill courses, the E02 outer faces and the derived inner and rear faces keep their existing wall planes, profiles and cornice levels. Existing printed model views that depict the old strips predate this cleanup.
 
 The viewer conceals the 28 ledge light models on the two towers at +8.39, +15.84, +23.14 and +29.09 m during ordinary viewing. The evening wash still uses the same emitters. Installation remains on engineering hold. [Lighting scope and engineering access](../engineering/hidden-fittings.md#tower-ledge-display--22-november-2026) · [Desktop review](../../review/tower-ledges-2026-11-22/README.md)
+
+### Carved capital bands and returns · 22 November 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.** The owner's red marks show the blank outer end of one ground-storey capital and the blank return of the other under the B tower's first cornice. The drawn group was aligned to the offset flute field and placed only on selected faces. At the upper storeys, obsolete schematic pilaster caps also survived in the group that retains the cornice and could cover the new relief.
+
+- **Source.** The four `pierCapital` ARC and LINE traces in `detail-towers-profile.js` come from elevations E01B and E02 of the 23 October 2026 DWG, with the source hash, axes, and trace limits recorded above. The capital bands in the model span +7.400–7.850, +15.000–15.300, +22.350–22.650 and +28.400–28.750 m. The width is measured along each stone face between its outer edges or the wall junction on a partial return.
+- **Placement.** Each front and outer-side trace is centred over its backing, with at least 18 mm vertical edge clearance and up to 50 mm horizontal edge clearance. This display fit can change the outline's proportions and move the fleuron relative to the drawn flute centre. The matching rear, inner-side and exposed cheek panels are DERIVED repeats. The 8 mm contour relief sits partly within the backing. Attachment, relief depth and stone specification remain on engineering hold.
+- **Coordination.** The cap and shaft envelopes, flute positions, window openings, cornice ledges and emitters retain their prior geometry. The obsolete overlapping pilaster caps are removed. The change carries no equipment, line, or route revisions. The tower elevations in `output/pdf/` and `output/pdf-vi/` remain stale. [Desktop review](../../review/tower-capitals-2026-11-22/README.md)
+
+### Curved flute beds · 13 December 2026
+
+The [shared hollow profile](decoration-inventory.md#hollow-pier-flutes--13-december-2026)
+applies to both towers at all four stages. The E01B and E02 flute offsets above
+and the existing inner and rear repetitions are unchanged. The section inside
+the raised field is a **CONCEPT** for viewing at close range. The apertures,
+blade rake, cornice levels, balcony, lanterns, equipment envelopes and tower
+wall-plane departure retain their earlier status.
+
+## Front arch sections · 13 December 2026
+
+[Desktop detail](../../review/entrance-orders-2026-12-13/README.md) · [Shared section](../facade-model.md#rolled-entrance-orders--13-december-2026)
+
+The E01B radial limits, spring heights and centres in `towers.js` (arch, blind and upperFront stages 2–4, metres) are retained on both towers. The front great arches, blind arches and paired louvre heads use a roll and cove within bands at least 80 mm wide. Narrow strips remain square. This **CONCEPT** changes surface relief only. The tracery, louvres, working apertures, wall, other elevations and source holds are unchanged.

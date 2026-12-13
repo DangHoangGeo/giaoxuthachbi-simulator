@@ -165,7 +165,7 @@ for (let t = 0; t < approachEnd; t += 0.25) {
     assert(forward > 0 && Math.abs(frameY) < 0.78, `cross clear of the film bars at ${t} s`);
   }
 }
-for (const join of ['towers', 'belfry']) {
+for (const join of ['towers', 'belfry', 'rear', 'side-h', 'nave', 'altar']) {
   const t = shots.find(shot => shot.id === join).start;
   const a = film.pose(t - FRAME).eye, b = film.pose(t).eye, c = film.pose(t + FRAME).eye;
   const incoming = b.map((x, i) => (x - a[i]) / FRAME);
@@ -214,6 +214,46 @@ assert.equal(at(33), scene('altar').start);
 assert.equal(at(42), shots.find(shot => shot.chapter === 'night').start, 'Ave Maria fills the inside by day');
 assert.equal(score.events.filter(event => event.part === 'homeland' && event.time >= at(42) && event.time < scene('closing').start && event.voice === 'melody').every(event => event.level <= 0.5), true, 'quiet in the evening until the closing view');
 assert(score.events.length > 1200);
+
+// Test camera and score independently of the cue table. A musical landmark
+// is a sounding attack, not just an integer timestamp. Seeking must agree.
+assert(quickestTurn < 12, 'the full tour avoids abrupt pans');
+const arrivals = [
+  ['facade', 72, 72], ['grace', 84, 60], ['portal', 112, 76],
+  ['enter', 208, 76], ['timber', 248, 71], ['wings', 288, 81],
+  ['altar', 324, 88], ['night-towers', 388, 67], ['closing', 488, 76]
+];
+for (const [id, time, note] of arrivals) {
+  const shot = scene(id), key = shot.cue.key, { at, shift } = shot.sync;
+  assert.equal(shot.sync.time, time);
+  // Smoothstep has maximum derivative 1.5. Bound both halves so retiming
+  // never reverses direction or stalls between keys.
+  assert(1.5 * Math.abs(shift) < Math.min(at, 1 - at), id + ' monotone travel');
+  const p = film.pose(time);
+  assert.equal(p.shot, shot);
+  assert(dist(p.eye, shot.eye[key]) < (shot.walk ? .03 : 1e-6), id + ' eye on the beat');
+  assert(dist(p.look, shot.look[key]) < 1e-6 && Math.abs(p.lens - shot.lens[key]) < 1e-6, id + ' framing on the beat');
+  assert(score.events.some(e => e.voice === 'melody' && e.time === time && e.note === note), id + ' melody attack');
+  const response = score.events.filter(e => e.voice === 'response' && e.time >= time && e.time < time + 4);
+  if (shot.chapter === 'inside') assert.equal(response.length, 0);
+  else {
+    assert.equal(response[0].time, time);
+    assert(response.length >= 3 && response.every(e => pentatonic.has(e.note % 12) && Math.abs(e.pan) <= 1));
+  }
+}
+assert(Math.abs(film.pose(208).eye[0] - 5.475) < .001, 'Ave Maria enters at the inner face of the door wall');
+assert(score.events.every(e => e.voice !== 'response' || e.time < at(1) || e.time >= at(42)), 'no new flute over Ave Maria');
+assert(shots.filter(s => s.walk).length === 9);
+for (let t = 488; t < film.length; t += .25) {
+  const { eye, look, lens } = film.pose(t);
+  const [dx, dy, dz] = look.map((v, i) => v - eye[i]);
+  const pitch = Math.atan2(dy, Math.hypot(dx, dz));
+  for (const z of [-10.153, 10.153]) {
+    const ahead = ((2.45 - eye[0]) * dx + (z - eye[2]) * dz) / Math.hypot(dx, dz);
+    const y = Math.tan(Math.atan2(36.92 - eye[1], ahead) - pitch) / Math.tan(lens * Math.PI / 360);
+    assert(ahead > 0 && Math.abs(y) < .8, 'both crosses inside the closing letterbox at ' + t);
+  }
+}
 
 const bundle = read('bundle.js'), text = JSON.stringify(shots);
 

@@ -107,3 +107,75 @@ No simulator equipment ID, type, position, aim, load, circuit, route or control 
 ## Roof hidden · 21 November 2026
 
 With the roof hidden, the roof-lining ornament (fillets, gilded beads, lacquer roundels and rosettes) floated in the air, and the 14 side beams from the columns to the wall piers disappeared. The lining ornament now belongs to the roof assembly and hides with the lining. The side beams, with their carving and truss posts, now belong to the frame and stay visible (`interior-finish.js`, `simulator/engine.js`). Nothing moved or changed shape. [Before and after](../review/roof-off-2026-11-21/README.md)
+
+## Continuous daylight · 4 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The late-morning sun and the open-air fill now light the model from one fixed
+direction and balance from courtyard to sanctuary. Previously the sun direction,
+sky fill and environment intensity switched together when the camera crossed
+the exterior envelope. The porch now retains its shaded arcade while the nave
+receives a warmer reflected daylight term on its interior surfaces. The added
+fill uses the existing nave and wing mask and fades through the walls and roof.
+It favours vertical timber and ceiling undersides. The opening sky patches still
+give a local lift beside the doors and windows.
+
+The raking sun comes from the [20 November façade study](facade-model.md#façade-grandeur-first-pass--20-november-2026).
+The warm fill uses the display ground colour and an artistic gain of 0.48.
+The day and evening switch restores each display state. The photometric methods,
+equipment positions and electrical route inputs follow their existing project
+records. The rendered daylight gain is a visual calibration with no measured
+daylight basis. [Simulator limits](simulator/methods-and-limitations.md)
+
+## Furniture shadows and walnut pews · 12 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+At standing and seated eye heights, the pale paving previously stayed almost
+as bright under the pews as in the aisle. The standard desktop finish now
+adds a soft shadow under the seats, kneelers and sanctuary furniture. It
+also grounds the stone bases of the nave and sanctuary columns.
+
+- After both seating layouts are built, [planning.js](../Thach_Bi_Viewer/planning.js)
+  asks [display-finish.js](../Thach_Bi_Viewer/display-finish.js) to read the
+  current world bounds of the selected parts. Their X/Z footprints use
+  rectangles, with circles for the dais planters. The upper dais uses the
+  +0.800 m platform in [sanctuary.js](../Thach_Bi_Viewer/sanctuary.js).
+- At distance *d* metres outside each footprint, the display combines a broad
+  falloff exp(−5d²/reach²) with a tighter exp(−240d²) at solid feet. The
+  reach varies from 0.26 to 0.72 m. Seats use only the broad term. Overlaps
+  multiply the remaining light fraction, with maximum darkening capped at
+  68% for this pass. All weights are visual choices.
+- The viewer projects this texture onto visible points near the paving and
+  dais levels using the existing camera depth. The two seating layouts have
+  separate channels. The effect is off in Site view, orthographic views,
+  light graphics and when the display pass is disabled. Objects close to
+  the floor can pick up some shade. The study covers selected fixed objects
+  and both pew layouts. It omits moveable simulator items and does not trace
+  individual lamps or alter the lighting calculation.
+- Each outward pew end has a walnut bead around the brass cross and a
+  recessed lotus panel below. The relief is drawn into the colour and height
+  maps. [Timber finish and source](decoration-finishes.md#walnut-pew-panels--12-december-2026)
+
+[Desktop checks and captures](../review/pew-and-dais-2026-12-12/README.md)
+
+## Entrance and ceiling finishes · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The 12 December study now fits a lacquer-coloured border, flower heads,
+low dado and lotus frieze to the nave side of the entrance. The half-wall
+pattern uses the jamb edges, spring and crown from the three door openings
+in [facade.js](../Thach_Bi_Viewer/facade.js). The [9 November concept](../review/interior-concept-2026-11-09/README.md)
+guides the ivory and gold ceiling fields. A repeat from axes 2′ to 9 follows
+the 4.50 m bay and 0.50 m purlin pitch in the existing model. The 546
+panels keep their beads and 274 existing raised rosettes. The painted
+sprays are on the lining itself and disappear with the roof.
+
+The sanctuary keeps its pale altar. A warmer field gives the carved stone
+flowers contrast, with a darker stitched edge and eight-petal florets in
+the woven border. Highlights still wash out some thread detail in the
+evening. These are surface studies only. Furniture, equipment, routes,
+ceiling supports and the central-view hold are unchanged.
+[Desktop day and evening sheets](../review/exterior-stone-2026-12-13/README.md)

@@ -49,6 +49,26 @@ const dimensions=o=>bounds(o).getSize(new T.Vector3());
   assert(volume>0&&Math.abs(volume-expected)<1e-7,'Ribbon faces point outward and enclose the analytical tapered volume');
   ribbon.dispose();
 }
+// The hollow is entirely within the existing 30 mm applied field. Check
+// the actual section and smooth normals, independently of the shader.
+{
+  const K=sandbox.window.CHURCH_CARVING.create(T);
+  const ornament=sandbox.window.CHURCH_EXTERIOR_ORNAMENT.create(T,K);
+  const {bed,field}=ornament.flutedField({half:.235,y:[0,2],flutes:[.1,1.9]});
+  const material=new T.MeshBasicMaterial({side:T.DoubleSide});
+  const tray=new T.Mesh(bed,material), panel=new T.Mesh(field,material);
+  const ray=(x,y,mesh)=>new T.Raycaster(new T.Vector3(x,y,.1),new T.Vector3(0,0,-1)).intersectObject(mesh,false)[0];
+  for(const c of [-.11,0,.11]){
+    const middle=ray(c,1,tray), left=ray(c-.02,1,tray), right=ray(c+.02,1,tray);
+    near(middle.point.z,.002,'Flute reaches its bed');
+    near(left.point.z,right.point.z,'Flute section is symmetric');
+    assert(left.normal.x>.5 && right.normal.x<-.5 && left.point.z>middle.point.z+.006,'Concave sidewalls');
+    assert(!ray(c,1,panel) && !ray(c,.101,panel) && ray(c,.099,panel),'Round-ended traced slot remains open');
+    assert(ray(c,.107,tray).point.z>middle.point.z,'Flute returns at bottom stop');
+  }
+  bed.computeBoundingBox();
+  assert(bed.boundingBox.min.z>=-1e-6 && bed.boundingBox.max.z<.03,'Relief stays inside the applied panel');
+}
 // Decoration remains within the old station envelope and leaves physical data alone.
 {
   assert(sandbox.window.CHURCH_DECORATION.stats.materials>10,'Decoration finishes are applied');
@@ -362,6 +382,24 @@ for(const layout of [2,4]){
     for(const pew of added){const box=bounds(pew);assert(box.min.x>start&&box.max.x<end,'Added rows must be inside the requested bay');}
   }
   for(const pew of pews){
+    const ends=pew.children.filter(o=>o.name==='Shaped pew end');
+    assert.equal(ends.length,2);
+    for(const end of ends){
+      assert.equal(end.material.name,'Pews · lotus panel in walnut');
+      const side=Math.sign(end.position.z),{uv,position,normal}=end.geometry.attributes;
+      let face=0;
+      for(let i=0;i<uv.count;i++){
+        if(normal.getZ(i)*side>.99){
+          near(uv.getX(i)*1.1-.05,position.getY(i),'Pew relief height');
+          near((.5-uv.getY(i))*.7,position.getX(i),'Pew relief width');
+          face++;
+        } else assert(uv.getY(i)<.09,'Inside and edges keep plain grain');
+      }
+      assert(face>0);
+    }
+    const crosses=pew.children.filter(o=>o.name.startsWith('Small pew end cross'));
+    assert.equal(crosses.length,4);
+    assert(crosses.every(o=>o.material===sandbox.window.model.interior.materials.brass),'Both cross members use satin brass');
     const box=bounds(pew);
     for(const column of columnParts)assert(!box.intersectsBox(bounds(column)),'Pews must clear columns/bases');
     for(const aisle of data.seatingStudy.crossAisles){
@@ -442,6 +480,22 @@ assert(!hits.some(h=>h.object.name==='Source-width centre entry facade'),'Facade
 for(const sign of [-1,1]) {
   const sideRay=new T.Raycaster(new T.Vector3(16.725,1.8,sign*18),new T.Vector3(0,0,-sign));
   assert(!sideRay.intersectObjects(bays.flatMap(g=>g.children).filter(o=>o.isMesh&&o.name==='Outer arcade wall with arched openings'),false).some(h=>Math.abs(h.point.z)>10),'Outer wall must leave side doorway clear');
+}
+// Indexed carving expands to the same triangle stream as the original builder,
+// including transformed normals and UVs on a mirrored part.
+{
+  const carving=sandbox.window.CHURCH_CARVING;
+  const legacy=carving.create(T), compact=carving.create(T,{indexed:true});
+  const leaf=legacy.leaf({len:.18,seg:8});
+  const mirrored=legacy.place(legacy.SC(-1,1,.8),legacy.RZ(.4),legacy.TR(.12,0,.02));
+  const parts=[[leaf,null],[leaf,mirrored]];
+  const expected=legacy.merge(parts), indexed=compact.merge(parts), expanded=indexed.toNonIndexed();
+  assert(indexed.attributes.position.count<expected.attributes.position.count,'Repeated indices retain vertex sharing in the relief');
+  for(const name of ['position','normal','uv']){
+    const a=expected.attributes[name].array,b=expanded.attributes[name].array;
+    assert.equal(b.length,a.length,'Indexed carving retains every triangle attribute');
+    assert(a.every((value,i)=>Math.abs(value-b[i])<1e-6),`Indexed carving preserves ${name} under mirroring`);
+  }
 }
 // Display buffers retain the full source triangle stream and original vertices.
 // Verify transformed position, normal and UV against the previous expanded path.
@@ -716,7 +770,8 @@ assert(bounds(corpus).min.x>niche.mouthX+.3&&bounds(cross).min.x>niche.mouthX+.3
   const carved=nodes.filter(o=>o.isMesh&&o.name==='Illustrative corpus · carved figure'),arm=nodes.find(o=>o.name==='Proposed sanctuary crucifix crossarm'),b=bounds(corpus),a=bounds(arm),f=bounds(carved[0]);
   assert.equal(carved.length,1,'one carved corpus');
   assert(!nodes.some(o=>/^Illustrative corpus (head|torso|upper arm|forearm|hand|upper leg|lower leg)$/.test(o.name)),'jointed proxy parts removed');
-  assert(carved[0].geometry.attributes.position.count/3>20000,'corpus is modelled in the round');
+  const figureGeometry=carved[0].geometry;
+  assert((figureGeometry.index?.count??figureGeometry.attributes.position.count)/3>20000,'corpus is modelled in the round');
   assert(f.max.x<=a.min.x+.012&&f.min.x>a.min.x-.45,'corpus hangs on the face of the cross, towards the nave');
   assert(f.max.z-f.min.z>1.6&&f.max.z-f.min.z<a.max.z-a.min.z&&f.max.y-f.min.y>1.9&&f.max.y-f.min.y<2.2,'corpus span and height fit the cross');
   assert(Math.abs(f.max.y-(a.min.y+a.max.y)/2)<.12&&f.min.y>bounds(cross).min.y+.3,'hands at the crossarm, feet above the base');
@@ -943,7 +998,20 @@ assert(bounds(amboFoot).min.x-39.345>=1,'Ambo stays 1 m back from the head of th
   assert.equal(rings.length,12,'Three entrance arches carry four archivolt orders each');
   for(const r of rings){const b=bounds(r),A=r.userData.archivoltOrder;
     assert(Math.abs(b.min.x-A.front)<.002&&Math.abs(b.max.x-2.21)<.002,'Archivolt order spans from its front to the wall face');
-    near(A.front,1.80+.07*(4-A.order),'Archivolt order '+A.order+' front');}
+    near(A.front,1.80+.07*(4-A.order),'Archivolt order '+A.order+' front');
+    // Original bundle ellipses, measured through the crown rather than just
+    // the box. The rolled edge must reach the front and return into a hollow.
+    const z=(b.min.z+b.max.z)/2, crown=Math.abs(z)<1 ? 4.9+1.77 : 3.756+1.26;
+    const y=crown+[0,.1,.22,.41][A.order-1], width=[.06,.06,.105,.07][A.order-1];
+    near(b.max.y,y+width,'Unchanged portal crown');
+    const face=t=>{
+      const ray=new T.Raycaster(new T.Vector3(0,y+t*width,z),new T.Vector3(1,0,0));
+      return ray.intersectObject(r,false)[0]?.distance;
+    };
+    assert.equal(face(-.05),undefined,'No moulding in the clear opening');
+    near(face(.31),A.front,'Crown bead reaches the stepped front');
+    assert(face(.74)-face(.31)>.015,'Cove behind the bead');
+  }
 }
 // Designed courtyard and plinth rubble, design excellence stages 4-5 (20 Nov 2026): surface finishes only.
 {

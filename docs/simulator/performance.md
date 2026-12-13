@@ -23,6 +23,32 @@ matrix recomputation. Equipment and fan heads remain dynamic. If future code mov
 an architectural source after batching, it must explicitly update its matrices and
 rebuild the corresponding display geometry.
 
+### Sanctuary carving · 4 December 2026
+
+Sanctuary ornament keeps its indices from the original leaf, stem and sculpted
+parts through each merge. Mirrored parts reverse the triangle indices so the
+outward faces, normals and texture coordinates match the expanded version. The
+fit test for each scroll also indexes the backing contour and opening edges by
+0.10 m height strips. Each vertex uses the same crossing rule against the edges
+that can intersect its horizontal ray.
+
+From `0a199fb`, the model check went from 331,783,270 to 288,866,246 bytes of
+display geometry buffers (12.9% lower). It counted 7,441,781 triangles in 174
+architectural batches in both revisions. These figures cover positions, normals,
+UVs and indices. Sustained frame-rate improvement remains unverified. [Sanctuary model](../sanctuary-model.md#sanctuary-carving-storage--4-december-2026)
+
+### Furniture finish · 12 December 2026
+
+The [pew and dais study](../../review/pew-and-dais-2026-12-12/README.md)
+keeps the 7,441,781 architectural triangles and 288,866,246 geometry bytes.
+The model check now counts 175 batches. The new walnut panel material
+shares one pair of 768 × 768 colour and relief maps across the pews
+(384 × 384 in light graphics). Standard graphics also use one 1920 × 640
+two-channel 8-bit contact map covering X 4–52 m and Z −8 to +8 m. Its base
+data occupies 2,457,600 bytes before mipmaps. The existing final display
+pass reads depth and this map without another render of the church.
+Geometry accounting excludes textures and render targets.
+
 ## Lighting work
 
 [light-grid.js](../../Thach_Bi_Viewer/simulator/light-grid.js) divides the display
@@ -74,6 +100,12 @@ evening nave frame at 1600 × 900 took 146 ms without and 156 ms with the pass i
 headless Chrome on an Apple M1 Pro. Light graphics and `?finish=off` skip it, and a
 failure switches it off for the session. It changes no lamp, material or analytical
 sample.
+
+On a slow Walk frame the viewer consumes up to 120 ms of elapsed time and
+checks movement in steps of at most 25 ms. The original floor, clearances and
+collision rules govern every substep. The displayed eye eases between floor
+levels. The minimap reports the actual floor. Cinematic playback retains its
+shot timing. [Desktop walk review](../../review/desktop-realism-2026-12-04/README.md)
 
 Navigation renders at the available frame rate. A stationary view renders up to
 approximately 30 fps while fans and other simulation updates remain current. Hidden

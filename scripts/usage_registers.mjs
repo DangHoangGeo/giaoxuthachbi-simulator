@@ -111,7 +111,7 @@ Generated ${createdDate} from the category registers and their matched model sna
 ${rows.map(quantityRow).join('\n')}
 ${quantityRow(t)}
 
-Shown includes non-electrical furnishings and the five enclosures. Connected components excludes hidden alternatives and non-electrical objects. Commanded on is a saved switch state, not measured operation; it excludes enclosures but includes non-electrical objects with a model switch. Retired records retained: **${t.retiredEquipment} equipment, ${t.retiredRoutes} routes**.
+Shown includes non-electrical furnishings and all modelled enclosures. Connected components excludes hidden alternatives and non-electrical objects. Commanded on is a saved switch state, not measured operation; it excludes enclosures but includes non-electrical objects with a model switch. Retired records retained: **${t.retiredEquipment} equipment, ${t.retiredRoutes} routes**.
 
 ## Usage and energy estimate
 
@@ -122,7 +122,7 @@ Saved scene: **${layout.scene}**. Service duration **${layout.settings.serviceHo
 ${rows.map(r => `| ${r.name} | ${fixed(r.watts)} | ${fixed(r.kWhService, 3)} | ${fixed(r.kWhMonth, 2)} | ${r.circuits} |`).join('\n')}
 | **Total modeled usage** | **${fixed(t.watts)}** | **${fixed(t.kWhService, 3)}** | **${fixed(t.kWhMonth, 2)}** | Same saved configuration |
 
-Calculated by the simulator's itemWatts method, including dimming, fan speed and amplifier allowances. Passive-speaker ratings are not summed as mains watts. The five boards do not add duplicate downstream consumption; their own parasitic/control loads are not separately modeled. A zero is the model's result, not a verified zero product rating. Standby, between-service use, continuous exit-sign operation outside these service hours, other building loads and distribution losses are excluded. These totals cannot size a supply, protective device or cable. See [methods and limitations](../simulator/methods-and-limitations.md).
+Calculated by the simulator's itemWatts method, including dimming, fan speed and amplifier allowances. Passive-speaker ratings are not summed as mains watts. The enclosures do not add duplicate downstream consumption; their own parasitic/control loads are not separately modeled. A zero is the model's result, not a verified zero product rating. Standby, between-service use, continuous exit-sign operation outside these service hours, other building loads and distribution losses are excluded. These totals cannot size a supply, protective device or cable. See [methods and limitations](../simulator/methods-and-limitations.md).
 
 ## Route lengths
 

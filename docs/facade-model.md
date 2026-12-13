@@ -237,6 +237,11 @@ The six E01B T12 leaves above the three entrance arches sit in the assembled wal
 
 The pinnacle crowns on the gable piers and the tower corners are redrawn as single crocketed spires (departure DX-06, owner, 20 November 2026), with the same base and apex. [Design excellence](design-excellence.md#façade-grandeur)
 
+Since 4 December 2026 the same raking sun also lights the interior through the
+modelled openings. Reflected daylight is added only to interior surfaces, so
+entering the church keeps the direction of the outdoor shadows and the veranda
+remains visibly shaded. [Continuous daylight study](interior-finish.md#continuous-daylight--4-december-2026)
+
 ## Central niche columns uncovered · 21 November 2026
 
 **In development / Đang phát triển · Not for construction / Không dùng để thi công.** Owner, 21 November 2026: the two round columns beside the Assumption statue were missing.
@@ -276,3 +281,36 @@ Status:
 **Change (`facade.js`).** The four blocks of the drawn central pedestal (E01B, 930 mm wide at its mouldings, 686 mm high, +15.997 to +16.683) are no longer built. `spec.aedicule.pedestal` keeps the drawn levels as the record. The niche floor step, jambs, columns, recess and arch are unchanged.
 
 Status: **departure from the drawing, USER CONFIRMED.** The figure, globe and plinth are a simulator decoration record (`D-FACADE-C`, catalogue `statueOurLadyOfGrace`), described in [outlets and façade statues](engineering/outlets-and-facade-statues.md#5-more-realistic-statues). The arch crown (+19.604) limits the top, so the halo keeps its height. The figure gains height downward, into the space the pedestal took. Support, anchorage, weight and niche-floor drainage are `ENGINEERING HOLD`.
+
+## Front and exterior stone study · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+[Exterior comparison](../review/exterior-stone-2026-12-13/README.md) ·
+[Stone and display method](decoration-finishes.md#exterior-mineral-finish-and-relief--13-december-2026) ·
+[Flute section](exterior-23102026/decoration-inventory.md#hollow-pier-flutes--13-december-2026)
+
+The E01B central rose above the triple window (23 October 2026, sheet 1,
+C49977–C49A3E) retains the twelve-foil tracery at Y +13.709352439 m.
+A slate-coloured field separates the spokes from their backing. The
+E03 rose behind the sanctuary uses the same display treatment at
++9.988500640 m. Neither treatment establishes a new opening. At ground
+level the five fixed rear window bodies now show a graded reflection
+below their existing stained heads. The wall remains closed behind them.
+The reflection is painted and does not survey or reproduce a real site.
+
+Relief shading follows the existing E01B and E02 profiles, including the
+stepped arch orders, tower capitals and lanterns. The previous portal
+colour is superseded. The three openings at the rear pier line still
+use their original jamb and head coordinates. The façade builder exposes
+the same spring elevation to the interior painter. There is no change to
+the door or sign arrangement, tower departures, roofline, fixings, survey
+status or ENG-027, ENG-036, ENG-039, ENG-040, ENG-041 and ENG-043 holds.
+
+## Rolled entrance orders · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The [desktop comparison](../review/entrance-orders-2026-12-13/README.md) shows a bead, shallow hollow and narrow outer fillet swept round the four orders at each entrance and the two great arch bands above each bay. The original porch ellipses in `bundle.js` remain the model basis. Their centre Z, clear width, spring Y and rise above spring are (0, 3.10, 4.90, 1.77) m and (±5.48, 2.15, 3.756, 1.26) m. The 70 mm steps still run from X 1.80 towards the wall at X 2.21. The door wall remains separate at X 5.035–5.475. The upper arcs follow E01B as transcribed in `facade.js` at Y 12.677 and 12.960 m.
+
+The depth of the hollow in `exterior-ornament.js` equals the smallest of 38 mm, 31% of the radial width and 60% of the existing projection. This is a visual proposal within the model envelope. Stone selection, carving depths, weathering, bearing, drainage and fixing details remain with the architect, artisan and engineer. There is no change to door movement, lighting or the analytical model.

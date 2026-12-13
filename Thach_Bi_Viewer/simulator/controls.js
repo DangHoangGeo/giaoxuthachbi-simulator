@@ -49,17 +49,24 @@
   window.addEventListener('resize', () => requestAnimationFrame(revealControls));
 
   /* ------------------------------------------------------------ panel */
+  const dimItems = (c, rear) => items(c).filter(it => CAT.byId[it.type].light && SIM.rearTrim(it) === rear);
+  function dimmer(c, rear) {
+    if (c === 'E1' || SIM.CIRCUITS[c].cat !== 'light' || !dimItems(c, rear).length) return '';
+    const label = rear ? 'Rear wall' : c === 'L2' ? 'Beams' : 'Dim';
+    return `<label class="ctl-trim"><span>${label}</span><input type="range" min="0" max="100" step="1" data-act="trim" data-circuit="${c}" data-rear="${rear}" aria-label="${c} ${esc(tx(label))}"><output></output></label>`;
+  }
   const breaker = c => `<button class="ctl-breaker" data-act="breaker" data-circuit="${c}" aria-label="${esc(SIM.CIRCUITS[c].label)}"><span class="ctl-lever" aria-hidden="true"><b></b></span><span class="ctl-breaker-copy"><b class="ctl-code">${c}</b><span class="ctl-name">${esc(short(c))}</span></span><span class="ctl-state"></span></button>`;
-  const rail = (label, list) => list.length ? `<div class="ctl-rail"><div class="ctl-rail-label">${label}</div><div class="ctl-rail-row">${list.map(breaker).join('')}</div></div>` : '';
+  const rail = (label, list) => list.length ? `<div class="ctl-rail"><div class="ctl-rail-label">${label}</div><div class="ctl-rail-row">${list.map(c => `<div>${breaker(c)}${dimmer(c, false)}${dimmer(c, true)}</div>`).join('')}</div></div>` : '';
   const onBoard = (bd, f) => present().filter(c => (SIM.CIRCUITS[c].board || 'DB1') === bd && f(SIM.CIRCUITS[c]));
   function boardHtml(bd) {
     const B = SIM.BOARDS[bd];
     const areas = [...new Set(onBoard(bd, x => x.cat === 'light').map(c => SIM.CIRCUITS[c].area || 'Other'))];
     const head = bd === 'DB1'
-      ? `<div class="ctl-rail"><div class="ctl-rail-label">Feeder</div><div class="ctl-rail-row"><button class="ctl-breaker ctl-feeder" data-act="feeder" aria-label="Tower board power" title="DB-2 feeder (C32) · cuts the whole towers board"><span class="ctl-lever" aria-hidden="true"><b></b></span><span class="ctl-breaker-copy"><b class="ctl-code">DB-2</b><span class="ctl-name">Tower board power</span></span><span class="ctl-state"></span></button></div></div>`
+      ? `<div class="ctl-rail"><div class="ctl-rail-label">Feeder</div><div class="ctl-rail-row"><button class="ctl-breaker ctl-feeder" data-act="feeder" aria-label="Tower board power" title="DB-2 feeder"><span class="ctl-lever" aria-hidden="true"><b></b></span><span class="ctl-breaker-copy"><b class="ctl-code">DB-2</b><span class="ctl-name">Tower board power</span></span><span class="ctl-state"></span></button></div></div>`
       : `<div class="ctl-dead" data-show="dead">No power (feeder off at DB-1)</div>
          <div class="ctl-keys">${Object.keys(TOWERS).map(k => `<button class="ctl-key" data-act="towers" data-mode="${k}" title="Towers ${k}"><i></i>${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>`;
-    return `<div class="ctl-board" data-board="${bd}"><div class="ctl-where" title="${esc(B.where)}"><span>${bd === 'DB1' ? 'DB-1' : 'DB-2'}</span><b data-board-load="${bd}"></b></div>${head}
+    return `<div class="ctl-board" data-board="${bd}"><div class="ctl-where" title="${esc(B.where)}"><span>${bd === 'DB1' ? 'DB-1' : 'DB-2'}</span><b data-board-load="${bd}"></b></div>
+      <div class="ctl-flow" data-flow></div>${head}
       ${areas.map(a => rail(a, onBoard(bd, x => x.cat === 'light' && (x.area || 'Other') === a))).join('')}
       ${rail('Fans', onBoard(bd, x => x.cat === 'fan'))}${rail(bd === 'DB2' ? 'Event power · keep off outside events' : 'Socket outlets', onBoard(bd, x => x.cat === 'power'))}${rail('Decoration', onBoard(bd, x => x.cat === 'decor'))}</div>`;
   }
@@ -80,7 +87,7 @@
         <div class="ctl-strip-foot"><div class="ctl-db"></div><button class="ctl-mute" data-act="mute" data-circuit="${c}"></button></div>
         </div>`).join('')}</div>`;
     }
-    body.innerHTML = `<div class="ctl-section-title"><h2>${TITLES[tab][0]}</h2><p>${TITLES[tab][1]}</p></div>` + html;
+    body.innerHTML = `<div class="ctl-section-title"><h2>${TITLES[tab][0]}</h2><p>${TITLES[tab][1]}</p></div><div class="ctl-status" data-status></div>` + html;
     window.THACH_I18N?.adopt(body);
     body.scrollTop = 0;
     body.setAttribute('aria-labelledby', `ctl-tab-${tab}`);
@@ -99,13 +106,37 @@
       const on = items(c).some(i => i.on);
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.disabled = blocked(c);
       b.querySelector('.ctl-state').textContent = on ? tx('On') : tx('Off');
-      b.title = x.outlet ? `${SIM.CIRCUITS[c].label}\n${items(c).length} outlet points · ${x.mcb} A with ${x.rcdmA} mA residual-current protection (provisional) · ${fmt(x.amps || 0, 1)} A test load`
-        : `${SIM.CIRCUITS[c].label}\n${items(c).length} fittings · C${x.mcb || 6} breaker · ${fmt(x.amps || 0, 1)} A now`;
+      if (c === 'E1') b.querySelector('.ctl-state').textContent = tx('Maintained');
+      b.title = `${SIM.CIRCUITS[c].label} · ${fmt(x.watts)} W`;
     });
-    body.querySelectorAll('[data-act=feeder]').forEach(b => { b.classList.toggle('on', fed()); b.setAttribute('aria-pressed', String(fed())); b.querySelector('.ctl-state').textContent = fed() ? 'On' : 'Off'; });
+    body.querySelectorAll('[data-act=trim]').forEach(f => {
+      const l = dimItems(f.dataset.circuit, f.dataset.rear === 'true');
+      const levels = l.map(it => it.on ? Math.round(100 * it.dim) : 0);
+      const mixed = new Set(levels).size > 1;
+      f.disabled = blocked(f.dataset.circuit) || !l.length;
+      f.value = levels.length ? Math.round(levels.reduce((a,b) => a+b, 0) / levels.length) : 0;
+      const text = mixed ? tx('Mixed') : f.value + '%';
+      f.setAttribute('aria-valuetext', text);
+      f.nextElementSibling.textContent = text;
+    });
+    const status = body.querySelector('[data-status]');
+    if (status) {
+      const requested = Object.values(SIM.state.settings.db2Memory || {}).filter(Boolean).length;
+      status.textContent = [tx(SIM.state.scene || 'Manual override'), !fed() && `${tx('DB-2 off')} · ${tx('Lights queued')} ${requested}`].filter(Boolean).join(' · ');
+    }
+    body.querySelectorAll('[data-act=feeder]').forEach(b => {
+      b.classList.toggle('on', fed());
+      b.setAttribute('aria-pressed', String(fed()));
+      b.querySelector('.ctl-state').textContent = tx(fed() ? 'On' : 'Off');
+    });
     body.querySelectorAll('[data-board-load]').forEach(el => {
-      const w = p.byCircuit.filter(c => (SIM.CIRCUITS[c.circuit]?.board || 'DB1') === el.dataset.boardLoad).reduce((t, c) => t + c.watts, 0);
-      el.textContent = `${fmt(w / 1000, 2)} kW`;
+      const main = el.dataset.boardLoad === 'DB1', { local, db2, event } = p.boards;
+      el.textContent = `${tx('Estimate')} · ${fmt((main ? p.total : db2) / 1000, 2)} kW`;
+      const length = main ? p.cable.feeder : p.cable.event;
+      body.querySelector('[data-flow]').textContent = (main
+        ? `${tx('Local')} ${fmt(local)} W + DB-2 ${fmt(db2)} W`
+        : `${tx('Local')} ${fmt(db2 - event)} W + EB-1 ${fmt(event)} W`) +
+        (length == null ? '' : ` · ${tx('Feeder route')} ${fmt(length, 1)} m`);
     });
     const db2 = body.querySelector('[data-board=DB2]');
     if (db2) { db2.classList.toggle('ctl-unpowered', !fed()); db2.querySelector('[data-show=dead]').hidden = fed(); }
@@ -134,8 +165,7 @@
   }
 
   /* ------------------------------------------------------------ actions */
-  const sub = () => Object.keys(SIM.CIRCUITS).filter(c => SIM.CIRCUITS[c].board === 'DB2');
-  const blocked = c => !fed() && SIM.CIRCUITS[c]?.board === 'DB2';
+  const blocked = c => c === 'E1' || !fed() && SIM.CIRCUITS[c]?.board === 'DB2';
   function setCircuit(c, on) { for (const i of items(c)) SIM.update(i.id, { on, ...(on && CAT.byId[i.type].light && !(i.dim > 0) ? { dim: 1 } : {}) }, { record: false }); }
   root.addEventListener('click', e => {
     const t = e.target.closest('[data-tab]');
@@ -152,12 +182,7 @@
         case 'scene': SIM.applyScene(el.dataset.scene); break;
         case 'breaker': if (blocked(c)) return; { const on = !items(c).some(i => i.on); setCircuit(c, on); SIM.commit((on ? 'Switch on ' : 'Switch off ') + SIM.CIRCUITS[c].label); } break;
         case 'towers': if (!fed()) return; { const want = TOWERS[el.dataset.mode]; for (const x of TOWER_CIRCUITS) setCircuit(x, want.includes(x)); SIM.commit('Towers: ' + el.dataset.mode); } break;
-        case 'feeder': {
-          const st = SIM.state.settings, was = fed();
-          if (was) { st.db2Memory = {}; for (const x of sub()) for (const i of items(x)) { st.db2Memory[i.id] = i.on; SIM.update(i.id, { on: false }, { record: false }); } }
-          else for (const x of sub()) for (const i of items(x)) SIM.update(i.id, { on: !!st.db2Memory?.[i.id] }, { record: false });
-          st.db2Feed = !was; SIM.commit(was ? 'DB-2 feeder off' : 'DB-2 feeder on'); break;
-        }
+        case 'feeder': SIM.setFeeder(!fed()); break;
         case 'speed': {
           if (blocked(c)) return;
           const next = Number(el.dataset.speed);
@@ -180,7 +205,21 @@
     root.querySelector(`#ctl-tab-${TABS[next][0]}`).click();
     root.querySelector(`#ctl-tab-${TABS[next][0]}`).focus();
   });
+  root.addEventListener('input', e => {
+    const f = e.target.closest('[data-act=trim]');
+    if (f) f.nextElementSibling.textContent = f.value + '%';
+  });
   root.addEventListener('change', e => {
+    const trim = e.target.closest('[data-act=trim]');
+    if (trim && !blocked(trim.dataset.circuit)) {
+      const c = trim.dataset.circuit, dim = Number(trim.value) / 100;
+      SIM.batch(() => {
+        for (const it of dimItems(c, trim.dataset.rear === 'true')) SIM.update(it.id, { on: dim > 0, dim }, { record: false });
+      });
+      SIM.commit(`Dim ${c} · ${trim.value}%`);
+      sync();
+      return;
+    }
     const f = e.target.closest('[data-act=fader]');
     if (!f || blocked(f.dataset.circuit)) return;
     // Move the whole zone; each loudspeaker keeps its own tuned offset.

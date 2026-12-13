@@ -291,9 +291,13 @@ class Drawings:
         def label_at(p, label):
             px, py = p
             width = pdfmetrics.stringWidth(self.clean(label), self.font, 6.5)+2
-            for dx,dy in [(3,3),(3,-9),(-width-3,3),(-width-3,-9),(3,11),(3,-17),(-width-3,11),(-width-3,-17)]+[(3,19+i*8) for i in range(12)]:
+            for dx,dy in [(3,3),(3,-9),(-width-3,3),(-width-3,-9),(3,11),(3,-17),(-width-3,11),(-width-3,-17)]+[(side,19+i*8) for i in range(12) for side in (3,-width-3)]:
                 box=(px+dx,py+dy-1,px+dx+width,py+dy+7)
+                # The coordinate table starts at 310 mm on every circuit sheet.
+                if box[2] > 308*mm: continue
                 if not any(box[0]<b[2]+1 and box[2]>b[0]-1 and box[1]<b[3]+1 and box[3]>b[1]-1 for b in occupied): break
+            else:
+                raise ValueError(f'No clear plan label position for {label}')
             occupied.append(box)
             self.c.setStrokeColor(GREY); self.c.setLineWidth(.25)
             self.c.line(px,py,box[0],box[1]+3)

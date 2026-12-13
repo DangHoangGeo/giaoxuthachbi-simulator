@@ -15,7 +15,8 @@
     uSimLightTexel: { value: 1 / capacity }, uSimLightScale: { value: 1 },
     uSimIndoorLux: { value: 0 }, uSimIndoorSky: { value: null }, uSimIndoorGround: { value: null },
     // Display daylight: sky light entering through the side windows and doors (never an analysis input).
-    uSimDaylight: { value: 0 }, uSimDayColor: { value: null }, uSimOpenings: { value: [] }, uSimOpeningNormals: { value: [] }
+    uSimDaylight: { value: 0 }, uSimDayColor: { value: null }, uSimDayBounce: { value: 0 },
+    uSimOpenings: { value: [] }, uSimOpeningNormals: { value: [] }
   };
   let sources = [];
   function allocate(count) {
@@ -33,7 +34,7 @@
     if (!material?.isMeshStandardMaterial || materials.has(material)) return;
     materials.add(material);
     const compile = material.onBeforeCompile, cacheKey = material.customProgramCacheKey.bind(material);
-    material.customProgramCacheKey = () => `${cacheKey()}|persistent-lamps-physical-v4-daylight|${capacity}`;
+    material.customProgramCacheKey = () => `${cacheKey()}|persistent-lamps-physical-v5-room-daylight|${capacity}`;
     material.onBeforeCompile = function (shader, renderer) {
       compile.call(this, shader, renderer);
       Object.assign(shader.uniforms, uniforms);
@@ -54,7 +55,7 @@
         uniform float uSimGridEnabled;
         uniform float uSimLightCount, uSimLightTexel, uSimLightScale, uSimIndoorLux;
         uniform vec3 uSimIndoorSky, uSimIndoorGround;
-        uniform float uSimDaylight; uniform vec3 uSimDayColor;
+        uniform float uSimDaylight, uSimDayBounce; uniform vec3 uSimDayColor;
         uniform vec4 uSimOpenings[SIM_OPENINGS]; uniform vec3 uSimOpeningNormals[SIM_OPENINGS];
         float simIndoorWeight(vec3 p) {
           float alongNave = smoothstep(2.2, 2.5, p.x) * (1.0 - smoothstep(52.85, 53.15, p.x));
@@ -73,23 +74,23 @@
       ` + shader.fragmentShader;
       shader.fragmentShader = shader.fragmentShader.replace('#include <lights_fragment_end>', `
         vec3 simWorldNormal = transformNormalByInverseViewMatrix(geometryNormal, viewMatrix);
-        // Room bounce belongs to the surface's room, never the camera's room.
+        // Use the same surface mask for the evening ambient and daytime sky fill.
+        float simRoomWeight = simIndoorWeight(vSimWorldPosition);
         irradiance += mix(uSimIndoorGround, uSimIndoorSky, simWorldNormal.y * 0.5 + 0.5)
-          * (simIndoorWeight(vSimWorldPosition) * uSimIndoorLux * uSimLightScale);
+          * (simRoomWeight * uSimIndoorLux * uSimLightScale);
         // Each opening acts as a small diffuse patch of sky: light falls off with distance and with
         // the angle at both ends, so floors and column flanks near a window are brighter by day.
-        if (uSimDaylight > 0.0) {
-          float simDayWeight = simIndoorWeight(vSimWorldPosition);
-          if (simDayWeight > 0.0) {
-            float simSky = 0.0;
-            for (int i = 0; i < SIM_OPENINGS; i++) {
-              vec3 toOpening = uSimOpenings[i].xyz - vSimWorldPosition;
-              float d2 = max(dot(toOpening, toOpening), 1.0);
-              vec3 dir = toOpening * inversesqrt(d2);
-              simSky += uSimOpenings[i].w * max(dot(simWorldNormal, dir), 0.0) * max(-dot(dir, uSimOpeningNormals[i]), 0.0) / d2;
-            }
-            irradiance += uSimDayColor * (simSky * simDayWeight * uSimDaylight);
+        if (uSimDaylight > 0.0 && simRoomWeight > 0.0) {
+          float simSky = 0.0;
+          for (int i = 0; i < SIM_OPENINGS; i++) {
+            vec3 toOpening = uSimOpenings[i].xyz - vSimWorldPosition;
+            float d2 = max(dot(toOpening, toOpening), 1.0);
+            vec3 dir = toOpening * inversesqrt(d2);
+            simSky += uSimOpenings[i].w * max(dot(simWorldNormal, dir), 0.0) * max(-dot(dir, uSimOpeningNormals[i]), 0.0) / d2;
           }
+          // Warmer reflected daylight reaches vertical faces and ceiling undersides.
+          float simBounce = uSimDayBounce * (0.7 - 0.3 * simWorldNormal.y);
+          irradiance += (uSimDayColor * simSky + uSimIndoorGround * simBounce) * (simRoomWeight * uSimDaylight);
         }
         #include <lights_fragment_end>
         #if defined(RE_Direct)
@@ -208,7 +209,10 @@
     prepare, bindMaterial, bindObject, update,
     scale: value => { uniforms.uSimLightScale.value = value; },
     indoorAmbient: lux => { uniforms.uSimIndoorLux.value = lux; },
-    daylight: value => { uniforms.uSimDaylight.value = value; },
+    daylight: (value, bounce = 0) => {
+      uniforms.uSimDaylight.value = value;
+      uniforms.uSimDayBounce.value = bounce;
+    },
     stats: () => ({ count: sources.length, capacity, grid: gridStats, gridBuilds }),
     // Verification switch: the reference loop uses exactly the same sources/PBR.
     setGridEnabled: value => { uniforms.uSimGridEnabled.value = value && gridStats ? 1 : 0; },

@@ -40,6 +40,11 @@ Why it felt cramped:
 2. **Invented roof members.** Diagonal braces, king posts and two sets of knee braces filled the space above the nave, but they are not on section sheet 4. The roof now shows the frame as drawn. The earlier bracing can be switched back on for comparison.
 3. **Walking speed and eye height.** Walking at 2.05 m/s (jogging pace) makes rooms feel smaller. It is now 1.4 m/s. The standing eye height is 1.60 m, which suits an average adult in Việt Nam; both are adjustable.
 
+In the desktop walk, the eye eases up or down over each riser and returns to the
+selected height on the landing. The model checks each short movement against
+the actual floor and clearances. Choosing a destination places the eye at the
+selected height immediately. [Desktop walk review](../../review/desktop-realism-2026-12-04/README.md)
+
 Real constraints remain. The columns really are about 0.6 m timber shafts on 0.84 m bases, 4.5 m apart. From the outer seats they block part of the view, as the earlier sightline study showed. They now carry the red lacquer and gilding of the sanctuary, as do the beams and roof timbers; *Settings → Structural timber tone* changes the beams and roof timbers back to natural, light or dark timber.
 
 ---
@@ -393,21 +398,14 @@ Still to do:
 - **Christmas & festivals now runs indoors only:** courtyard horns off, rear fill off, ceiling fans at speed 2. Result: no echo seats, at least 3.1 dB feedback margin, 58 % of seats at STI ≥ 0.60 (was 0 %).
 - **New scene "Festival · courtyard overflow"** switches the courtyard horns on. Use it only when people are standing outside: the horns' sound returns through the open windows late enough to blur speech for those inside.
 
-## Two control boards (2026-10-16)
-- **DB-1 · Main board**, in the service room behind the altar, has the 63 A main switch. Its breakers are grouped by area:
-  - Nave: L1, L2, LA, LD
-  - Sanctuary & wings: L3, L8
-  - Verandas & paths: L4, L5, E1
-  - Fans, ventilation and the sound amplifier rack
-- **DB-2 · Towers & entrance**, a small sub-board in the ground-floor room of the H-side tower (left on site; inside the main doors until 25 October 2026), with the event board **EB-1** beside it for event power and festival lights. It is fed by one cable from DB-1 and switches the tower and façade floods (L6), the festival exterior lights (L7) and the entrance circulators (F4). It has three buttons: *Towers off*, *Towers · evening* (L6) and *Towers · festival* (L6 + L7).
-- **Cable saving:** short circuit runs from the front of the church replace long ones to the altar end. The Controls tab shows the estimated saving in metres.
-- **Breakers:** each one shows its rating (C-curve, sized for the full load at ≤ 80 %), its current now and a plain-language name.
-- **Board hierarchy:** DB-1 carries a **DB-2 feeder breaker** (C32) that cuts power to the whole of DB-2. While it is off:
-  - DB-2's breakers and tower buttons are greyed out
-  - the scene keypad cannot switch on any DB-2 circuit
-  - switching the feeder back on restores DB-2's own switch positions
+## Board controls · 13 December 2026
 
-  DB-1 decides whether the sub-board has power at all; DB-2 controls the detail.
+Open **Controls → Scenes → Evening Mass · balanced** to compare the lower-power option with **Full service · evening**. Use **DB-1 → Nave → L2** for independent beam and rear-wall levels. The engineering drawer’s whole-circuit slider sets both together. A manual override lasts until you recall a scene for that group.
+
+- **DB-1** shows estimated total demand, local demand and the included DB-2 load. The feeder switch controls simulated availability at the towers.
+- **Towers** shows DB-2 demand including EB-1, which serves L7 and the two manual event outlets. The length below each board total is the drawn route to its downstream board.
+- With DB-2 off, scene changes can queue lighting requests but no downstream load operates. Restoring the feeder recalls the requested lights. F4 and event sockets remain off. Scenes leave all socket switches alone. The five E1 signs stay on.
+- Use **Simulator → Wiring** in the offline viewer to trace a fitting to its board. See the [control schedule](../electrical-grid/controls.md) for the physical design holds.
 
 ## Stand-alone control panel (2026-10-17)
 - **Bottom-right corner:** separate from the Simulator card. It has:
@@ -417,7 +415,8 @@ Still to do:
   - L6 tower and façade floods
   - L7 festival lights
   - L9, a new circuit: the stage floods on the tower cornices and the tower door lanterns
-- **Tower buttons:** *Towers off / evening / festival* switch L6, L9 and L7 together.
+- L10 façade statues and candles
+- **Tower buttons** switch L6, L9 and L10 for evening and add L7 for festivals. Off clears all four groups.
 - **Simulator card:** the old Controls tab is gone, and the descriptive text over the 3D view is hidden for a clearer picture.
 - **Navigation and controls layout (2026-10-06):**
   - There is one centered bottom stats display, 20 px above the bottom on desktop (12 px on phones and short screens). It shows **At your position** while walking and **Church average · seating** while exploring. Floor light and book light have explicit labels; power always covers the whole church. The old top-left strip is removed, so local readings and church averages no longer appear as conflicting numbers. Monthly cost is removed from the HUD. The service electricity calculator remains in Analysis with explicit hours, service count and tariff inputs; it applies the current load to every service and excludes preparation, cleaning and other use between services, so it does not represent the complete monthly bill.
@@ -427,7 +426,7 @@ Still to do:
   - The walking joystick is centered 12 px above the stats, with four visible direction arrows and a consistent 108 px touch area. It keeps the same center line when menus open. In portrait, opening Simulator docks the stats and meters above its bottom drawer; in short landscape, Simulator stays beside the scene and its header remains visible while scrolling. Meters shorten when needed to leave usable space for editing.
   - During playback, the sound meter becomes **Audio output**, displaying actual RMS level in dBFS and a peak marker, sampled after headphone volume and the output limiter. It follows the audio signal and volume, with red above −6 dBFS. Acoustic dBA estimates and digital dBFS output levels are labeled separately. There are no generated waves or timer-driven variations, and the meter does not start audio or access the microphone.
   - The control panel is 224 px wide and 440 px tall on desktop. All five tabs retain the same dimensions and scroll internally. Smaller viewports use a shorter fixed height.
-  - Breakers show their circuit name and On/Off state; hover for the breaker rating and current. Fan groups have direct Off/Low/Medium/High buttons. Sound zones have horizontal level sliders and labeled mute buttons.
+  - Group switches show circuit names and states. Hover for estimated model watts. Fan groups have direct Off/Low/Medium/High buttons. Sound zones have horizontal level sliders and labeled mute buttons.
   - Tab controls support arrow keys, Home and End. Escape closes the dock while focused inside it. The detailed Simulator temporarily replaces the compact dock.
   - Your location stays against the right edge, including when Controls or Simulator opens. Controls occupy the same right column below the map; switching tabs retains the same size. On short screens the right column scrolls and opening Controls brings its header into view. Closing it returns the column to the map. Bottom stats and the centered joystick retain their own space.
   - The tower buttons read *Off / Evening / Festival*.
@@ -455,24 +454,28 @@ Use **Use reviewed lights and fans · B/H** only to adopt that side's held fixtu
 
 The current default has two small brass chandeliers, two above-window wall fans, one entrance-facing wall speaker and one Peter/Paul picture pair perwing. **Simulator→Wiring** compares the actual saved layout separately for lights/fans, sound and saints. Adopt only the desired scope with **Use reviewed lights and fans**, **Use reviewed speaker** or **Use reviewed saints ·B/H**. These local actions write full backups, preserve unrelated records and support Undo/Redo. Deleted/moved/retuned saved items are not silently reset; a first-issue artwork marker prevents later deletions being recreated. The source remains an engineering hold: some seats are too dark, speech/feedback/air/noise and physical concealment/product/fixings remain unresolved. See [the coordinated review](../engineering/wing-review.md). Peter/Paul textures are local native generated concepts; modeled frame dimensions/height are review proxies.
 
-## Cinematic tour · 9 October 2026, rebuilt 3 November 2026, studio pass 21 November 2026
+## Cinematic tour · 9 October 2026, revised 13 December 2026
 
 **Discover → ▶ Cinematic tour** plays a film of 8 min 28 s. It replaces the earlier guided walk, which only moved in a straight line from the courtyard to the sanctuary.
 
+**Camera and music revision, 13 December 2026.** The [desktop review](../../review/tour-2026-12-13/README.md) follows 25 scenes. The first 68 seconds still show the whole approach. The next 48 seconds descend past the belfry on side B, follow Our Lady down to the three windows, climb the steps and pass across the stone entrance arches. After dark, the camera rises past the lit belfry and ends with both crosses above the courtyard.
+
+Nine musical downbeats now coincide with specific views. For example, at 3 min 28 s the camera passes X 5.475 m at the inner face of the door wall as the solo organ begins the melody of *Ave Maria*. At 5 min 24 s the highest note coincides with the crucifix. Five new flute responses accompany the exterior views. The 41 bars of *Ave Maria* and the swinging bell cadence are unchanged. The figures below describing earlier reviews refer to their own revisions.
+
 **Rebuilt 3 November 2026** at the owner's request: the five-minute film "flys too fast"; they asked to walk around the church and look closely at each part (tower, facade, veranda, nave, sanctuary), then go round the church after dark, "not only using flycam but also like a walking person". The film now moves at two paces:
 
-- **Walking** (marked `walk` in the shot list, 10 of 23 scenes): the eye is 1.60 m above the modelled floor (courtyard −2.080, forecourt −0.480, veranda −0.320, nave 0, side sanctuary +0.160, platform +0.800 m, from `church.data.levels`), at 0.5–0.9 m/s on average and below 1.4 m/s, with a 0.72 m step: the eye rises up to 25 mm in mid-stride and sways 15 mm to each side over a pair of steps, both fading out as the walker stops. The walker glances at windows, columns and pews while keeping an even pace.
+- **Walking** (marked `walk` in the shot list, 9 of 25 scenes): the eye is 1.60 m above the modelled floor (courtyard −2.080, forecourt −0.480, veranda −0.320, nave 0, side sanctuary +0.160, platform +0.800 m, from `church.data.levels`), at 0.26–0.91 m/s on average per scene and below 1.4 m/s, with a 0.72 m step: the eye rises up to 25 mm in mid-stride and sways 15 mm to each side over a pair of steps, both fading out as the walker stops. The walker glances at windows, columns and pews while keeping an even pace.
 - **Camera crane and flight** give a view of the roof, towers and church grounds. The opening descends along side B and rounds the towers into the forecourt. The evening flight circles the lit church.
 
 | Part | Scenes | Pace | Light and roof |
 | --- | --- | --- | --- |
-| I · Around the church (48 bars) | Descending aerial approach from the sanctuary end along side B and around to the twin-tower front; down the central façade; walking up the forecourt steps; walking the side-B veranda; the red roof; the altar end; side H and the wider bay 9–10 | Flight, crane and walks | Day, roof on |
+| I · Around the church (48 bars) | Descending approach along side B, twin towers, belfry detail, Our Lady, steps, entrance arches, veranda, red roof, altar end and bay 9–10 on side H | Flight, crane and walks | Day, roof on |
 | II · Inside (41 bars) | Walking in through the central door and up the nave; standing to look up, then rising into the carved beams; walking the side aisle; the two wings; walking up to the sanctuary; close at the altar, crucifix and side shrines; looking back | Mostly walked | Day, roof on |
 | III · Evening (38 bars) | Walking up to the lit front from the courtyard; up the lit tower on side B; walking the side-H veranda; a wide orbit round the lit church; walking up the nave; the closing crane back from the front | Walks and flights | Evening, roof on |
 
 The roof stays on throughout; the earlier plan view with the roof lifted away is no longer in the film (use **View settings → Roof** or the *Open roof overview* preset).
 
-**Opening flight, 22 November 2026.** The owner found that the first minute stayed too close to the tower and asked for a drone-style flight from far to near, top to bottom and around the church; after a first version they found its first 30 s too slow and asked to fly from the head of the church out to the front and then near the towers. The first 68 s (scenes 1–3, same bars, captions, music and bells) are now one continuous aerial take: 0:00 about 105 m above and behind the altar end, under the title, flying forward over the red roof; 0:16 past the towers on side B; 0:30 out over the forecourt, swinging round onto the central axis about 85 m in front of the façade; 0:44 a slowing glide in, ending 26 m in front of the façade at 16 m height, looking up at both belfries, domes and crosses, which dissolves into the façade detail at 1:08. The fly-over travels at about 6 m/s (6.4 m/s at most) while it is more than 30 m up and wide of the towers, where what is seen is the slow sweep of the view; below that the 4.5 m/s limit of the rest of the film applies. The camera never comes within 20 m of a tower's axis, descends throughout, and keeps both crosses clear of the player's letterbox bars (`verify_cinematic.cjs`). Scenes 2 and 3 are marked `flow`: their curve carries on from the scene before, so the flight keeps its speed and direction through the cuts. High up, the film moves the camera's near plane out to a quarter of its clearance from the site (at most 1.5 m) so the ground layers do not flicker from 100 m; the viewer's own near plane returns when the film ends.
+**Opening flight, 22 November 2026.** The owner found that the first minute stayed too close to the tower and asked for a drone-style flight from far to near, top to bottom and around the church; after a first version they found its first 30 s too slow and asked to fly from the head of the church out to the front and then near the towers. The first 68 s (scenes 1–3, same bars, captions, music and bells) are now one continuous aerial take: 0:00 about 105 m above and behind the altar end, under the title, flying forward over the red roof; 0:16 past the towers on side B; 0:30 out over the forecourt, swinging round onto the central axis about 85 m in front of the façade; 0:44 a slowing glide in, ending 26 m in front of the façade at 16 m height, looking up at both belfries, domes and crosses, which dissolves into the façade detail at 1:08. The fly-over travels at about 6 m/s (6.4 m/s at most) while it is more than 30 m up and wide of the towers, where what is seen is the slow sweep of the view; below that the 4.5 m/s limit of the rest of the film applies. During those first 68 seconds the camera never comes within 20 m of a tower's axis, descends throughout, and keeps both crosses clear of the player's letterbox bars (`verify_cinematic.cjs`). Scenes 2 and 3 are marked `flow`: their curve carries on from the scene before, so the flight keeps its speed and direction through the cuts. High up, the film moves the camera's near plane out to a quarter of its clearance from the site (at most 1.5 m) so the ground layers do not flicker from 100 m; the viewer's own near plane returns when the film ends.
 
 **Studio pass, 21 November 2026.** The owner asked to review the film "from the music to every scene" and make it like a professional studio documentary. Same length, scene order, captions and cards as on 3 November; what changed:
 
@@ -494,7 +497,7 @@ The roof stays on throughout; the earlier plan view with the roof lifted away is
 - **Belfry.** The orbit looks 1–1.5 m lower with a slightly wider lens, so the louvred belfry stage named in the caption sits above the caption box with the dome over it.
 - **Altar.** The two middle keys look higher, so the crucifix is no longer cut at the top of the frame.
 
-Checks: `node scripts/verify_cinematic.cjs` passed; `CHURCH_CINEMA.audit({ step: 0.5 })` in the viewer with the doors open gives at least 0.59 m from the camera to any part on every walk (the porch pier on the evening veranda, as before) and no tree within 1.5 m of any camera. Not yet seen by the owner.
+Checks on 21 November 2026. `node scripts/verify_cinematic.cjs` passed; `CHURCH_CINEMA.audit({ step: 0.5 })` in the viewer with the doors open gives at least 0.59 m from the camera to any part on every walk (the porch pier on the evening veranda, as before) and no tree within 1.5 m of any camera. Not yet seen by the owner.
 
 Controls: **Space** or a click pauses and continues, **←** and **→** change scene, **M** switches the organ music, **N** the sounds of the place, **F** fills the screen, **Esc** or **✕ Stop** ends the film. The buttons at the bottom appear when the pointer moves.
 

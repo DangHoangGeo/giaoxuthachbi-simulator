@@ -28,6 +28,8 @@ def register_fonts(language='en'):
 
 
 VI = {
+    'Covered roof-soffit crossing into the wing-gable wall, concealed rise or drop inside it, then a short lead through the face to the fitting; weatherproof entry pending.':
+        'Đi trong nẹp dưới mái đến tường hồi cánh ngang, đi âm dọc tường rồi xuyên ra đèn. Chờ xác nhận chống thấm tại lỗ xuyên.',
     'Proposed underfloor return; this location needs a concealed local riser / connection design.': 'Đề xuất tuyến trở về dưới sàn; vị trí này cần thiết kế ống đứng và đấu nối âm cục bộ.',
     'Thach Bi Church - Electrical review drawings': 'Nhà thờ Thạch Bi - Bản vẽ rà soát hệ thống điện',
     'Thach Bi Church design-development model': 'Mô hình phát triển thiết kế nhà thờ Thạch Bi',
@@ -223,6 +225,9 @@ VI = {
 }
 
 PRODUCTS = {
+    'Christmas tree with lights': 'Cây thông Noel có đèn',
+    'Nativity grotto (hang đá)': 'Hang đá Giáng Sinh',
+    'Hanging illuminated star': 'Ngôi sao treo có đèn',
     'Column up/down light · concept': 'Đèn hắt hai chiều trên cột / ý tưởng',
     'Concealed light line · niche arch': 'Dải đèn ẩn / vòm hốc',
     'Concealed light line · niche jamb': 'Dải đèn ẩn / má hốc',
@@ -265,6 +270,13 @@ PRODUCTS = {
 }
 
 NAME_PARTS = {
+    'Christmas tree': 'Cây thông Noel',
+    'front stage': 'sân khấu phía trước',
+    'aedicule niche': 'hốc tượng',
+    'Wing gable uplight': 'Đèn hắt đầu hồi cánh ngang',
+    'Nativity grotto (hang đá)': 'Hang đá Giáng Sinh',
+    'Wing statue candle': 'Nến tượng cánh ngang',
+    'Star over the crossing': 'Ngôi sao trên gian giao cánh',
     'Assumption of Our Lady': 'Đức Mẹ Lên Trời',
     'Our Lady of Grace': 'Đức Mẹ Ban Ơn',
     'Saint Peter': 'Thánh Phêrô',

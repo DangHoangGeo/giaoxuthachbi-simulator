@@ -52,6 +52,8 @@
    *         at a shared key), keeping the flight's direction across the cut
    *   pan   how much a turn of the camera counts against travel in pacing a
    *         flight (0.3 if not given); more makes a tilt or pan slower
+   *   cue   bar is the number of whole bars elapsed since this shot began
+   *         and key is the zero-based composition to hit on that downbeat.
    *   walk  a person walking: eye keys are 1.60 m above the modelled floor
    *         (courtyard −2.080, forecourt −0.480, veranda −0.320, nave 0,
    *         side sanctuary +0.160, platform +0.800 m), at 1.3 m/s or less, and
@@ -81,7 +83,7 @@
       ] },
     { id: 'towers', chapter: 'outside', flow: true, bars: 7, light: 'day', roof: true, cut: 'cut', ease: [1, 1],
       en: 'The bell towers', vi: 'Hai tháp chuông',
-      note: { en: 'Beyond the long tiled roof, the twin towers rise in four stages at +8.390, +15.840, +23.140 and +29.090 m above the nave floor.', vi: 'Bên mái ngói trải dài là hai tháp chuông với bốn tầng ở cao độ +8,390, +15,840, +23,140 và +29,090 m so với nền lòng nhà thờ.' },
+      note: { en: 'Follow the red ridge from the sanctuary to the twin crosses at +36.920 m above the nave floor.', vi: 'Từ phía cung thánh, dọc theo nóc ngói đỏ là hai thánh giá cao 36,92 m so với nền lòng nhà thờ.' },
       keys: [
         [38, 74, -32, 2.4, 20, 0, 50],
         [2, 62, -48, 2.4, 20, 0, 52],
@@ -92,67 +94,143 @@
       ] },
     { id: 'belfry', chapter: 'outside', flow: true, bars: 6, light: 'day', roof: true, cut: 'cut', ease: [3.5, 0.3],
       en: 'Belfry and dome', vi: 'Lầu chuông và mái vòm',
-      note: { en: 'Louvred belfry arches under each dome let the bells ring out over the village. Ornament depth is still schematic.', vi: 'Các vòm cửa chớp của lầu chuông dưới mỗi mái vòm để tiếng chuông vang khắp làng. Chiều sâu hoa văn còn là sơ phác.' },
+      note: { en: 'The towers rise in four stages at +8.390, +15.840, +23.140 and +29.090 m, with domes above.', vi: 'Hai tháp chuông có bốn tầng ở cao độ +8,390, +15,840, +23,140 và +29,090 m, phía trên là mái vòm.' },
       keys: [
         [-72, 38, -1, 2.4, 25, 0, 50],
         [-52, 30, 0, 2.4, 25, 0, 52],
         [-38, 23, 0, 2.4, 24.5, 0, 55],
         [-24, 16, 0, 2.4, 24, 0, 58]
       ] },
-    { id: 'facade', chapter: 'outside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.3],
-      en: 'The tower front', vi: 'Mặt tiền hai tháp',
-      note: { en: 'Twin bell towers frame three doors, with Our Lady of Grace between them. The cross apex is drawn at +36.920 m above the nave floor.', vi: 'Hai tháp chuông ôm lấy ba cửa chính, ở giữa là tượng Đức Mẹ Ban Ơn. Đỉnh thánh giá theo bản vẽ ở cao độ +36,920 m so với nền lòng nhà thờ.' },
-      keys: [[-17, 21, 1.5, 2.4, 21, 0, 40], [-16, 15, 0.8, 2.4, 14.5, 0, 42], [-15, 9, 0, 2.4, 8.5, 0, 44], [-15.5, 4, -0.8, 2.4, 4, 0, 46]] },
-    { id: 'forecourt', chapter: 'outside', bars: 5, light: 'day', roof: true, cut: 'dissolve', ease: [0.4, 0.2], walk: true,
+    { id: 'facade', chapter: 'outside', bars: 3, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.3],
+      en: 'A closer look at the belfry', vi: 'Đến gần lầu chuông',
+      note: { en: 'Each pair of timber louvres sits under a rose and a sweep of carved stone.', vi: 'Trên mỗi đôi cửa chớp gỗ là một ô hoa tròn và những đường gờ uốn theo vòm.' },
+      cue: { bar: 1, key: 1 },
+      keys: [
+        [-9.6, 23, -16, 0.2, 24, -10.4, 42],
+        [-7.3, 20, -13.5, 0, 20.3, -10.15, 40],
+        [-6.2, 16.1, -10.4, 0, 16.5, -10.1, 42],
+        [-6.4, 12.6, -7.3, 0, 13, -9.8, 44]
+      ] },
+    { id: 'grace', chapter: 'outside', bars: 3, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.3],
+      en: 'Our Lady of Grace', vi: 'Đức Mẹ Ban Ơn',
+      note: { en: 'Between the towers, Our Lady stands above three arched windows.', vi: 'Giữa hai tháp chuông, tượng Đức Mẹ nhìn xuống từ trên ba ô cửa vòm.' },
+      cue: { bar: 1, key: 1 },
+      keys: [
+        [-8.6, 18.8, -5, 4, 18.7, 0, 37],
+        [-7, 17.6, -1, 4, 18, 0, 36],
+        [-6.5, 14.9, 2.2, 3.5, 14.1, 0, 40],
+        [-6, 11.1, 4.4, 3.3, 11.3, 0, 44]
+      ] },
+    { id: 'forecourt', chapter: 'outside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.55, 0.4], walk: true,
       en: 'Up the forecourt steps', vi: 'Bước lên sân trước',
-      note: { en: 'At walking pace, as a parishioner arrives: from the courtyard at −2.080 m up the steps to the forecourt at −0.480 m, with the three doors ahead.', vi: 'Theo nhịp bước của người giáo dân đến nhà thờ: từ sân ở cao độ −2,080 m bước lên sân trước ở −0,480 m, ba cửa chính ở ngay phía trước.' },
-      keys: [[-22, -0.48, -2.6, 2.4, 9, 0, 58], [-16.5, -0.48, -2.2, 2.4, 7, 0, 58], [-12.4, -0.42, -1.9, 2.4, 5.5, 0, 58], [-9.2, 1.12, -1.6, 2.4, 4.5, 0, 58], [-6, 1.12, -2.4, 2.4, 3.4, -6, 60]] },
-    { id: 'veranda', chapter: 'outside', bars: 7, light: 'day', roof: true, cut: 'dissolve', ease: [0.4, 0.2], walk: true,
+      note: { en: 'From the courtyard, the steps lead to three sheltered entrances.', vi: 'Từ sân nhà thờ, những bậc thềm dẫn lên ba lối vào dưới mái hiên.' },
+      keys: [
+        [-21, -0.48, -2.6, 2.4, 9, 0, 58],
+        [-16.5, -0.48, -2.2, 2.4, 7.5, 0, 58],
+        [-12.4, -0.42, -1.9, 2.4, 6, 0, 57],
+        [-9.2, 1.12, -1.6, 2.4, 5, 0, 56],
+        [-6.5, 1.12, -1.4, 2.4, 4.3, 0, 56]
+      ] },
+    { id: 'portal', chapter: 'outside', bars: 2, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.3],
+      en: 'Under the arches', vi: 'Dưới những vòm cửa',
+      note: { en: 'Four stone bands step back towards the door.', vi: 'Bốn lớp gờ cong lùi dần vào phía cửa chính.' },
+      cue: { bar: 1, key: 1 },
+      keys: [
+        [-5, 2.3, -4.5, 2.2, 5.7, -1, 49],
+        [-3.9, 3.6, -2, 2.2, 5.5, 0, 46],
+        [-3.6, 3.9, 1, 2.2, 5, 0, 49]
+      ] },
+    { id: 'veranda', chapter: 'outside', bars: 5, light: 'day', roof: true, cut: 'dissolve', ease: [0.4, 0.2], walk: true,
       en: 'Verandas for shade and breeze', vi: 'Hàng hiên che nắng, đón gió',
-      note: { en: 'Open verandas in 4.50 m bays shade the walls and let the air through, their floor 0.320 m below the nave. With the shutters folded back, each window opens onto the nave: the church is planned for fans and open windows, without air conditioning.', vi: 'Hàng hiên mở theo bước gian 4,50 m che nắng cho tường và đón gió, nền thấp hơn lòng nhà thờ 0,320 m. Cánh cửa gấp sát tường, mỗi ô cửa sổ mở vào lòng nhà thờ: nhà thờ được tính toán dùng quạt và cửa mở, không dùng điều hòa.' },
-      keys: [[7, 1.28, -9.55, 20, 1.6, -9.3, 58], [11.5, 1.28, -9.55, 12.8, 1.7, -6.4, 58], [18.5, 1.28, -9.6, 30, 1.7, -9.3, 58], [24, 1.28, -9.55, 30, 2, -10.2, 58], [29.6, 1.28, -9.55, 30.4, 1.6, -6.2, 56]] },
-    { id: 'roof', chapter: 'outside', bars: 5, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.6],
+      note: { en: 'Open shutters along the shaded veranda give a first glimpse of the nave.', vi: 'Qua những ô cửa mở dọc hiên râm mát, ta đã thấy lòng nhà thờ.' },
+      keys: [
+        [7, 1.28, -9.55, 20, 1.6, -9.3, 58],
+        [12, 1.28, -9.55, 19, 2.1, -6.6, 58],
+        [17, 1.28, -9.6, 24, 2.3, -6, 58],
+        [23, 1.28, -9.55, 35, 1.75, -9.2, 57]
+      ] },
+    { id: 'roof', chapter: 'outside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0.86],
       en: 'A roof of red clay tiles', vi: 'Mái ngói đỏ',
-      note: { en: 'Ngói đỏ, fired-clay tiles: the red roof long familiar on Vietnamese village houses, communal halls and churches. A proposed finish, on one continuous roof with its ridge at +12.472 m.', vi: 'Ngói đỏ đất nung, màu mái thân quen của nhà làng, đình và nhà thờ Việt Nam. Đây là vật liệu đề xuất, trên một mái liên tục có nóc ở +12,472 m.' },
+      note: { en: 'The ridge rises to +12.472 m. The proposed red clay tiles recall the roofs of village homes and churches.', vi: 'Nóc mái ở cao độ +12,472 m. Mái ngói đất nung gợi nhớ sắc đỏ thân quen của những nếp nhà và nhà thờ làng quê.' },
       keys: [[12, 7, -27.5, 18, 4.5, -10, 50], [24, 8.5, -29, 30, 6, -8, 48], [38, 13, -28, 42, 7, -4, 46]] },
-    { id: 'rear', chapter: 'outside', bars: 6, light: 'day', roof: true, cut: 'cut', ease: [0.6, 0.6],
+    { id: 'rear', chapter: 'outside', flow: true, bars: 6, light: 'day', roof: true, cut: 'cut', ease: [0.58, 0.7],
       en: 'The altar end', vi: 'Đầu cung thánh',
       note: { en: 'From axis 1 to axis 12 the church measures 53.016 m. A cross crowns the gable above the sanctuary; the vesting room sits behind its wall.', vi: 'Từ trục 1 đến trục 12 nhà thờ dài 53,016 m. Thánh giá trên đỉnh đầu hồi phía cung thánh; phòng áo nằm ngay sau tường.' },
       keys: [[38, 13, -28, 42, 7, -4, 46], [60, 13, -24, 50, 8, -1, 48], [76, 12, -4, 51, 8.5, 0, 48], [70, 12, 16, 47, 8, 3, 48]] },
-    { id: 'side-h', chapter: 'outside', bars: 4, light: 'day', roof: true, cut: 'cut', ease: [0.6, 0.1],
+    { id: 'side-h', chapter: 'outside', flow: true, bars: 4, light: 'day', roof: true, cut: 'cut', ease: [0.9, 0.2],
       en: 'Widening like a cross', vi: 'Mở rộng như cây thánh giá',
       note: { en: 'Between axes 9 and 10 the church widens on both sides like the arms of a cross; that bay is 7.20 m, against the typical 4.50 m.', vi: 'Giữa trục 9 và 10 nhà thờ mở rộng sang hai bên như hai cánh thánh giá; gian này rộng 7,20 m, các gian thường 4,50 m.' },
       keys: [[70, 12, 16, 47, 8, 3, 48], [54, 10.5, 25, 42, 5, 9, 48], [38, 9.5, 27.5, 38, 4, 10, 48]] },
 
     // II · Inside by day, at walking pace with a few still pauses.
-    { id: 'enter', chapter: 'inside', bars: 5, light: 'day', roof: true, cut: 'fade', ease: [0.2, 0.6], walk: true,
+    { id: 'enter', chapter: 'inside', bars: 5, light: 'day', roof: true, cut: 'fade', ease: [0.4, 0.62], walk: true,
       en: 'The doors stand open', vi: 'Cánh cửa rộng mở',
-      note: { en: 'In through the central door, 3.100 m clear, under an arch of coloured glass.', vi: 'Bước qua cửa giữa rộng thông thủy 3,100 m, phía trên là vòm kính màu.' },
-      keys: [[-7.5, 1.12, 0, 2.4, 3.8, 0, 56], [-3.5, 1.12, 0, 2.4, 4.6, 0, 56], [0.5, 1.15, 0, 14, 3, 0, 56], [4, 1.6, 0, 30, 2.4, 0, 58], [7, 1.6, 0, 42, 2.4, 0, 58]] },
-    { id: 'nave', chapter: 'inside', bars: 6, light: 'day', roof: true, cut: 'cut', ease: [0.6, 0.2], walk: true,
+      note: { en: 'Beyond the porch, the 3.100 m wide central doorway opens onto the long aisle to the altar.', vi: 'Qua tiền sảnh, cửa giữa rộng 3,100 m mở ra lối đi thẳng tới bàn thờ.' },
+      cue: { bar: 4, key: 4 },
+      keys: [
+        [-7.5, 1.12, 0, 2.4, 3.8, 0, 56],
+        [-3.5, 1.12, 0, 3, 4.2, 0, 56],
+        [0.5, 1.15, 0, 10, 3.3, 0, 56],
+        [3, 1.6, 0, 20, 3.1, 0, 57],
+        [5.475, 1.6, 0, 34, 3.3, 0, 58],
+        [7, 1.6, 0, 42, 3.5, 0, 58]
+      ] },
+    { id: 'nave', chapter: 'inside', flow: true, bars: 6, light: 'day', roof: true, cut: 'cut', ease: [0.56, 0.3], walk: true,
       en: 'The nave', vi: 'Lòng nhà thờ',
       note: { en: 'Fourteen timber columns in red lacquer carry the roof frames above the pews. Pews, lamps, fans and loudspeakers are a design proposal.', vi: 'Mười bốn cột gỗ sơn son đỡ các vì kèo phía trên hàng ghế. Ghế, đèn, quạt và loa là phương án đề xuất.' },
-      keys: [[7, 1.6, 0, 42, 2.4, 0, 58], [12, 1.6, 0.2, 24, 2.8, -4.5, 58], [17.5, 1.6, 0, 42, 2.6, 0, 58], [22.5, 1.6, -0.2, 32, 2.4, 4.5, 58], [27, 1.6, 0, 46, 2.8, 0, 58]] },
-    { id: 'timber', chapter: 'inside', bars: 6, light: 'day', roof: true, cut: 'dissolve', ease: [0, 0.3], pan: 0.8,
+      keys: [
+        [7, 1.6, 0, 42, 3.5, 0, 58],
+        [12, 1.6, 0.12, 38, 4.1, -2, 57],
+        [17.5, 1.6, 0, 35, 5, -2.6, 56],
+        [22.5, 1.6, -0.12, 36, 4.6, 0, 56],
+        [27, 1.6, 0, 46, 3.8, 0, 56]
+      ] },
+    { id: 'timber', chapter: 'inside', bars: 6, light: 'day', roof: true, cut: 'dissolve', ease: [0, 0.3], pan: 0.45,
       en: 'Carved and gilded beams', vi: 'Xà kèo chạm khắc, thếp vàng',
       note: { en: 'Each tie beam carries a gilded bloom between leafy scrolls, under an ivory boarded lining that keeps the roof light. Member sizes and joints remain an engineering hold.', vi: 'Mỗi quá giang mang một bông hoa thếp vàng giữa hai dải lá cuốn, dưới lớp ván lót màu ngà giúp mái sáng và nhẹ. Tiết diện và mối nối còn chờ kỹ sư kết cấu.' },
-      keys: [[24, 1.6, 0, 36, 3, 0, 60], [24.2, 1.65, 0, 28, 8.5, 0, 64], [24.8, 4.2, 0.3, 21, 10.5, -0.6, 64], [25.6, 7, 0.4, 14, 11.8, -0.8, 62], [18.6, 7.1, 0.4, 7, 11, -0.4, 60]] },
+      cue: { bar: 3, key: 2 },
+      keys: [
+        [24, 1.6, 0, 36, 4, 0, 56],
+        [24.6, 2.4, -0.25, 31, 8.5, -0.8, 58],
+        [25.4, 4.2, -0.35, 30, 10, -1, 55],
+        [26.5, 5.7, -0.15, 31.8, 10.1, -0.45, 50],
+        [28, 6.3, 0, 35, 9.8, 0, 48]
+      ] },
     { id: 'aisle', chapter: 'inside', bars: 5, light: 'day', roof: true, cut: 'dissolve', ease: [0.4, 0.2], walk: true,
       en: 'Light through two layers of windows', vi: 'Ánh sáng qua hai lớp cửa',
       note: { en: 'Inner and outer windows stand either side of the veranda, with coloured glass in the arched heads. The timber shutters fold back flat beside each window to let the breeze in.', vi: 'Hai lớp cửa sổ trong và ngoài nằm hai bên hiên, kính màu trên các vòm cửa. Cánh cửa gỗ gấp sát tường bên mỗi ô cửa sổ để đón gió vào.' },
-      keys: [[11, 1.6, -4.7, 22, 2.4, -4.8, 58], [16, 1.6, -4.7, 19, 2.8, -7.2, 58], [21.5, 1.6, -4.6, 32, 2.4, -5, 58], [26.5, 1.6, -4.7, 40, 2.8, -6.5, 58]] },
-    { id: 'wings', chapter: 'inside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.2, 0.2],
+      keys: [
+        [11, 1.6, -4.7, 22, 2.4, -4.8, 58],
+        [16, 1.6, -4.7, 23, 2.8, -7.2, 57],
+        [21.5, 1.6, -4.6, 28, 3.2, -8.5, 56],
+        [26.5, 1.6, -4.7, 40, 2.8, -6.5, 56]
+      ] },
+    { id: 'wings', chapter: 'inside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.55, 0.55],
       en: 'The two wings', vi: 'Hai cánh nhà thờ',
       note: { en: 'Saint Peter and Saint Paul face each other across the sanctuary steps, one in each wing.', vi: 'Thánh Phêrô và Thánh Phaolô đối diện nhau qua bậc cung thánh, mỗi vị ở một cánh.' },
-      keys: [[36.5, 1.65, 1.4, 40.6, 3, -12.5, 58], [37, 1.7, 0, 46, 3, 0, 58], [37.5, 1.75, -1.4, 40.6, 3, 12.5, 58]] },
+      cue: { bar: 2, key: 2 },
+      keys: [
+        [36.5, 1.65, 1.4, 42, 3, -11, 58],
+        [36.8, 1.75, 0.7, 46, 3.8, -6.5, 57],
+        [37, 1.8, 0, 48.8, 4, 0, 56],
+        [37.2, 1.75, -0.7, 46, 3.8, 6.5, 57],
+        [37.5, 1.65, -1.4, 42, 3, 11, 58]
+      ] },
     { id: 'sanctuary', chapter: 'inside', bars: 6, light: 'day', roof: true, cut: 'dissolve', ease: [0.3, 0], walk: true,
       en: 'The sanctuary in red and gold', vi: 'Cung thánh sơn son thếp vàng',
       note: { en: 'Red lacquer and gilded carving, in the spirit of sơn son thếp vàng, the timber craft of northern Vietnam, frame the altar under three arches. An art proposal on the drawn +0.800 m platform.', vi: 'Sơn son thếp vàng theo tinh thần nghề mộc truyền thống Bắc Bộ ôm lấy bàn thờ dưới ba vòm cung. Đây là đề xuất mỹ thuật trên bục cung thánh +0,800 m theo bản vẽ.' },
       keys: [[35, 1.65, 0, 48.8, 4.4, 0, 56], [37.5, 1.76, 0, 48.8, 4.5, 0, 54], [39.6, 2.2, 0, 48.8, 4.4, 0, 52], [41.2, 2.4, 0, 48.8, 4.2, 0, 50]] },
-    { id: 'altar', chapter: 'inside', bars: 5, light: 'day', roof: true, cut: 'cut', ease: [0, 0.3],
+    { id: 'altar', chapter: 'inside', bars: 5, light: 'day', roof: true, cut: 'cut', ease: [0.2, 0.15],
       en: 'Altar, tabernacle and crucifix', vi: 'Bàn thờ, nhà tạm và thánh giá',
       note: { en: 'The carved Christ hangs on a red cross in an azure niche above the gilded tabernacle, with Our Lady and Saint Joseph in the shrines on either side.', vi: 'Tượng Chúa chịu nạn chạm gỗ trên thánh giá đỏ, trong hốc tường xanh thiên thanh phía trên nhà tạm thếp vàng; Đức Mẹ và Thánh Giuse ở hai bàn thờ bên.' },
-      keys: [[41.2, 2.4, 0, 48.8, 4.2, 0, 50], [41.3, 2.45, 0.6, 47, 2.4, -3.6, 50], [41.5, 2.55, 0, 47.5, 3.2, 0, 46], [41.6, 2.6, 0, 47.5, 5.0, 0, 41], [41.3, 2.45, -0.6, 47, 2.4, 3.6, 50]] },
+      cue: { bar: 1, key: 1 },
+      keys: [
+        [41.2, 2.4, 0, 48.8, 4.2, 0, 50],
+        [41.26, 2.46, 0, 48.8, 5.05, 0, 43],
+        [41.45, 2.65, -0.12, 48.8, 5.45, 0, 39],
+        [41.55, 2.62, -0.42, 48.1, 3.75, 0.15, 46],
+        [41.3, 2.45, -0.6, 47.3, 2.9, 1.15, 50]
+      ] },
     { id: 'look-back', chapter: 'inside', bars: 4, light: 'day', roof: true, cut: 'dissolve', ease: [0.25, 0.1],
       en: 'Looking back to the entrance', vi: 'Nhìn về phía cửa chính',
       note: { en: 'From the sanctuary steps, the whole length of the nave back to the doors.', vi: 'Từ bậc cung thánh nhìn suốt lòng nhà thờ về phía cửa chính.' },
@@ -166,7 +244,14 @@
     { id: 'night-towers', chapter: 'night', bars: 5, light: 'evening', roof: true, cut: 'dissolve', ease: [0.2, 0.5],
       en: 'The towers at night', vi: 'Tháp chuông về đêm',
       note: { en: 'Concealed lights wash the tower stages from below. Fittings, aiming and outputs remain a proposal until product photometry is chosen.', vi: 'Đèn giấu kín hắt sáng các tầng tháp từ bên dưới. Loại đèn, hướng chiếu và công suất vẫn là đề xuất cho đến khi chọn được số liệu quang học của sản phẩm.' },
-      keys: [[-20, 3, -3, 2.4, 11, 0, 48], [-22, 12, -11, 2.45, 19, -10.15, 46], [-20, 22, -15, 2.45, 27, -10.15, 44], [-18, 29, -16, 2.45, 31, -10.15, 44]] },
+      cue: { bar: 2, key: 2 },
+      keys: [
+        [-12, 9, -7, 0, 13, -10.15, 46],
+        [-10, 15, -10, 0, 18, -10.15, 43],
+        [-9, 18.5, -13, 0, 20, -10.15, 41],
+        [-8, 25, -16, 1.1, 27, -10.15, 44],
+        [-7, 31, -19, 2.45, 32, -10.15, 50]
+      ] },
     { id: 'night-veranda', chapter: 'night', bars: 6, light: 'evening', roof: true, cut: 'dissolve', ease: [0.4, 0.2], walk: true,
       en: 'Along the veranda at night', vi: 'Dọc hàng hiên về đêm',
       note: { en: 'Path lights guide the way along the veranda, and the windows glow from the nave inside. The lighting is the proposal as the viewer draws it.', vi: 'Đèn lối đi dẫn bước dọc hàng hiên, các cửa sổ sáng lên từ lòng nhà thờ bên trong. Ánh sáng là phương án đề xuất theo cách hiển thị của mô hình.' },
@@ -185,7 +270,14 @@
       card: { at: 24, small: 'Với tình yêu dành cho giáo xứ và quê hương\nWith love for our parish and our hometown', title: 'Nhà thờ Thạch Bi', line: 'Hẹn gặp lại ở quê nhà · Until we meet again at home',
         foot: ['Design-development model, not a construction-approved design · Mô hình phát triển thiết kế, chưa phải thiết kế được duyệt để thi công',
           'Music generated in the viewer: an original homeland theme and “Ave Maria” (Bach–Gounod) · Nhạc do mô hình tạo ra: giai điệu quê hương và “Ave Maria” (Bach–Gounod)'] },
-      keys: [[-12.5, 1.4, 1.2, 2.4, 9, 0, 54], [-21, 2.8, 4.2, 2.4, 13, 0, 50], [-30, 5.2, 7, 2.4, 18, 0, 46], [-40, 7.8, 9.5, 2.6, 22, 0, 44]] }
+      cue: { bar: 5, key: 2 },
+      keys: [
+        [-15, 1.4, 2.8, 2.4, 9, 0, 54],
+        [-26, 4, 6, 2.4, 13.7, 0, 52],
+        [-46, 7.5, 7.5, 2.4, 17.7, 0, 53],
+        [-54, 9, 4, 2.4, 17.6, 0, 50],
+        [-59, 10, 0, 2.4, 17.7, 0, 49]
+      ] }
   ];
 
   /* ------------------------------------------------------ technical tours
@@ -689,6 +781,11 @@
   // at heel strike and 15 mm to either side over a pair of steps, both fading
   // out as the walker slows to a stop.
   const STRIDE = 0.72, BOB = 0.025, SWAY = 0.015, WALKING = 0.6;
+  const table = (values, x) => {
+    const f = Math.min(1, Math.max(0, x)) * (values.length - 1), i = Math.min(values.length - 2, Math.floor(f));
+    return lerp(values[i], values[i + 1], f - i);
+  };
+
   function prepare(reel) {
     reel.length = 0;
     // A scene marked `flow` carries on the curve of the scene before it (they
@@ -726,6 +823,13 @@
       const speed = x => x < RAMP ? lerp(from, 1, smooth(x / RAMP)) : x > 1 - RAMP ? lerp(to, 1, smooth((1 - x) / RAMP)) : 1;
       shot.timing = [0];
       for (let i = 1; i <= 120; i++) shot.timing.push(shot.timing[i - 1] + speed((i - 0.5) / 120));
+      if (shot.cue) {
+        // A downbeat pins a composition, without stopping the camera there.
+        const { bar, key } = shot.cue;
+        const at = table(shot.timing, bar / shot.bars) / shot.timing.at(-1);
+        const shift = shot.travel[key * STEPS] / shot.travel.at(-1) - at;
+        shot.sync = { at, shift, time: shot.start + bar * reel.bar };
+      }
     });
     return reel;
   }
@@ -739,11 +843,6 @@
     grid: prepare({ id: 'grid', name: 'Electrical grid tour', file: 'electrical-grid-tour', technical: true, wiring: true, bar: BAR, shots: GRID_SHOTS, chapters: { tour: { en: 'Electrical grid', vi: 'Hệ thống điện' } } })
   };
   let reel = FILMS.full;
-  const table = (values, x) => {
-    const f = Math.min(1, Math.max(0, x)) * (values.length - 1), i = Math.min(values.length - 2, Math.floor(f));
-    return lerp(values[i], values[i + 1], f - i);
-  };
-
   function shotAt(time, of = reel) {
     const t = Math.min(of.length - 1e-4, Math.max(0, time));
     return of.shots.find(shot => t < shot.start + shot.duration) || of.shots[of.shots.length - 1];
@@ -753,7 +852,14 @@
   // Where along the keys (in key segments) the camera is at a share of the shot.
   function placeAt(shot, local) {
     const done = table(shot.timing, Math.min(1, Math.max(0, local))) / shot.timing[shot.timing.length - 1];
-    const wanted = done * shot.travel[shot.travel.length - 1];
+    // Smoothstep on either side keeps the incoming/outgoing speeds and the
+    // slope at the cue. All clocks (including footsteps and export) use this.
+    let progress = done;
+    if (shot.sync) {
+      const { at, shift } = shot.sync;
+      progress += shift * smooth(done <= at ? done / at : (1 - done) / (1 - at));
+    }
+    const wanted = progress * shot.travel.at(-1);
     let lo = 0, hi = shot.travel.length - 1;
     while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (shot.travel[mid] <= wanted) lo = mid; else hi = mid; }
     return (lo + (wanted - shot.travel[lo]) / (shot.travel[hi] - shot.travel[lo])) / STEPS;
@@ -1004,6 +1110,17 @@
     return { events, held, add, tie, chordal };
   }
 
+  // Original four-beat flute responses. The belfry calls, the shrine replies,
+  // then the figure turns upwards under the arch. It returns more softly at
+  // dusk and resolves under the closing view. No added part over Ave Maria.
+  const RESPONSES = {
+    facade: ['A4:1.5 G4:.5 D4:2', .56, -.33],
+    grace: ['E5:1 G5:.5 A5:.5 E5:2', .48, .33],
+    portal: ['A4:.5 C5:.5 E5:1 A5:2', .45, 0],
+    'night-towers': ['C5:1.5 A4:.5 D5:2', .36, -.33],
+    closing: ['A4:1 C5:1 E5:2', .46, 0]
+  };
+
   function compose() {
     const { events, held, add, tie, chordal } = voices();
     let bar = chordal(HOMELAND, 0);
@@ -1038,6 +1155,19 @@
     held.clear();
     bar = chordal(NOCTURNE, bar);
     bar = chordal(FINALE, bar);
+    for (const shot of SHOTS) {
+      const response = RESPONSES[shot.id];
+      if (!response) continue;
+      const [phrase, level, pan] = response, time = shot.sync.time;
+      // Leave space for the answer by lifting the running upper part for a bar.
+      for (const event of events) {
+        if (event.time >= time && event.time < time + BAR && event.voice === 'quavers') event.level *= .22;
+      }
+      for (const n of tune(phrase, time)) {
+        const event = add('homeland', 'response', n.time, n.length - .06, n.note, 'broken', level);
+        event.pan = pan;
+      }
+    }
     // The last chord rings on under the closing card.
     const end = bar * BAR;
     for (const event of events) if (Math.abs(event.time + event.length - end) < 0.07) event.length = end - event.time + 0.2;
@@ -1375,7 +1505,7 @@
       const drift = ((event.note * 7919 + Math.round(event.time * 1000)) % 13 - 6) * 0.25;
       const frequency = 440 * Math.pow(2, (event.note - 69) / 12 + drift / 1200);
       const pan = ctx.createStereoPanner();
-      pan.pan.value = organPan(event); pan.connect(music.epoch[TREMULANT.has(event.stops) ? 1 : 0]);
+      pan.pan.value = event.pan ?? organPan(event); pan.connect(music.epoch[TREMULANT.has(event.stops) ? 1 : 0]);
       let loudest = 0;
       STOPS[event.stops].forEach(([tone, pitch, level, cents = 0], rank) => {
         const pipe = ctx.createOscillator(), gain = ctx.createGain(), peak = level * event.level * 0.2;
@@ -1998,7 +2128,9 @@
     if (!film.paused) {
       if (ctx && ctx.state === 'running') {
         if (!music.synced) { music.synced = true; musicSeek(film.time); }
-        film.time = ctx.currentTime - music.zero;
+        // Seeking queues 60 ms ahead. Hold the requested frame during that
+        // lead-in so a cut never flashes the previous shot on a fast display.
+        film.time = Math.max(film.time, ctx.currentTime - music.zero);
         musicPump();
       } else if (!(ctx && music.synced && performance.now() - music.waking < 700)) {
         if (music.synced) music.synced = false;

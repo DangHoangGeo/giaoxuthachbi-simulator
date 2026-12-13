@@ -14,21 +14,30 @@
     const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
     const p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
     let vertexOffset = 0, indexOffset = 0;
-    for (const { geo, matrix } of parts) {
+    for (const { geo, matrix, flipWinding = false } of parts) {
       // Work on one temporary geometry at a time only if normals are absent.
       const g = geo.attributes.normal ? geo : geo.clone();
       if (!g.attributes.normal) g.computeVertexNormals();
       const a = g.attributes;
-      nm.getNormalMatrix(matrix);
+      if (matrix) nm.getNormalMatrix(matrix);
       for (let i = 0; i < a.position.count; i++) {
-        p.fromBufferAttribute(a.position, i).applyMatrix4(matrix);
-        n.fromBufferAttribute(a.normal, i).applyMatrix3(nm).normalize();
+        p.fromBufferAttribute(a.position, i);
+        n.fromBufferAttribute(a.normal, i);
+        if (matrix) {
+          p.applyMatrix4(matrix);
+          n.applyNormalMatrix(nm);
+        }
         p.toArray(position, (vertexOffset + i) * 3);
         n.toArray(normal, (vertexOffset + i) * 3);
         if (a.uv) { uv[(vertexOffset + i) * 2] = a.uv.getX(i); uv[(vertexOffset + i) * 2 + 1] = a.uv.getY(i); }
       }
       const count = g.index ? g.index.count : a.position.count;
       for (let i = 0; i < count; i++) index[indexOffset + i] = vertexOffset + (g.index ? g.index.getX(i) : i);
+      if (flipWinding) for (let i = indexOffset; i < indexOffset + count; i += 3) {
+        const second = index[i + 1];
+        index[i + 1] = index[i + 2];
+        index[i + 2] = second;
+      }
       vertexOffset += a.position.count; indexOffset += count;
       if (g !== geo) g.dispose();
     }

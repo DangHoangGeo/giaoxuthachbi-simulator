@@ -17,7 +17,7 @@ Each row refers to visible families, not a count of independently verified insta
 | Tower cross, ball, lantern, dome and corner pinnacles; both towers, four faces where visible | `towers.js`: tower cross/lantern/dome; corner pinnacles use the shared `pinnacleCrown()` (E01B aedicule pier crown, scaled to native base/apex) | E01B T01–T03; E02 T17; [tower witnesses](tower-witnesses.json), [balcony witnesses](tower-balcony-witnesses.json). Outline transcribed; carving, sections, fixing and hidden faces remain concept/hold. |
 | Tower stepped balcony and corner posts | `towers.js`: balcony panels/posts; separate procedural geometry | E01B T03 and E02 T17; [balcony record](tower-balcony.md): 17 stepped panels per face in the model, rear/inner repetition derived. Sections, corner closure and light occlusion ENG-041 remain open. |
 | Tower upper great arches, paired louvres, roses and small crosses | `towers.js`: named stage arch, rose and louvre meshes, `K.bloom`; repeated on front, outside and derived inside/rear faces | E01B T04, T06–T10; E02 T18–T20; [tower](towers.md) and [other faces witnesses](tower-other-faces-witnesses.json). Arch boundaries/centres traced, rose carving, louvre sections and relief illustrative; ET difference held. |
-| Tower pier bases, flutes, foliate capitals and cornices | `towers.js`: `Tower pier capital foliage`, `Tower pier fluted field` (E01B flute ends, `spec.flutes`), pier and entablature groups; shared `pilasterCapital(w,h)`, `flutedField` | E01B T05, T08, T11; PT15A T15; [tower record](towers.md), `facade.csv` F33–F35. Drawn bands and pier envelopes transcribed; foliate carving, curved mouldings and structural sections not confirmed. |
+| Tower pier bases, flutes, foliate capitals and cornices | `towers.js`: `Tower pier capital foliage` fitted from `detail-towers-profile.js`, `Tower pier fluted field` (E01B flute ends, `spec.flutes`), pier and entablature groups | E01B T05, T08, T11; E02 side elevation; PT15A T15; [tower record](towers.md#carved-capital-bands-and-returns--22-november-2026), `facade.csv` F33–F35. Carved returns are DERIVED; relief, curved mouldings and structural sections remain open. |
 | Tower Greek key and ground arch spandrel leaves | `towers.js`: `Tower base Greek-key frieze`, `Tower front spandrel spray`, `Tower side spandrel spray · E02`; `facade.js`: `Facade arch spandrel leaf · E01B T12`; shared `meanderGeo(len,h)` and `towerSpandrel(profile, stroke, sagitta)` | E01B T11–T13, E02 T14; [spandrel review](tower-spandrel-review.md). T12 leaf traced and placed at every full-size copy in E01B/E02 (towers, central portal, side bays); relief concept. Greek key remains illustrative. |
 | Tower blind front arches and outer side window surrounds | `towers.js`: front/blind-arch and outer-ground opening groups and capital foliage | E01B T13 front; E02 T14 outer side; [tower record](towers.md). Their openings differ; retained wall-plane discrepancy and unverified 3D profiles remain open. |
 | Central front pilasters, capitals, cornices and fleur cresting | `facade.js`: central facade pier/capital groups, `tallFleur`, `smallFleur`, `Pier pinnacle crown` and `Central aedicule pier crown`, fluted panels and `Central aedicule pier capital foliage · E01B` (traced); shared `fleur`, `pilasterCapital`, `pinnacleCrown` | E01B sheet 1 and PT10/PT15; [facade](../facade-model.md), [front witnesses](front-witnesses.json), `facade.csv`. Envelope and levels traced; relief, moulding and crest detail illustrative. |
@@ -54,3 +54,38 @@ The first motif selected for detailed work is recorded in the [tower-front spand
 - Light traced tubes (sagitta ≥ 3 mm) step arcs at up to 45° instead of 30°. The chord error on their 20–60 mm arcs is 1–4 mm.
 - The side-window archivolt bands use 20 curve segments instead of 48.
 - The large single EW/E03 gable carvings use 4-sided tubes instead of 6.
+
+## Hollow pier flutes · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The [shared ornament builder](../../Thach_Bi_Viewer/exterior-ornament.js)
+now returns a curved lining in each of the three existing grooves. Looking
+across the piers, the hollow catches a narrow highlight on one side and
+falls into shade on the other. The same profile serves the towers, central
+front, veranda and gable piers.
+
+- **DRAWING SHOWN / MODEL TRANSCRIPTION** — 23 October 2026 revision, sheet 1
+  E01B, E02 and EW. See the [tower flute centres](towers.md#pier-capitals-and-flute-position),
+  the [front record](front.md) and the [side elevations](sides.md). The
+  end-arc radius remains 0.025 m. Typical centre-to-centre spacing is
+  0.110 m. Narrow gables retain their existing reduced spacing. The two
+  elevation limits of a slot and its offset from the shaft axis stay with
+  each caller. No new dimension was taken from a concept image.
+- **CONCEPT** — In the panel's local outward direction, the groove touches
+  the old bed at 0.002 m and rises 0.018 m at its edges. The field still
+  ends at 0.030 m from the support face. Ten segments across the section,
+  smooth normals and short returns at both stops add 56 triangles per groove
+  inside the existing mesh. No shaft or structural core is cut.
+- [Model checks](../../scripts/verify_model.cjs) cast rays through the three
+  slots and compare opposing normals, section depths, one rounded end and
+  the panel envelope. The central façade has 234,856 triangles, below its
+  existing 240,000 limit. The [drawing comparison](../../scripts/verify_exterior_dwg.cjs)
+  and [site checks](../../scripts/verify_construction.cjs) retain their limits.
+  The finish section, drainage, cleaning access, attachment and durability
+  still need architect, artisan and engineer review. ISSUE-R06 and ENG-043
+  remain open.
+
+### Front arch orders · 13 December 2026
+
+The [entrance and great arches](../facade-model.md#rolled-entrance-orders--13-december-2026) and [tower fronts](towers.md#front-arch-sections--13-december-2026) now share a rolled stone section. **CONCEPT** within the existing profiles, with no new equipment, scheduled items or finish materials.

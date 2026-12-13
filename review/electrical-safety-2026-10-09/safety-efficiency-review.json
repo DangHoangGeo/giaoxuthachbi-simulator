@@ -1,53 +1,53 @@
 {
  "schema": 1,
  "status": "DERIVED / CONCEPT / ENGINEERING HOLD · comparison screens only",
- "model_git_revision": "0addaba22a2611ada6cede28ef7aaa7540ce4007",
+ "model_git_revision": "b1f9ea510c446725acb930b2ddef94f7446e6903",
  "source_sha256": {
   "Thach_Bi_Viewer/texture-memory.js": "72577d7b26b047e98c1477db7982836bd3798edf6c8e3d136150a50e8a43b5f0",
-  "Thach_Bi_Viewer/render-batches.js": "3cb7d3a4a956d730174683067314edc81484d88d6ee1055bfaf5cc07db5725e1",
+  "Thach_Bi_Viewer/render-batches.js": "3c403c2e5a8648b7edd1a41a4e66067ff6bd94df4d477f6fd92fe1aa6f21eb28",
   "Thach_Bi_Viewer/references.js": "883e6daa9d9c6a27425ac848c4757296dece5a0748409a7cdebde96b94e1ec20",
   "Thach_Bi_Viewer/glass-art.js": "4003d0587858f952b532fb65313b0f75157fd9205b60817d26354668d1e2205a",
-  "Thach_Bi_Viewer/carving.js": "5f4427e1a65adfb3e3ebd68b69acd3a1781b1875999684eb140d60e530570c11",
-  "Thach_Bi_Viewer/exterior-ornament.js": "82d1f3403781afde80e434d3f7f311ed4e19a5741ce7fd6ccd7c86dd625f9aa4",
+  "Thach_Bi_Viewer/carving.js": "4099b285050f6453233a2f5423402f1edab86781a00b3296114c4559d661e77b",
+  "Thach_Bi_Viewer/exterior-ornament.js": "f36286d63f66399b4cec5b9f51fea905abc0e50a3c29606e9b5065e92451cd4c",
   "Thach_Bi_Viewer/tower-spandrel-profile.js": "37e1c2474c1991b00f840e3e0a0aa07ad7282d2d79848311c489acf0113bdd86",
   "Thach_Bi_Viewer/facade-crest-profile.js": "ffa928c22e94943031ea561b6ecdc55805021648020006d06f79a61308be859a",
   "Thach_Bi_Viewer/detail-towers-profile.js": "0e38e0d471043202d37db93489985d979dbf5c94435a96ccc61b3cfbefad1ce2",
   "Thach_Bi_Viewer/detail-front-profile.js": "4b6887fe22be2d6bf1feac231d2e8d4d25b3cfddbefe56f6707a5a404270d58f",
-  "Thach_Bi_Viewer/detail-rear-profile.js": "40e38e3cf2c5b69bf4b732019c5d8c12364d4206db399343eb19f64e52f7ead9",
+  "Thach_Bi_Viewer/detail-rear-profile.js": "06606f7d8d2507166a5176be0e61ecdbee0f0860d2d3e8b7625bb19ca0aa6023",
   "Thach_Bi_Viewer/detail-sides-profile.js": "395b061e84c58efd72cc9f70ba4f361d51aedbefd730baa8b1d99f131459ff61",
   "Thach_Bi_Viewer/entrance-approach.js": "e2df9405854a7fa3c4d889c4e5e7a4355846248e406dcc48d100b99a9f08fd7d",
-  "Thach_Bi_Viewer/decoration.js": "1c2ddc42f14c95406cce3ca826aef4896d3e56d1b11e7f83234feec5343eaf6f",
-  "Thach_Bi_Viewer/interior-finish.js": "c435f619f905b24a2b7379313eaa29966c0383fb898530f6e6b10ffc0ba4c70c",
+  "Thach_Bi_Viewer/decoration.js": "c03704be0114290268364df0407a4c1d4e030f6dfd2ee0d04bb2eeae8323cc34",
+  "Thach_Bi_Viewer/interior-finish.js": "7b27e578036def12dffef531e54aaef91587134e85ecd97668e97a077e66b72e",
   "Thach_Bi_Viewer/sanctuary-furnishings.js": "6d43535c66db5f1206384a3a9a3bec51b787907ffb5ec1b43582e31fd5be0dfb",
-  "Thach_Bi_Viewer/landscape-trees.js": "35210c71bc9082117a3e4eab1bea01c57ecdcb8059116d3cf89fbd1955e49b84",
+  "Thach_Bi_Viewer/landscape-trees.js": "117cc458ac32df27e580dbba975618f54ba9fca3ced08a7caed260fa2aa6b5f6",
   "Thach_Bi_Viewer/site-stone.js": "4de07d04cdc0e0f53d9f24e8b038724744fc77a7477d87d71231be73a2295aff",
-  "Thach_Bi_Viewer/facade-grandeur.js": "a4fe505fcc59918ce842c908754b1b27bc9904c51ac6ee268584f4ca1a64e77d",
-  "Thach_Bi_Viewer/sanctuary.js": "406b5a7cffa455fabb01a710f1f6c2172c6d02b516c9a7305bf043899dc5695a",
-  "Thach_Bi_Viewer/facade.js": "d5138c97bd195680f927463f9aaa0c5d388977d3ebfbb520e197e04ef2896e5e",
+  "Thach_Bi_Viewer/facade-grandeur.js": "2aa66173ba62d2035ebf2592f0690511d21932cefbe6d557b5fa83a8ad91d546",
+  "Thach_Bi_Viewer/sanctuary.js": "b0f7831d160d18131cbe5aac827da70ac70fdfc6be2b4e2f28dd0a754b3daa98",
+  "Thach_Bi_Viewer/facade.js": "3aa76eef9ae5c5259b9e4918b69cd5027568fb12c979a5a6d8ad579b5c106a9e",
   "Thach_Bi_Viewer/marian-art.js": "cbbba54c0d5f34676bd93d1ccc2a6237ee635dd578c32d8624295f54438dcc79",
   "Thach_Bi_Viewer/porches.js": "7369386ae582a2d2bd1c0158cd30cee322d60d097e4013cfeb1caee425afe067",
   "Thach_Bi_Viewer/stations.js": "17979bbe379cc9b5286e5ec4f090708bdf75e20e544dc44f6c777251a35bb625",
-  "Thach_Bi_Viewer/towers.js": "ec2f29a3161fc759e3de7b71449491b2a98e62f82ec2ab38b03b3a87efd2376a",
-  "Thach_Bi_Viewer/roofline.js": "fe6484d1a330f4d6616b6dfef6b440cfdc9612263b6c6d34c7244c37d7812d78",
-  "Thach_Bi_Viewer/realism.js": "646b51f1fde602736c425c40cbe16b722dc398889b3108543d4947f0bcd3973b",
-  "Thach_Bi_Viewer/planning.js": "392b799e84ad7f54c42c0219fc5cd4c777c241d884bcc45be86d7c125f5e5d09",
+  "Thach_Bi_Viewer/towers.js": "cddc18ede3f2409f2260ab9ce6ae8f571022e161a68ddb22710c79d382799514",
+  "Thach_Bi_Viewer/roofline.js": "2bd9f3eeabed116361b4b28f41b2b5e464b0be479fb30b8f6be9f503706fd16d",
+  "Thach_Bi_Viewer/realism.js": "90c9a53895f85f88264150259a7fa064fd52c663037310c3c6ab602991e544c1",
+  "Thach_Bi_Viewer/planning.js": "ecfa50611d123e882e9db95fb6ed8b9552388a5ea5f7a3554f56024a044db280",
   "Thach_Bi_Viewer/simulator/physics.js": "c93a4a920d3f481cbb5e1c86fbeabb28f7fdb8203173d5b94f83f1016068074d",
   "Thach_Bi_Viewer/simulator/catalog.js": "7430f9f7cde950cd24718c734a8ebdc718ffcfacaca8e996ac563811be187664",
   "Thach_Bi_Viewer/simulator/veranda-review.js": "cda63e962a9dc9a3ec8f18ed267752a0e32f4872d3e69a54ef344f3a5fc5c622",
   "Thach_Bi_Viewer/simulator/doorhead-review.js": "00422219053377979f9294b2691a05acff5819289297b14d433912b0358b48fe",
-  "Thach_Bi_Viewer/simulator/engine.js": "c0c63c3e9eb6029fe2d56866dcbb4ef381f566fc898c07d9de88dc55a9c8bf7a",
+  "Thach_Bi_Viewer/simulator/engine.js": "d54b786a7f23c7c24991d0500e03ba752243fe3058313bcf5547f75802f22191",
   "Thach_Bi_Viewer/simulator/light-grid.js": "b6cf76a1acb902a46d58daf7c2bbcf70b0e615d9e5f9fb8108c8cf37c4110eb4",
-  "Thach_Bi_Viewer/simulator/persistent-lighting.js": "85e2ebee44574c098529aabea21ee6a9f5558bd4beee8b8ad6d6aa09311ce899",
-  "Thach_Bi_Viewer/simulator/design.js": "949042f4c94ada6127367b681c5384aa641dbdf2e0bb97c1dc52bcaa392832e0",
+  "Thach_Bi_Viewer/simulator/persistent-lighting.js": "2780b86d2bf4126e50e30156b7f3a5ff5c2924c180b9af24883aed72ded36432",
+  "Thach_Bi_Viewer/simulator/design.js": "13db6f1e74b7a7ccd159e7476862c6b52ce92d9640393d90d135e99dddbc4aed",
   "Thach_Bi_Viewer/simulator/analysis.js": "5245fad1537146093b03cf4aff74c62673f766134b082de59e796d5f8d3e17db",
-  "Thach_Bi_Viewer/simulator/electrical.js": "6137d3c6bf80d07d6ddaa05bf3ba2eee68da0a50fb828462216e9e9fef1562c6",
+  "Thach_Bi_Viewer/simulator/electrical.js": "f6c98a75e708a9981b72e5aec2ec2fc2a3d522c7cc923631cded56a014408c6a",
   "Thach_Bi_Viewer/simulator/installation-review.js": "57ef9d55066bbdad167495ac70e74974fcf00da1e1ca7a43b74bb14399256b83",
-  "Thach_Bi_Viewer/bundle.js": "52b830d56cac5fa23879f2c84a4b5d84b5d10d7fb6ba93fe50c3a65c4a6f9081",
+  "Thach_Bi_Viewer/bundle.js": "f58331a237c628f1c498c93a7de45de31144d74b7628ab969194232d612c7583",
   "scripts/lib/study_model.cjs": "eaad1fc9f74707949b9c439353f43e390007941c928ecc544fa461ebc54d3ad1",
   "scripts/export_electrical_loads.cjs": "066af5453cb3e782abe4cfaf585b6cd9b04ebafad050e18c73615e7ca6fdca2b",
-  "docs/electrical-grid/electrical-systems.json": "9fa38718d33a71797872ea7a498d749e95df3032bc033cc63f6c8d0b0da323aa",
-  "docs/electrical-grid/equipment-layout.json": "1550e9e89018fafebaf730611c5b3e65b1be2bdbfc7e70e336f4a1ce7b5fe90c",
-  "docs/electrical-grid/categories/manifest.json": "2b166b1dfd0bf03a3139e8c1ebdcc71d186630cf48723e1c4614904073edbc36"
+  "docs/electrical-grid/electrical-systems.json": "7709c512247450569f9f46ca138e30dc13c8b63f6ca58ac54fcad150268269af",
+  "docs/electrical-grid/equipment-layout.json": "4a8e254d7a4fcecbe44735911dadc2fff4f10a5cf649d60c37b3b6fae38f5226",
+  "docs/electrical-grid/categories/manifest.json": "c333b3aa9d8fa5202ee65160b66412b639bddf322b38e57d4c3e07141b570809"
  },
  "default_scene": "Full service · evening",
  "assumptions": {
@@ -613,7 +613,7 @@
    "full_service_w": 0,
    "longest_path_m": 46.84,
    "farthest_route": "drop:DB2:F4:fan:-1:F250",
-   "feeder_from_db1_m": 94.96313,
+   "feeder_from_db1_m": 86.84313,
    "route_m": 78.96,
    "exterior_points": 0,
    "open_weather_points": 0,
@@ -820,7 +820,7 @@
    "full_service_w": 34.0,
    "longest_path_m": 51.104023,
    "farthest_route": "drop:DB2:L10:light:-1:L-STATUE-C-ARCH",
-   "feeder_from_db1_m": 94.96313,
+   "feeder_from_db1_m": 86.84313,
    "route_m": 238.920741,
    "exterior_points": 15,
    "open_weather_points": 15,
@@ -1165,7 +1165,7 @@
    "full_service_w": 942.222222,
    "longest_path_m": 60.055,
    "farthest_route": "drop:DB2:L6:light:-1:L164",
-   "feeder_from_db1_m": 94.96313,
+   "feeder_from_db1_m": 86.84313,
    "route_m": 514.586669,
    "exterior_points": 26,
    "open_weather_points": 26,
@@ -1234,7 +1234,7 @@
    "full_service_w": 0,
    "longest_path_m": 85.880934,
    "farthest_route": "drop:EB1:L7:light:-1:L220",
-   "feeder_from_db1_m": 97.66313,
+   "feeder_from_db1_m": 89.54313,
    "route_m": 157.041868,
    "exterior_points": 2,
    "open_weather_points": 0,
@@ -1372,7 +1372,7 @@
    "full_service_w": 298,
    "longest_path_m": 38.086,
    "farthest_route": "drop:DB2:L9:light:-1:L137",
-   "feeder_from_db1_m": 94.96313,
+   "feeder_from_db1_m": 86.84313,
    "route_m": 95.736,
    "exterior_points": 6,
    "open_weather_points": 6,
@@ -1855,7 +1855,7 @@
    "full_service_w": 0,
    "longest_path_m": 21.85,
    "farthest_route": "drop:EB1:P3:power:-1:P-TOWER-B",
-   "feeder_from_db1_m": 97.66313,
+   "feeder_from_db1_m": 89.54313,
    "route_m": 21.85,
    "exterior_points": 1,
    "open_weather_points": 1,
@@ -1924,7 +1924,7 @@
    "full_service_w": 0,
    "longest_path_m": 6.45,
    "farthest_route": "drop:EB1:P4:power:1:P-TOWER-H",
-   "feeder_from_db1_m": 97.66313,
+   "feeder_from_db1_m": 89.54313,
    "route_m": 6.45,
    "exterior_points": 1,
    "open_weather_points": 1,
@@ -2941,9 +2941,9 @@
     "within_0_05_m": 15.667255,
     "within_0_30_m_wing_raceway": 9.909464,
     "closest_mains_routes": [
-     "feeder:DB2",
      "trunk:LC1:L2:light:-1",
-     "feeder:AV1"
+     "feeder:AV1",
+     "drop:LC1:LS:light:-1:L-STATION-14-A"
     ]
    },
    {
@@ -3048,9 +3048,9 @@
     "within_0_05_m": 14.91445,
     "within_0_30_m_wing_raceway": 9.909464,
     "closest_mains_routes": [
+     "feeder:DB2",
      "trunk:LC1:L2:light:1",
-     "feeder:AV1",
-     "drop:LC1:LS:light:1:L-STATION-1-A"
+     "feeder:AV1"
     ]
    },
    {
@@ -3155,7 +3155,7 @@
     "within_0_05_m": 14.987143,
     "within_0_30_m_wing_raceway": 9.785845,
     "closest_mains_routes": [
-     "feeder:DB2",
+     "trunk:LC1:L2:light:-1",
      "feeder:AV1",
      "drop:FC1:F2:fan:-1:F-NAVE-B-2P"
     ]
@@ -3183,7 +3183,7 @@
     "within_0_05_m": 14.234339,
     "within_0_30_m_wing_raceway": 9.785845,
     "closest_mains_routes": [
-     "trunk:LC1:L2:light:1",
+     "feeder:DB2",
      "feeder:AV1",
      "drop:FC1:F2:fan:1:F-NAVE-H-2P"
     ]
@@ -3211,9 +3211,9 @@
     "within_0_05_m": 15.933614,
     "within_0_30_m_wing_raceway": 9.914797,
     "closest_mains_routes": [
-     "feeder:DB2",
      "trunk:LC1:L2:light:-1",
-     "feeder:AV1"
+     "feeder:AV1",
+     "drop:LC1:LS:light:-1:L-STATION-14-A"
     ]
    },
    {
@@ -3344,9 +3344,9 @@
     "within_0_05_m": 15.18081,
     "within_0_30_m_wing_raceway": 9.914797,
     "closest_mains_routes": [
+     "feeder:DB2",
      "trunk:LC1:L2:light:1",
-     "feeder:AV1",
-     "drop:LC1:LS:light:1:L-STATION-1-A"
+     "feeder:AV1"
     ]
    },
    {
@@ -3477,7 +3477,7 @@
     "within_0_05_m": 14.955342,
     "within_0_30_m_wing_raceway": 10.206987,
     "closest_mains_routes": [
-     "feeder:DB2",
+     "trunk:LC1:L2:light:-1",
      "drop:FC1:F2:fan:-1:F-NAVE-B-2P",
      "feeder:AV1"
     ]
@@ -3493,7 +3493,7 @@
     "within_0_30_m_wing_raceway": 0.0,
     "closest_mains_routes": [
      "drop:DB2:L9:light:-1:L182",
-     "feeder:DB2",
+     "trunk:DB2:L9:light:-1",
      "trunk:DB2:L6:light:-1"
     ]
    },
@@ -3508,7 +3508,7 @@
     "within_0_30_m_wing_raceway": 0.0,
     "closest_mains_routes": [
      "drop:DB2:L9:light:-1:L182",
-     "feeder:DB2",
+     "trunk:DB2:L9:light:-1",
      "trunk:DB2:L6:light:-1"
     ]
    },
@@ -3552,7 +3552,7 @@
     "within_0_05_m": 14.202537,
     "within_0_30_m_wing_raceway": 10.206987,
     "closest_mains_routes": [
-     "trunk:LC1:L2:light:1",
+     "feeder:DB2",
      "drop:FC1:F2:fan:1:F-NAVE-H-2P",
      "feeder:AV1"
     ]
@@ -3568,8 +3568,8 @@
     "within_0_30_m_wing_raceway": 0.0,
     "closest_mains_routes": [
      "drop:DB2:L9:light:1:L189",
-     "trunk:DB2:L9:light:1",
-     "trunk:DB2:L9:light:-1"
+     "feeder:DB2",
+     "trunk:DB2:L6:light:1"
     ]
    },
    {
@@ -3584,7 +3584,7 @@
     "closest_mains_routes": [
      "drop:DB2:L9:light:1:L190",
      "drop:DB2:L9:light:1:L189",
-     "trunk:DB2:L9:light:1"
+     "feeder:DB2"
     ]
    },
    {
@@ -3724,6 +3724,7 @@
    "Cleaning": 5,
    "Night security": 5,
    "All off": 5,
+   "Evening Mass · balanced": 5,
    "Evening visit": 5,
    "Daytime visit": 5
   },
@@ -3782,78 +3783,78 @@
    },
    "db2_fixed_planning_a": 13.129361,
    "db2_with_events_a": 77.129361,
-   "db2_feeder_m": 94.96313,
+   "db2_feeder_m": 86.84313,
    "db2_feeder": [
     {
      "area_mm2": 10,
      "ampacity_a": 23.621,
-     "single_phase_fixed_percent": 2.656237,
-     "single_phase_with_events_percent": 15.604254,
+     "single_phase_fixed_percent": 2.429111,
+     "single_phase_with_events_percent": 14.269983,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 4.505675,
-     "three_phase_fixed_only_percent": 2.656237,
+     "three_phase_with_events_percent": 4.120409,
+     "three_phase_fixed_only_percent": 2.429111,
      "three_phase_ampacity_ok": false,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 4.505675,
+       "feeder_percent": 4.120409,
        "circuit_percent": 0.625024,
-       "total_percent": 5.130699,
+       "total_percent": 4.745433,
        "budget_percent": 5.0,
-       "within_budget": false
+       "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 4.505675,
+       "feeder_percent": 4.120409,
        "circuit_percent": 0.184504,
-       "total_percent": 4.690179,
+       "total_percent": 4.304913,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 2.656237,
+       "feeder_percent": 2.429111,
        "circuit_percent": 1.13013,
-       "total_percent": 3.786367,
+       "total_percent": 3.559241,
        "budget_percent": 3.0,
        "within_budget": false
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 2.656237,
+       "feeder_percent": 2.429111,
        "circuit_percent": 0.893512,
-       "total_percent": 3.549749,
+       "total_percent": 3.322622,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 2.656237,
+       "feeder_percent": 2.429111,
        "circuit_percent": 0.392774,
-       "total_percent": 3.049011,
+       "total_percent": 2.821885,
        "budget_percent": 3.0,
-       "within_budget": false
+       "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 2.656237,
+       "feeder_percent": 2.429111,
        "circuit_percent": 0.501288,
-       "total_percent": 3.157525,
+       "total_percent": 2.930399,
        "budget_percent": 3.0,
-       "within_budget": false
+       "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 2.656237,
+       "feeder_percent": 2.429111,
        "circuit_percent": 0.056674,
-       "total_percent": 2.712911,
+       "total_percent": 2.485785,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -3863,73 +3864,73 @@
     {
      "area_mm2": 16,
      "ampacity_a": 31.837,
-     "single_phase_fixed_percent": 1.692674,
-     "single_phase_with_events_percent": 9.943731,
+     "single_phase_fixed_percent": 1.547938,
+     "single_phase_with_events_percent": 9.093474,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 2.871219,
-     "three_phase_fixed_only_percent": 1.692674,
+     "three_phase_with_events_percent": 2.62571,
+     "three_phase_fixed_only_percent": 1.547938,
      "three_phase_ampacity_ok": false,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 2.871219,
+       "feeder_percent": 2.62571,
        "circuit_percent": 0.625024,
-       "total_percent": 3.496243,
+       "total_percent": 3.250734,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 2.871219,
+       "feeder_percent": 2.62571,
        "circuit_percent": 0.184504,
-       "total_percent": 3.055722,
+       "total_percent": 2.810213,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 1.692674,
+       "feeder_percent": 1.547938,
        "circuit_percent": 1.13013,
-       "total_percent": 2.822803,
+       "total_percent": 2.678068,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 1.692674,
+       "feeder_percent": 1.547938,
        "circuit_percent": 0.893512,
-       "total_percent": 2.586185,
+       "total_percent": 2.44145,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 1.692674,
+       "feeder_percent": 1.547938,
        "circuit_percent": 0.392774,
-       "total_percent": 2.085448,
+       "total_percent": 1.940713,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 1.692674,
+       "feeder_percent": 1.547938,
        "circuit_percent": 0.501288,
-       "total_percent": 2.193961,
+       "total_percent": 2.049226,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 1.692674,
+       "feeder_percent": 1.547938,
        "circuit_percent": 0.056674,
-       "total_percent": 1.749347,
+       "total_percent": 1.604612,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -3939,73 +3940,73 @@
     {
      "area_mm2": 25,
      "ampacity_a": 41.08,
-     "single_phase_fixed_percent": 1.114535,
-     "single_phase_with_events_percent": 6.547417,
+     "single_phase_fixed_percent": 1.019235,
+     "single_phase_with_events_percent": 5.987568,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.890545,
-     "three_phase_fixed_only_percent": 1.114535,
+     "three_phase_with_events_percent": 1.72889,
+     "three_phase_fixed_only_percent": 1.019235,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.890545,
+       "feeder_percent": 1.72889,
        "circuit_percent": 0.625024,
-       "total_percent": 2.515569,
+       "total_percent": 2.353914,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.890545,
+       "feeder_percent": 1.72889,
        "circuit_percent": 0.184504,
-       "total_percent": 2.075048,
+       "total_percent": 1.913394,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 1.114535,
+       "feeder_percent": 1.019235,
        "circuit_percent": 1.13013,
-       "total_percent": 2.244665,
+       "total_percent": 2.149365,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 1.114535,
+       "feeder_percent": 1.019235,
        "circuit_percent": 0.893512,
-       "total_percent": 2.008047,
+       "total_percent": 1.912747,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 1.114535,
+       "feeder_percent": 1.019235,
        "circuit_percent": 0.392774,
-       "total_percent": 1.50731,
+       "total_percent": 1.412009,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 1.114535,
+       "feeder_percent": 1.019235,
        "circuit_percent": 0.501288,
-       "total_percent": 1.615823,
+       "total_percent": 1.520523,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 1.114535,
+       "feeder_percent": 1.019235,
        "circuit_percent": 0.056674,
-       "total_percent": 1.171209,
+       "total_percent": 1.075909,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4015,73 +4016,73 @@
     {
      "area_mm2": 35,
      "ampacity_a": 50.8365,
-     "single_phase_fixed_percent": 0.820878,
-     "single_phase_with_events_percent": 4.822306,
+     "single_phase_fixed_percent": 0.750687,
+     "single_phase_with_events_percent": 4.409966,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.392424,
-     "three_phase_fixed_only_percent": 0.820878,
+     "three_phase_with_events_percent": 1.273363,
+     "three_phase_fixed_only_percent": 0.750687,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.392424,
+       "feeder_percent": 1.273363,
        "circuit_percent": 0.625024,
-       "total_percent": 2.017448,
+       "total_percent": 1.898387,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.392424,
+       "feeder_percent": 1.273363,
        "circuit_percent": 0.184504,
-       "total_percent": 1.576928,
+       "total_percent": 1.457866,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 0.820878,
+       "feeder_percent": 0.750687,
        "circuit_percent": 1.13013,
-       "total_percent": 1.951008,
+       "total_percent": 1.880817,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 0.820878,
+       "feeder_percent": 0.750687,
        "circuit_percent": 0.893512,
-       "total_percent": 1.71439,
+       "total_percent": 1.644199,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 0.820878,
+       "feeder_percent": 0.750687,
        "circuit_percent": 0.392774,
-       "total_percent": 1.213652,
+       "total_percent": 1.143461,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 0.820878,
+       "feeder_percent": 0.750687,
        "circuit_percent": 0.501288,
-       "total_percent": 1.322166,
+       "total_percent": 1.251975,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 0.820878,
+       "feeder_percent": 0.750687,
        "circuit_percent": 0.056674,
-       "total_percent": 0.877552,
+       "total_percent": 0.807361,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4091,73 +4092,73 @@
     {
      "area_mm2": 50,
      "ampacity_a": 60.593,
-     "single_phase_fixed_percent": 0.600635,
-     "single_phase_with_events_percent": 3.528472,
+     "single_phase_fixed_percent": 0.549276,
+     "single_phase_with_events_percent": 3.226763,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.018834,
-     "three_phase_fixed_only_percent": 0.600635,
+     "three_phase_with_events_percent": 0.931717,
+     "three_phase_fixed_only_percent": 0.549276,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.018834,
+       "feeder_percent": 0.931717,
        "circuit_percent": 0.625024,
-       "total_percent": 1.643858,
+       "total_percent": 1.556741,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.018834,
+       "feeder_percent": 0.931717,
        "circuit_percent": 0.184504,
-       "total_percent": 1.203338,
+       "total_percent": 1.116221,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 0.600635,
+       "feeder_percent": 0.549276,
        "circuit_percent": 1.13013,
-       "total_percent": 1.730765,
+       "total_percent": 1.679406,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 0.600635,
+       "feeder_percent": 0.549276,
        "circuit_percent": 0.893512,
-       "total_percent": 1.494146,
+       "total_percent": 1.442788,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 0.600635,
+       "feeder_percent": 0.549276,
        "circuit_percent": 0.392774,
-       "total_percent": 0.993409,
+       "total_percent": 0.942051,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 0.600635,
+       "feeder_percent": 0.549276,
        "circuit_percent": 0.501288,
-       "total_percent": 1.101923,
+       "total_percent": 1.050564,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 0.600635,
+       "feeder_percent": 0.549276,
        "circuit_percent": 0.056674,
-       "total_percent": 0.657309,
+       "total_percent": 0.60595,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4228,78 +4229,78 @@
    },
    "db2_fixed_planning_a": 15.441919,
    "db2_with_events_a": 79.441919,
-   "db2_feeder_m": 94.96313,
+   "db2_feeder_m": 86.84313,
    "db2_feeder": [
     {
      "area_mm2": 10,
      "ampacity_a": 18.6162,
-     "single_phase_fixed_percent": 3.266102,
-     "single_phase_with_events_percent": 16.802664,
+     "single_phase_fixed_percent": 2.986828,
+     "single_phase_with_events_percent": 15.365921,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 4.521577,
-     "three_phase_fixed_only_percent": 3.266102,
+     "three_phase_with_events_percent": 4.134951,
+     "three_phase_fixed_only_percent": 2.986828,
      "three_phase_ampacity_ok": false,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 4.521577,
+       "feeder_percent": 4.134951,
        "circuit_percent": 0.653434,
-       "total_percent": 5.175011,
+       "total_percent": 4.788385,
        "budget_percent": 5.0,
-       "within_budget": false
+       "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 4.521577,
+       "feeder_percent": 4.134951,
        "circuit_percent": 0.19289,
-       "total_percent": 4.714467,
+       "total_percent": 4.327841,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 3.266102,
+       "feeder_percent": 2.986828,
        "circuit_percent": 0.525477,
-       "total_percent": 3.791579,
+       "total_percent": 3.512304,
        "budget_percent": 3.0,
        "within_budget": false
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 3.266102,
+       "feeder_percent": 2.986828,
        "circuit_percent": 1.098659,
-       "total_percent": 4.364761,
+       "total_percent": 4.085487,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 3.266102,
+       "feeder_percent": 2.986828,
        "circuit_percent": 0.482954,
-       "total_percent": 3.749056,
+       "total_percent": 3.469782,
        "budget_percent": 3.0,
        "within_budget": false
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 3.266102,
+       "feeder_percent": 2.986828,
        "circuit_percent": 0.616382,
-       "total_percent": 3.882484,
+       "total_percent": 3.60321,
        "budget_percent": 3.0,
        "within_budget": false
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 3.266102,
+       "feeder_percent": 2.986828,
        "circuit_percent": 0.069686,
-       "total_percent": 3.335788,
+       "total_percent": 3.056513,
        "budget_percent": 3.0,
        "within_budget": false
       }
@@ -4309,73 +4310,73 @@
     {
      "area_mm2": 16,
      "ampacity_a": 25.0914,
-     "single_phase_fixed_percent": 2.081307,
-     "single_phase_with_events_percent": 10.707412,
+     "single_phase_fixed_percent": 1.903341,
+     "single_phase_with_events_percent": 9.791855,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 2.881352,
-     "three_phase_fixed_only_percent": 2.081307,
+     "three_phase_with_events_percent": 2.634976,
+     "three_phase_fixed_only_percent": 1.903341,
      "three_phase_ampacity_ok": false,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 2.881352,
+       "feeder_percent": 2.634976,
        "circuit_percent": 0.653434,
-       "total_percent": 3.534786,
+       "total_percent": 3.288411,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 2.881352,
+       "feeder_percent": 2.634976,
        "circuit_percent": 0.19289,
-       "total_percent": 3.074242,
+       "total_percent": 2.827867,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 2.081307,
+       "feeder_percent": 1.903341,
        "circuit_percent": 0.525477,
-       "total_percent": 2.606784,
+       "total_percent": 2.428818,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 2.081307,
+       "feeder_percent": 1.903341,
        "circuit_percent": 1.098659,
-       "total_percent": 3.179966,
+       "total_percent": 3.002,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 2.081307,
+       "feeder_percent": 1.903341,
        "circuit_percent": 0.482954,
-       "total_percent": 2.564261,
+       "total_percent": 2.386295,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 2.081307,
+       "feeder_percent": 1.903341,
        "circuit_percent": 0.616382,
-       "total_percent": 2.697689,
+       "total_percent": 2.519723,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 2.081307,
+       "feeder_percent": 1.903341,
        "circuit_percent": 0.069686,
-       "total_percent": 2.150993,
+       "total_percent": 1.973027,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4385,73 +4386,73 @@
     {
      "area_mm2": 25,
      "ampacity_a": 32.376,
-     "single_phase_fixed_percent": 1.37043,
-     "single_phase_with_events_percent": 7.050261,
+     "single_phase_fixed_percent": 1.253248,
+     "single_phase_with_events_percent": 6.447415,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.897217,
-     "three_phase_fixed_only_percent": 1.37043,
+     "three_phase_with_events_percent": 1.734992,
+     "three_phase_fixed_only_percent": 1.253248,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.897217,
+       "feeder_percent": 1.734992,
        "circuit_percent": 0.653434,
-       "total_percent": 2.550651,
+       "total_percent": 2.388426,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.897217,
+       "feeder_percent": 1.734992,
        "circuit_percent": 0.19289,
-       "total_percent": 2.090107,
+       "total_percent": 1.927882,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 1.37043,
+       "feeder_percent": 1.253248,
        "circuit_percent": 0.525477,
-       "total_percent": 1.895907,
+       "total_percent": 1.778725,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 1.37043,
+       "feeder_percent": 1.253248,
        "circuit_percent": 1.098659,
-       "total_percent": 2.469089,
+       "total_percent": 2.351908,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 1.37043,
+       "feeder_percent": 1.253248,
        "circuit_percent": 0.482954,
-       "total_percent": 1.853384,
+       "total_percent": 1.736202,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 1.37043,
+       "feeder_percent": 1.253248,
        "circuit_percent": 0.616382,
-       "total_percent": 1.986812,
+       "total_percent": 1.86963,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 1.37043,
+       "feeder_percent": 1.253248,
        "circuit_percent": 0.069686,
-       "total_percent": 1.440116,
+       "total_percent": 1.322934,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4461,73 +4462,73 @@
     {
      "area_mm2": 35,
      "ampacity_a": 40.0653,
-     "single_phase_fixed_percent": 1.009349,
-     "single_phase_with_events_percent": 5.19266,
+     "single_phase_fixed_percent": 0.923043,
+     "single_phase_with_events_percent": 4.748652,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.397339,
-     "three_phase_fixed_only_percent": 1.009349,
+     "three_phase_with_events_percent": 1.277857,
+     "three_phase_fixed_only_percent": 0.923043,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.397339,
+       "feeder_percent": 1.277857,
        "circuit_percent": 0.653434,
-       "total_percent": 2.050773,
+       "total_percent": 1.931291,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.397339,
+       "feeder_percent": 1.277857,
        "circuit_percent": 0.19289,
-       "total_percent": 1.590229,
+       "total_percent": 1.470747,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 1.009349,
+       "feeder_percent": 0.923043,
        "circuit_percent": 0.525477,
-       "total_percent": 1.534826,
+       "total_percent": 1.44852,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 1.009349,
+       "feeder_percent": 0.923043,
        "circuit_percent": 1.098659,
-       "total_percent": 2.108008,
+       "total_percent": 2.021702,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 1.009349,
+       "feeder_percent": 0.923043,
        "circuit_percent": 0.482954,
-       "total_percent": 1.492303,
+       "total_percent": 1.405997,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 1.009349,
+       "feeder_percent": 0.923043,
        "circuit_percent": 0.616382,
-       "total_percent": 1.625731,
+       "total_percent": 1.539425,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 1.009349,
+       "feeder_percent": 0.923043,
        "circuit_percent": 0.069686,
-       "total_percent": 1.079035,
+       "total_percent": 0.992729,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4537,73 +4538,73 @@
     {
      "area_mm2": 50,
      "ampacity_a": 47.7546,
-     "single_phase_fixed_percent": 0.738539,
-     "single_phase_with_events_percent": 3.79946,
+     "single_phase_fixed_percent": 0.675389,
+     "single_phase_with_events_percent": 3.47458,
      "single_phase_with_events_ampacity_ok": false,
-     "three_phase_with_events_percent": 1.02243,
-     "three_phase_fixed_only_percent": 0.738539,
+     "three_phase_with_events_percent": 0.935005,
+     "three_phase_fixed_only_percent": 0.675389,
      "three_phase_ampacity_ok": true,
      "three_phase_db1_to_load": [
       {
        "circuit": "P3",
        "phase": "L1",
-       "feeder_percent": 1.02243,
+       "feeder_percent": 0.935005,
        "circuit_percent": 0.653434,
-       "total_percent": 1.675864,
+       "total_percent": 1.588439,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "P4",
        "phase": "L2",
-       "feeder_percent": 1.02243,
+       "feeder_percent": 0.935005,
        "circuit_percent": 0.19289,
-       "total_percent": 1.21532,
+       "total_percent": 1.127895,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L6",
        "phase": "L3",
-       "feeder_percent": 0.738539,
+       "feeder_percent": 0.675389,
        "circuit_percent": 0.525477,
-       "total_percent": 1.264016,
+       "total_percent": 1.200866,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "F4",
        "phase": "L3",
-       "feeder_percent": 0.738539,
+       "feeder_percent": 0.675389,
        "circuit_percent": 1.098659,
-       "total_percent": 1.837198,
+       "total_percent": 1.774048,
        "budget_percent": 5.0,
        "within_budget": true
       },
       {
        "circuit": "L9",
        "phase": "L3",
-       "feeder_percent": 0.738539,
+       "feeder_percent": 0.675389,
        "circuit_percent": 0.482954,
-       "total_percent": 1.221493,
+       "total_percent": 1.158343,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L7",
        "phase": "L3",
-       "feeder_percent": 0.738539,
+       "feeder_percent": 0.675389,
        "circuit_percent": 0.616382,
-       "total_percent": 1.354921,
+       "total_percent": 1.291771,
        "budget_percent": 3.0,
        "within_budget": true
       },
       {
        "circuit": "L10",
        "phase": "L3",
-       "feeder_percent": 0.738539,
+       "feeder_percent": 0.675389,
        "circuit_percent": 0.069686,
-       "total_percent": 0.808225,
+       "total_percent": 0.745075,
        "budget_percent": 3.0,
        "within_budget": true
       }
@@ -4778,6 +4779,22 @@
     }
    },
    {
+    "scene": "Evening Mass · balanced",
+    "watts": 5106.841057,
+    "kwh_per_service": 7.660262,
+    "kwh_per_month": 306.410463,
+    "cost_per_month_at_model_tariff": 674103.019546,
+    "interior_lumens": 245670,
+    "exterior_lumens": 186590,
+    "by_category_w": {
+     "light": 3757.486444,
+     "fan": 1156,
+     "sound": 0,
+     "decor": 0,
+     "power": 0
+    }
+   },
+   {
     "scene": "Evening visit",
     "watts": 5210.617057,
     "kwh_per_service": 7.815926,
@@ -4815,11 +4832,11 @@
   "lighting_power_density_w_m2": 2.804675,
   "seat_lux": {
    "n": 356,
-   "min": 211.931069,
-   "mean": 341.738465,
-   "max": 1128.945109
+   "min": 221.526163,
+   "mean": 337.839464,
+   "max": 1107.486357
   },
-  "lux_per_w_m2": 121.846,
+  "lux_per_w_m2": 120.455821,
   "efficacy": [
    {
     "circuit": "L1",
@@ -5244,23 +5261,23 @@
   "db2_feeder_loss": [
    {
     "area_mm2": 10,
-    "loss_w": 17.056229
+    "loss_w": 15.597804
    },
    {
     "area_mm2": 16,
-    "loss_w": 10.660143
+    "loss_w": 9.748628
    },
    {
     "area_mm2": 25,
-    "loss_w": 6.822492
+    "loss_w": 6.239122
    },
    {
     "area_mm2": 35,
-    "loss_w": 4.873208
+    "loss_w": 4.456516
    },
    {
     "area_mm2": 50,
-    "loss_w": 3.411246
+    "loss_w": 3.119561
    }
   ],
   "annual_service_hours": 720.0,

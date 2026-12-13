@@ -81,17 +81,47 @@
       g.setIndex(indices); g.computeVertexNormals();
       return g;
     };
+    // CONCEPT hollow moulding within the existing slot. The centre touches
+    // the 2 mm bed, the lip meets the slot wall below the plaster face.
+    // The same circle parameter traces the cylindrical bowl and both stops.
+    function fluteLining(r, length, depth) {
+      const rise = Math.min(.72*r, depth-.004), half = length/2-r;
+      const positions=[], normals=[], indices=[];
+      const steps=10;
+      for (let i=0;i<=steps;i++) {
+        const a=Math.PI*(i/steps-.5), s=Math.sin(a), c=Math.cos(a);
+        for (const end of [-1,1]) {
+          positions.push(r*s, end*half, .002+rise*(1-c));
+          normals.push(-s*rise, 0, c*r);
+          positions.push(r*s, end*(half+r*c), .002+rise);
+          normals.push(-s*rise, -end*c*rise, 0);
+        }
+        if (!i) continue;
+        const j=4*(i-1);
+        indices.push(j,j+4,j+2, j+2,j+4,j+6);
+        // Skip zero-area triangles where the curved ends meet the sides.
+        if (i>1) indices.push(j+1,j+5,j, j+2,j+6,j+3);
+        if (i<steps) indices.push(j,j+5,j+4, j+3,j+6,j+7);
+      }
+      const g=new T.BufferGeometry();
+      g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+      g.normalizeNormals();
+      g.setIndex(indices);
+      return g;
+    }
     // Fluted field as E01B draws every fluted pier (2 Nov 2026 survey of its flute arcs): a raised
     // panel with three round-ended flutes, r 25 mm and 110 mm apart, cut through it. Built facing +Z
     // from the wall face (z 0) to the field face (z depth), x across the pier, y = world level.
     // Returns the field and the groove beds, so each can take its own material.
     const flutedField = ({ half, y: [y0, y1], flutes: [f0, f1], step = .11, r = .025, depth = .03 }) => {
-      const s = new T.Shape(), beds = [];
+      const s = new T.Shape(), beds = [], lining = fluteLining(r, f1-f0, depth);
       s.moveTo(-half, y0); s.lineTo(half, y0); s.lineTo(half, y1); s.lineTo(-half, y1); s.lineTo(-half, y0);
       for (const k of [-1, 0, 1]) {
         const c = k * step, h = new T.Path();
         h.moveTo(c + r, f0 + r); h.lineTo(c + r, f1 - r); h.absarc(c, f1 - r, r, 0, Math.PI, false);
         h.lineTo(c - r, f0 + r); h.absarc(c, f0 + r, r, Math.PI, Math.PI * 2, false); s.holes.push(h);
+        beds.push([lining, TR(c, (f0 + f1) / 2, 0)]);
         beds.push([new T.BoxGeometry(2 * r, f1 - f0, .002), TR(c, (f0 + f1) / 2, .001)]);
       }
       return { field: new T.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 8 }), bed: merge(beds) };
@@ -289,5 +319,45 @@
     return { fleur, pilasterCapital, meanderGeo, spray, towerSpandrel, pinnacleCrown, flutedField, drawnPier, drawnEntablature, traced, solidOutline, spandrelRelief };
   }
 
-  window.CHURCH_EXTERIOR_ORNAMENT = { create };
+  // Sweep a closed stone section up both jambs and round the crown. Local +Z faces
+  // the street. Keep each order inside the original radial and projection limits.
+  function archOrder(T, { radius, rise = radius, width, depth, leg = 0, steps = radius > 1 ? 64 : 48 }) {
+    const cut = Math.min(.038, width * .31, depth * .6);
+    // Roll, hollow and a fine outer fillet. CONCEPT offsets in fractions of the
+    // order width and cut. The two broad returns and back have sharp arrises.
+    const face = [[0,.86],[.055,.38],[.16,.1],[.31,0],[.47,.18],
+      [.61,.8],[.74,1],[.87,.69],[.91,.18],[1,.18]]
+      .map(([t,h]) => [t * width, depth - cut * h]);
+    const inner = [0,0], outer = [width,0], pos = [], uv = [], indices = [];
+    const vertex = ([u,z], angle, drop) => {
+      const x = (radius + u) * Math.cos(angle), y = (rise + u) * Math.sin(angle) - drop;
+      pos.push(x, y, z); uv.push(x, y);
+    };
+    for (const strip of [face, [face.at(-1),outer], [outer,inner], [inner,face[0]]]) {
+      const n = strip.length, first = leg ? -1 : 0;
+      for (let i = first; i <= steps - first; i++) {
+        const angle = Math.max(0, Math.min(steps, i)) * Math.PI / steps;
+        for (const point of strip) vertex(point, angle, i < 0 || i > steps ? leg : 0);
+        if (i === first) continue;
+        for (let k = pos.length / 3 - n + 1; k < pos.length / 3; k++) {
+          indices.push(k-n-1,k-n,k-1, k-1,k-n,k);
+        }
+      }
+    }
+    const section = [inner, ...face, outer];
+    const cap = T.ShapeUtils.triangulateShape(section.map(([x,y]) => new T.Vector2(x,y)), []);
+    for (const angle of [0, Math.PI]) {
+      const base = pos.length / 3;
+      for (const point of section) vertex(point, angle, leg);
+      for (const [a,b,c] of cap) indices.push(base+a,base+(angle ? c : b),base+(angle ? b : c));
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(indices);
+    g.computeVertexNormals();
+    return g;
+  }
+
+  window.CHURCH_EXTERIOR_ORNAMENT = { create, archOrder };
 })();

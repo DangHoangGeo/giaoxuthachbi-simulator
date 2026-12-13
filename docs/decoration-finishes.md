@@ -99,3 +99,68 @@ The owner chose pale yellow cream for interior walls and mineral-finished nave s
 The 20 C/G pedestals have a square foot, shallow stepped mouldings and one small six-petal rosette facing each side. The profile fits inside the previous 0.84 m square model footprint. Each foot meets the veranda paving at −0.320 m and rises through nave floor level to +0.600 m. The 12 smaller feet beside the six doorways use the plain moulding and meet the same paving. The base-top dimension is **DRAWING SHOWN**, from nave finished floor to the top of the side column base, printed section sheet 4, S021. The profile and relief are **CONCEPT** interpretations of the exterior E02/EW pedestal. Substrate, fixings, moisture detailing and final finish samples remain for design review. [Dimension register, Dimensions!A326](layout_design/Thach_Bi_Church_Dimensions.xlsx) · [Side elevation and porch geometry](exterior-23102026/sides.md)
 
 The review image uses the desktop visit-only model by day. The left view looks from the veranda to axis 5/C. The right looks up the same passage. The review session masked the artwork under publication hold H8. The model check measures each foot against the veranda paving mesh, verifies its top and checks the paint on the walls and overhead plaster. Equipment layout, control, route and register fields retain their existing values. [Publication record](open-source/publication-checklist.md)
+
+## Walnut pew panels · 12 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+The two ends of each pew carry a burnished bead following the existing
+shoulder. A five-petal lotus and two returning scrolls echo the nave timber
+in a quieter walnut finish. Both members of the small cross retain the
+original satin brass. The previous exterior trim rule had recoloured the
+horizontal member on the earliest short pews.
+
+The original paths in [planning.js](../Thach_Bi_Viewer/planning.js) are
+drawn over the existing [CC0 grain](../Thach_Bi_Viewer/references/materials/provenance.json)
+by [realism.js](../Thach_Bi_Viewer/realism.js). They use the local profile of
+“Shaped pew end” in the bundled pew builder. Only the outward faces receive
+the panel. The backs and edges use a strip of plain grain. The same procedure
+produces the standard 768 × 768 and reduced 384 × 384 colour and height maps.
+The neutral finish removes both maps.
+
+This is a display proposal for parish and woodworker review. No timber was
+removed in the model. Carving depth, edge treatment, residual section, finish
+durability and safe fabrication remain open. The footprint, height, aisles,
+kneelers and both seating schedules retain their earlier dimensions.
+[Desktop study](../review/pew-and-dais-2026-12-12/README.md)
+
+## Exterior mineral finish and relief · 13 December 2026
+
+**CONCEPT · In development / Đang phát triển · Not for construction / Không dùng để thi công.**
+
+[Compare three elevations](../review/exterior-stone-2026-12-13/compare.html)
+or see the [capture and test record](../review/exterior-stone-2026-12-13/README.md).
+The owner asked to concentrate on the outside walls, twin towers and front
+façade. The existing #c1beb4 continuous wall colour and #c5c1b7 mouldings
+remain the base palette. A warmer #a79070 sandstone accent picks out the
+tower ornament and recessed flutes, the niche crests, the veranda corner
+leaves and capitals, and selected rear carvings. The six portal sprays and
+their backs take a deeper #9b886b stone. Cream continues around the
+passage faces. Colours and local darkening are for the desktop display.
+
+[Exterior relief](../Thach_Bi_Viewer/exterior-relief.js) runs once after the
+arch orders are in place. It projects the static masonry triangles into a
+two-channel texture. One channel stores the local shading estimate and
+one stores the frontmost depth over an 8 m range. The front, rear, both
+sides and upper tower sides have separate rectangles. At the standard 40
+pixels per metre, eight directions sample neighbouring depths at offsets
+of 1, 3 and 8 pixels. Larger discontinuities are rejected. A short filter
+softens the stepping at curved borders. The shader checks the surface
+normal and depth before applying the shading and samples the original
+mineral map at two scales to break up broad patches of uniform plaster.
+
+This approximation favours outward faces. Deep returns, the inner faces
+between the towers and surfaces behind a projecting element can receive
+little of the new shade. No additional shadow pass runs while navigating.
+Light graphics skips the texture. Neutral drawing colours and isolated site
+layers omit the projected contact effect. It adds no design light, changes
+no simulator reflectance and provides no evidence of illuminance.
+
+[Decoration](../Thach_Bi_Viewer/decoration.js) also retains the entrance,
+ceiling and altar study from 12 December, documented in the
+[interior record](interior-finish.md#entrance-and-ceiling-finishes--13-december-2026).
+The new local artwork consists of original procedural paths and colour
+fields. No third-party artwork, network resources or measured product
+finishes were introduced. Architect and artisan review of samples in sun,
+shade and evening light is pending. The physical finish, exposure, runoff,
+support and cleaning arrangements stay open.

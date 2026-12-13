@@ -289,11 +289,11 @@
       const anyOn = list.some(i => i.on && !i.hidden);
       const watts = list.reduce((s, i) => s + SIM.itemWatts(i), 0);
       const isCollapsed = collapsed.has(cat + circuit);
-      const lights = list.filter(i => CAT.byId[i.type].light);
+      const lights = list.filter(i => !i.hidden && !SIM.switchBlocked(i) && CAT.byId[i.type].light);
       const dim = lights.length ? Math.round(100 * lights.reduce((s, i) => s + (i.dim ?? 1), 0) / lights.length) : null;
       html += `<div class="sim-group${isCollapsed ? ' collapsed' : ''}" data-circuit="${circuit}">
         <div class="sim-group-head">
-          <label class="sim-switch" title="Switch the whole circuit"><input type="checkbox" data-act="circuit" data-circuit="${circuit}" ${anyOn ? 'checked' : ''}><span></span></label>
+          <label class="sim-switch" title="Switch the whole circuit"><input type="checkbox" data-act="circuit" data-circuit="${circuit}" ${list.every(SIM.switchBlocked) ? 'disabled' : ''} ${anyOn ? 'checked' : ''}><span></span></label>
           <button class="sim-group-title" data-act="collapse" data-key="${cat + circuit}"><strong>${esc(info.label)}</strong><small>${list.length} · ${fmt(watts)} W</small></button>
           ${dim !== null && cat === 'light' ? `<input type="range" min="0" max="100" value="${dim}" data-act="circuit-dim" data-circuit="${circuit}" aria-label="${tx('Dim')} ${esc(info.label)}" title="${tx('Dim level')} ${dim} %">` : ''}
         </div>
@@ -306,7 +306,7 @@
   function renderRow(it) {
     const selected = it.id === SIM.state.selectedId;
     return `<div class="sim-row${selected ? ' selected' : ''}${it.on ? '' : ' off'}${it.hidden ? ' hidden-item' : ''}" data-id="${it.id}">
-      <label class="sim-switch" title="${it.hidden ? 'Hidden alternative' : 'On / off'}"><input type="checkbox" data-act="toggle" ${it.on && !it.hidden ? 'checked' : ''}><span></span></label>
+      <label class="sim-switch" title="${it.hidden ? 'Hidden alternative' : 'On / off'}"><input type="checkbox" data-act="toggle" ${SIM.switchBlocked(it) ? 'disabled' : ''} ${it.on && !it.hidden ? 'checked' : ''}><span></span></label>
       <button class="sim-row-main" data-act="select"><span class="sim-row-name">${esc(it.name)}${it.hidden ? ' <em>hidden</em>' : ''}</span><span class="sim-row-meta">${esc(itemMeta(it))}</span></button>
       <button class="sim-icon" data-act="focus" title="Show in 3D" aria-label="Show ${esc(it.name)} in 3D">⌖</button>
     </div>`;
@@ -348,13 +348,13 @@
       const L = t.light, lm = it.lumens ?? L.lumens;
       if (L.lumens > 0) html += field('Output (lumens)', range('lumens', lm, Math.round(L.lumens * 0.25), Math.round(L.lumens * 2), Math.max(10, Math.round(L.lumens / 100)), `${Math.round(lm)} lm · ${fmt(L.watts * lm / L.lumens)} W`), true);
       else if (L.wattsPerBulb) html += field('String load', `<output class="sim-static">${CAT.bulbCount(it.params)} bulbs · ${fmt(SIM.itemWatts(it, true))} W rated</output>`, true);
-      html += field('Dimmer', range('dim', Math.round((it.dim ?? 1) * 100), 0, 100, 1, Math.round((it.dim ?? 1) * 100) + ' %'));
+      if (!SIM.switchBlocked(it)) html += field('Dimmer', range('dim', Math.round((it.dim ?? 1) * 100), 0, 100, 1, Math.round((it.dim ?? 1) * 100) + ' %'));
       html += field('Colour temperature', `<select data-prop="cct">${[1900, 2200, 2700, 3000, 3500, 4000, 5000].map(k => `<option value="${k}" ${(it.cct ?? L.cct) === k ? 'selected' : ''}>${k} K${k === 2700 ? ' · warm' : k === 3000 ? ' · warm white' : k === 4000 ? ' · neutral' : ''}</option>`).join('')}</select>`);
       if (L.beam) html += field('Beam angle', `<select data-prop="beam">${[...new Set([...(L.optics || []), L.beam, it.beam ?? L.beam, 60, 80, 100])].sort((a, b) => a - b).map(b => `<option value="${b}" ${(it.beam ?? L.beam) === b ? 'selected' : ''}>${b}°</option>`).join('')}</select>`);
       if (L.beam && t.shadow !== undefined) html += field('Cast shadows', `<input type="checkbox" data-prop="shadow" ${it.shadow ? 'checked' : ''}>`);
     }
     if (t.fan) {
-      html += field('Speed', `<span class="sim-seg">${['Off', ...t.fan.speeds.map((_, i) => String(i + 1))].map((l, i) => `<button data-act="speed" data-speed="${i}" class="${(it.on ? it.speed : 0) === i ? 'active' : ''}">${l}</button>`).join('')}</span>`, true);
+      html += field('Speed', `<span class="sim-seg">${['Off', ...t.fan.speeds.map((_, i) => String(i + 1))].map((l, i) => `<button data-act="speed" ${SIM.switchBlocked(it) ? 'disabled' : ''} data-speed="${i}" class="${(it.on ? it.speed : 0) === i ? 'active' : ''}">${l}</button>`).join('')}</span>`, true);
       const running = it.on && !it.hidden && it.speed > 0;
       const sp = t.fan.speeds[Math.max(0, (it.speed || 1) - 1)];
       html += field('At this speed', `<output class="sim-static">${running ? `${fmt(sp.flow * 60)} m³/min · ${sp.rpm} rpm · ${sp.watts} W · ${sp.dBA} dBA @1 m` : 'Stopped · 0 W · no fan airflow or noise'}</output>`, true);
@@ -619,7 +619,7 @@
   function onInput(e) {
     const t = e.target;
     if (t.dataset.act === 'circuit-dim') {
-      SIM.batch(() => { for (const it of SIM.state.items) if (it.circuit === t.dataset.circuit && CAT.byId[it.type].light) SIM.update(it.id, { dim: t.value / 100, on: t.value > 0 }, { record: false }); });
+      SIM.batch(() => { for (const it of SIM.state.items) if (it.circuit === t.dataset.circuit && !it.hidden && !SIM.switchBlocked(it) && CAT.byId[it.type].light) SIM.update(it.id, { dim: t.value / 100, on: t.value > 0 }, { record: false }); });
       t.title = `Dim level ${t.value} %`;
       return;
     }

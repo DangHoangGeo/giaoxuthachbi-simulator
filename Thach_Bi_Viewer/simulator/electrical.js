@@ -343,9 +343,12 @@
         coordinationStatus: o.reviewRequired ? 'REVIEW REQUIRED · local concealment unresolved' : 'CONCEPT · concealed routing / installation details pending' });
     }
     const b1 = SOURCES.DB1.pos, b2 = SOURCES.DB2.pos;
-    const feeder = trunkPath('DB1', -1, 6.26, 2.35);
+    // Follow the perimeter on the side of the tower board. Cross the rear wall
+    // once after the service riser instead of traversing the entire entrance.
+    const boardSide = Math.sign(b2[2]) || 1;
+    const feeder = trunkPath('DB1', boardSide, 6.26, 2.35);
     add({ id: 'feeder:DB2', name: 'DB-1 → DB-2 feeder', source: 'DB1', board: 'DB2', circuit: 'DB2-FEED', kind: 'feeder', role: 'feeder', itemIds: [], color: COLORS.feeder, installation: 'Wall bands, covered wing-roof crossing, entrance wall riser' },
-      [...feeder, [2.35, 7.65, -7.36], [2.35, 7.65, b2[2]], [2.35, b2[1], b2[2]], b2]);
+      [...feeder, [2.35, 7.65, boardSide * WALL], [2.35, 7.65, b2[2]], [2.35, b2[1], b2[2]], b2]);
     {
       const e = SOURCES.EB1.pos;
       add({ id: 'feeder:EB1', name: 'DB-2 → EB-1 event board supply', source: 'DB2', board: 'DB2', circuit: 'EB1-SUPPLY', kind: 'feeder', role: 'feeder', itemIds: [], color: COLORS.feeder, installation: 'Short tray between the two boards on the tower front wall' },
@@ -683,7 +686,7 @@
   }
   function exportData() {
     return { schema: 1, units: 'metres', status: 'Proposed routing study, not installation documentation',
-      routingRevision: '2026-10-18-concealed-2', sources: SOURCES, routes: routes.map(r => ({ ...r, drawnDiameter: r.role === 'feeder' ? 0.064 : 0.048, buildingDrawnDiameter: 0.006, drawnDiameterBasis: 'Systems-only exaggeration / building display convention; neither is a specified cable size' })),
+      routingRevision: '2026-12-13-h-feeder-1', sources: SOURCES, routes: routes.map(r => ({ ...r, drawnDiameter: r.role === 'feeder' ? 0.064 : 0.048, buildingDrawnDiameter: 0.006, drawnDiameterBasis: 'Systems-only exaggeration / building display convention; neither is a specified cable size' })),
       components: schedule('all'), billOfMaterials: billOfMaterials('all'), unresolved: ['Cable type and conductor sizes', 'Conduit sizing and installation method', 'Supply and phase allocation', 'Earthing / bonding and protective devices', 'Amplifier topology and speaker impedance / line voltage', 'Manufacturer product dimensions and enclosure capacities', 'Permanent routing and outlets for movable equipment', 'Removable beam/soffit covers: finish, fixings, access and separation', 'Sanctuary lining service space and microphone furniture/floorbox details', 'Ambo key-light canopy contact with capital: mounting coordination hold'] };
   }
   // A review snapshot is deliberately separate from the complete design export.

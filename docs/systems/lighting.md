@@ -1,5 +1,9 @@
 # Lighting system · Thạch Bi church
 
+## Reading aim and evening control · 13 December 2026
+
+The [coordinated lighting study](../electrical-grid/board-lighting-review.md) revises transverse aim at axes 3–9 and adds an optional evening preset. At the +0.80 m book plane the forward central heads now target |Z| = 1.60 m and the outer twins |Z| = 5.20 m. The longitudinal targets, mounting points, beam angles, circuit IDs and rated outputs stay unchanged. The L2 wall trim needs separate control of L59–L62. Channel capability, glare, aiming trials and selected photometry remain on engineering hold.
+
 ## Exterior visit lighting · 21 November 2026
 
 The owner requested that the exterior lamps default to off in daylight. Across seven exterior circuits and four lanterns on the shared sanctuary circuit, 133 fixtures now draw **0 W** and contribute zero electric-light emitters during a fresh daytime visit. Lantern glass reflects the sky and the hexagonal bronze rim is visible with the lamp off. Each evening visit keeps the porch and path lights at full output, with a softer wash on the towers, front terrace and niches. Estimated exterior operating power is **1.59 kW** against **2.12 kW** in the full-service scene. Festival floods stay off in both scenes. [Visit control levels](../electrical-grid/controls.md#exterior-visit-controls--21-november-2026) · [Desktop views](../../review/exterior-lighting-2026-11-21/exterior-lighting.jpg)

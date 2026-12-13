@@ -378,7 +378,7 @@
 "DB1","A2","S-PORCH-H-11-12","Porch fill · H · bay 11–12","Open-porch wall fill · 6"" · concept","1","229","260","200","","10.0","30 W audio rating · Passive / amplifier output · 48.9 ms delay","Planning category; manufacturer / model / IP / final rating pending"
 
 "Route ID","Source","Board","Circuit","Destination IDs","Role","Route length m","Audio full home-run length m","Installation proposal","Specification status"
-"feeder:DB2","DB1","DB2","DB2-FEED","","feeder","94.96","","Wall bands, covered wing-roof crossing, entrance wall riser","Cable type / conductors / cross-section / conduit: pending electrical design"
+"feeder:DB2","DB1","DB2","DB2-FEED","","feeder","86.84","","Wall bands, covered wing-roof crossing, entrance wall riser","Cable type / conductors / cross-section / conduit: pending electrical design"
 "feeder:EB1","DB2","DB2","EB1-SUPPLY","","feeder","2.70","","Short tray between the two boards on the tower front wall","Cable type / conductors / cross-section / conduit: pending electrical design"
 "feeder:AV1","DB1","DB1","AV1-SUPPLY","","feeder","5.79","","Existing service-room wall tray / local equipment connection","Cable type / conductors / cross-section / conduit: pending electrical design"
 "feeder:LC1","DB1","DB1","LC1-SUPPLY","","feeder","2.56","","Existing service-room wall tray / local equipment connection","Cable type / conductors / cross-section / conduit: pending electrical design"
