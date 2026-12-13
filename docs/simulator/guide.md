@@ -398,21 +398,14 @@ Still to do:
 - **Christmas & festivals now runs indoors only:** courtyard horns off, rear fill off, ceiling fans at speed 2. Result: no echo seats, at least 3.1 dB feedback margin, 58 % of seats at STI ≥ 0.60 (was 0 %).
 - **New scene "Festival · courtyard overflow"** switches the courtyard horns on. Use it only when people are standing outside: the horns' sound returns through the open windows late enough to blur speech for those inside.
 
-## Two control boards (2026-10-16)
-- **DB-1 · Main board**, in the service room behind the altar, has the 63 A main switch. Its breakers are grouped by area:
-  - Nave: L1, L2, LA, LD
-  - Sanctuary & wings: L3, L8
-  - Verandas & paths: L4, L5, E1
-  - Fans, ventilation and the sound amplifier rack
-- **DB-2 · Towers & entrance**, a small sub-board in the ground-floor room of the H-side tower (left on site; inside the main doors until 25 October 2026), with the event board **EB-1** beside it for event power and festival lights. It is fed by one cable from DB-1 and switches the tower and façade floods (L6), the festival exterior lights (L7) and the entrance circulators (F4). It has three buttons: *Towers off*, *Towers · evening* (L6) and *Towers · festival* (L6 + L7).
-- **Cable saving:** short circuit runs from the front of the church replace long ones to the altar end. The Controls tab shows the estimated saving in metres.
-- **Breakers:** each one shows its rating (C-curve, sized for the full load at ≤ 80 %), its current now and a plain-language name.
-- **Board hierarchy:** DB-1 carries a **DB-2 feeder breaker** (C32) that cuts power to the whole of DB-2. While it is off:
-  - DB-2's breakers and tower buttons are greyed out
-  - the scene keypad cannot switch on any DB-2 circuit
-  - switching the feeder back on restores DB-2's own switch positions
+## Board controls · 13 December 2026
 
-  DB-1 decides whether the sub-board has power at all; DB-2 controls the detail.
+Open **Controls → Scenes → Evening Mass · balanced** to compare the lower-power option with **Full service · evening**. Use **DB-1 → Nave → L2** for independent beam and rear-wall levels. The engineering drawer’s whole-circuit slider sets both together. A manual override lasts until you recall a scene for that group.
+
+- **DB-1** shows estimated total demand, local demand and the included DB-2 load. The feeder switch controls simulated availability at the towers.
+- **Towers** shows DB-2 demand including EB-1, which serves L7 and the two manual event outlets. The length below each board total is the drawn route to its downstream board.
+- With DB-2 off, scene changes can queue lighting requests but no downstream load operates. Restoring the feeder recalls the requested lights. F4 and event sockets remain off. Scenes leave all socket switches alone. The five E1 signs stay on.
+- Use **Simulator → Wiring** in the offline viewer to trace a fitting to its board. See the [control schedule](../electrical-grid/controls.md) for the physical design holds.
 
 ## Stand-alone control panel (2026-10-17)
 - **Bottom-right corner:** separate from the Simulator card. It has:
@@ -422,7 +415,8 @@ Still to do:
   - L6 tower and façade floods
   - L7 festival lights
   - L9, a new circuit: the stage floods on the tower cornices and the tower door lanterns
-- **Tower buttons:** *Towers off / evening / festival* switch L6, L9 and L7 together.
+- L10 façade statues and candles
+- **Tower buttons** switch L6, L9 and L10 for evening and add L7 for festivals. Off clears all four groups.
 - **Simulator card:** the old Controls tab is gone, and the descriptive text over the 3D view is hidden for a clearer picture.
 - **Navigation and controls layout (2026-10-06):**
   - There is one centered bottom stats display, 20 px above the bottom on desktop (12 px on phones and short screens). It shows **At your position** while walking and **Church average · seating** while exploring. Floor light and book light have explicit labels; power always covers the whole church. The old top-left strip is removed, so local readings and church averages no longer appear as conflicting numbers. Monthly cost is removed from the HUD. The service electricity calculator remains in Analysis with explicit hours, service count and tariff inputs; it applies the current load to every service and excludes preparation, cleaning and other use between services, so it does not represent the complete monthly bill.
@@ -432,7 +426,7 @@ Still to do:
   - The walking joystick is centered 12 px above the stats, with four visible direction arrows and a consistent 108 px touch area. It keeps the same center line when menus open. In portrait, opening Simulator docks the stats and meters above its bottom drawer; in short landscape, Simulator stays beside the scene and its header remains visible while scrolling. Meters shorten when needed to leave usable space for editing.
   - During playback, the sound meter becomes **Audio output**, displaying actual RMS level in dBFS and a peak marker, sampled after headphone volume and the output limiter. It follows the audio signal and volume, with red above −6 dBFS. Acoustic dBA estimates and digital dBFS output levels are labeled separately. There are no generated waves or timer-driven variations, and the meter does not start audio or access the microphone.
   - The control panel is 224 px wide and 440 px tall on desktop. All five tabs retain the same dimensions and scroll internally. Smaller viewports use a shorter fixed height.
-  - Breakers show their circuit name and On/Off state; hover for the breaker rating and current. Fan groups have direct Off/Low/Medium/High buttons. Sound zones have horizontal level sliders and labeled mute buttons.
+  - Group switches show circuit names and states. Hover for estimated model watts. Fan groups have direct Off/Low/Medium/High buttons. Sound zones have horizontal level sliders and labeled mute buttons.
   - Tab controls support arrow keys, Home and End. Escape closes the dock while focused inside it. The detailed Simulator temporarily replaces the compact dock.
   - Your location stays against the right edge, including when Controls or Simulator opens. Controls occupy the same right column below the map; switching tabs retains the same size. On short screens the right column scrolls and opening Controls brings its header into view. Closing it returns the column to the map. Bottom stats and the centered joystick retain their own space.
   - The tower buttons read *Off / Evening / Festival*.

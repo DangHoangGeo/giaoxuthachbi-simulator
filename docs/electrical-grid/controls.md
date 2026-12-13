@@ -25,6 +25,12 @@ Use one mapping to drive the route maps, schedules, board-face labels, web contr
 
 Maintain this mapping in the [category Excel equipment and line registers](categories/README.md), following their [refresh workflow](register.md). Keep shared enclosure/feeder records in distribution-controls and link to them by ID from each usage file. Unknown physical channels, terminals and addresses stay pending. Extend the shared register schema when additional approved fields are needed; do not fill it with invented hardware details.
 
+## Control schedule · 13 December 2026
+
+[Board controls CSV](board-controls.csv) links every connected ID to its proposed operator group, X/Y/Z in metres, source, feeder chain, trunk, branch and all 12 built-in scenarios. Recreate with `node scripts/verify_board_lighting.cjs --write`. The schedule uses simulator requests under available supply and the default layout. The dB values are speaker level offsets. Signal routes through AV-1 do not establish mains feeds to passive devices. “Manual” means no scene command. All physical channels are pending.
+
+In the compact dock the DB-1 figure includes DB-2 once, and DB-2 includes EB-1 once. The two local values exclude their downstream board. The route length is drawn geometry. The switches and sliders show simulated states. E1 is maintained and has no routine dimmer. A manual adjustment clears the service preset indicator. Recalling a scene replaces the override on the groups that scene controls. Visit presets keep the existing interior-edit exception described below.
+
 ## Current simulator arrangement
 
 The source of circuit membership and scene values is [engine.js](../../Thach_Bi_Viewer/simulator/engine.js); compact controls are in [controls.js](../../Thach_Bi_Viewer/simulator/controls.js). The following groups include catalogue options that may be hidden or absent from a particular layout.
@@ -45,8 +51,8 @@ Keep protective devices, routine operator controls and control logic distinct in
 - Operators can identify and control each agreed item/group without using the web app. Lighting, fan speed and audio level/mute have distinct labels; avoid one ambiguous switch for unrelated functions.
 - A quick mode applies its stored settings. A subsequent manual adjustment creates a clearly indicated override; define when it resets. Recalling a scene must have an explicit, predictable effect on overrides.
 - An open feeder or protective isolation prevents downstream operation. Quick buttons, saved/custom scenes, direct item edits and imported layouts must not imply that unavailable equipment is energized. Distinguish “requested on” from “supply unavailable.”
-- The current compact DB-2 controls and built-in scene path check feeder availability. Audit custom-scene, direct-edit and import paths before claiming the same protection across all entry points; the custom-scene path currently has no equivalent feeder check in `applyScene`.
-- The current simulator restores DB-2's saved item switch states when its feeder is turned back on. Review whether that is appropriate for each physical load; specify restart behavior per system and test it. Do not transfer simulator behavior to installed equipment without that review.
+- The 13 December simulator keeps the DB-2 feeder state and pending lighting requests through reload and history. With supply unavailable, downstream outputs and operating watts stay off, including after scene recall, item edits and imports. A scene updates the requested lights. Direct controls are disabled. Importing a live layout cannot close an open feeder.
+- Closing the feeder restores only requested, visible DB-2 lighting, including EB-1 festival lights if requested. F4 and P3/P4 stay off until another command. This is simulator behavior. Physical restart, lockout and feedback remain unresolved.
 - Required emergency functions and ventilation constraints take precedence over discretionary scenes. The simulator's **All off** keeps E1 exit signs on, and since 9 October 2026 the E1 routes leave DB-1 directly instead of the LC-1 lighting-control enclosure, so that no scene control stands between the main board and the signs. This does not establish a compliant emergency supply or duration. Define the real life-safety design separately.
 - Local operation must remain available without internet. Define controller/network failure behavior, safe manual recovery, authorized access and any actual-state feedback. Do not display a command as measured confirmation.
 
@@ -93,6 +99,7 @@ Use these existing web-app names as the starting operator vocabulary. Final setp
 | Mode | Intended use |
 | --- | --- |
 | Full service · evening | Full congregation lighting, normal speech and quiet fan/ventilation operation. |
+| Evening Mass · balanced | [Book-plane comparison](board-lighting-review.md). Rear L2 wall heads 40%, other L2 and L1 100%, L6 50%, L8/L10/LW 75%. The other groups keep full-service requests. |
 | Weekday Mass | Reduced occupied zones while retaining required sanctuary, circulation and air provision. |
 | Ordinary Mass · rear bays off | Parish priest, 25 October 2026: as Weekday Mass, with the four rear nave bays (L2, bays 2′–6) off. Simulated: front-bay seats 221 lux average / 137 minimum, rear bays about 40 lux, 3.21 kW against 3.64 kW for Weekday Mass. |
 | Prayer & adoration | Quiet, subdued lighting with the agreed reading and ventilation needs. |
@@ -128,7 +135,7 @@ The [wing review](../engineering/wing-review.md) introduces logical **F5 · Wing
 | Built-in review mode | L8 dim | F5 | F2 |
 | --- | --- | --- | --- |
 | Full service / Christmas / courtyard festival | 1.00 | Low (1) | OFF |
-| Weekday Mass | 0.75 | Low (1) | OFF |
+| Evening Mass · balanced / Weekday Mass | 0.75 | Low (1) | OFF |
 | Prayer & adoration | 0.25 | Low (1) | OFF |
 | Cleaning | 1.00 | Low (1) | OFF |
 | Night security / All off | 0 | OFF | OFF |
@@ -156,12 +163,13 @@ L7 (festival exterior) and the event power circuits P3/P4 are further separate s
 | Built-in mode | L10 |
 | --- | --- |
 | Full service · evening / Christmas & festivals / Festival · courtyard overflow | 1.00 |
+| Evening Mass · balanced / Evening visit | 0.75 |
 | Weekday Mass / Prayer & adoration | 0.60 |
 | Cleaning / Night security / All off | OFF |
 
-Socket circuits are in **no** quick mode. P1/P2 (indoor, DB-1) stay as they are set, including in All off, so cleaning equipment can be used; P3/P4 (tower event points, DB-2) are OFF by default and are meant to be isolated and locked outside events. Like every DB-2 circuit they cannot be switched on while the DB-1 feeder is off, and the feeder switch restores their previous state when it is turned back on: review that restart rule for event power before any physical design.
+Socket circuits are in **no** quick mode. P1/P2 (indoor, DB-1) stay as they are set, including in All off, so cleaning equipment can be used; P3/P4 (tower event points, DB-2) are OFF by default and are meant to be isolated and locked outside events. Like every DB-2 circuit they cannot be switched on while the DB-1 feeder is off, and they stay off after feeder restoration. Confirm any physical restart policy separately.
 
-Provisional planning ratings: P1/P2 16 A and P3/P4 32 A, each with 30 mA residual-current protection. The simulator shows these ratings on the board graphics in place of its usual load-derived breaker size. They are not selected devices. Physical switch positions, labels, lockable isolation, channels, protection, discrimination with the feeder and the supply itself remain pending; see the [coordinated record](../engineering/outlets-and-facade-statues.md) and questions Q42–Q46. These states are comparison inputs, not an approved operating policy.
+Provisional planning ratings: P1/P2 16 A and P3/P4 32 A, each with 30 mA residual-current protection. Compact controls show model watts instead of breaker selections. They are not selected devices. Physical switch positions, labels, lockable isolation, channels, protection, discrimination with the feeder and the supply itself remain pending; see the [coordinated record](../engineering/outlets-and-facade-statues.md) and questions Q42–Q46. These states are comparison inputs, not an approved operating policy.
 
 ## Exhaust ventilation by zone · 18 October 2026
 
@@ -177,7 +185,7 @@ V1 keeps its ID. V2 and V3 are appended to the circuit list, so the band heights
 
 | Built-in mode | V1 | V2 | V3 |
 | --- | --- | --- | --- |
-| Full service · evening / Weekday Mass / Prayer & adoration | Low (1) | Low (1) | Low (1) |
+| Full service · evening / Evening Mass · balanced / Weekday Mass / Prayer & adoration | Low (1) | Low (1) | Low (1) |
 | Christmas & festivals / Festival · courtyard overflow / Cleaning | Normal (2) | Normal (2) | Normal (2) |
 | Night security / All off | OFF | OFF | OFF |
 

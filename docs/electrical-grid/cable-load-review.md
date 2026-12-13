@@ -1,5 +1,7 @@
 # Route load and cable comparison review
 
+> **Historical comparison.** This report predates the H-side DB-2 feeder and event board. For the 13 December model see the [route revision](routing.md) and [updated comparison screens](safety-efficiency-review.md). Older sizing tables remain unsuitable for selecting hardware.
+
 Status: **DERIVED / CONCEPT / ENGINEERING HOLD**. On 9 October 2026 the engineer confirmed that the parish has no available supply or installation data and requested all open layout/design questions in the report. The [editable question register](../engineering/questions-for-parish-and-designers.json) and [existing issues](../engineering/issues.md) remain open. This review uses the held wing layout on `eng/10-wing-review`; it does not complete E2, E4 or E5.
 
 ## Deliverables and refresh

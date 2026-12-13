@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-21T11:36:00.285Z",
-  "layoutHash": "1550e9e89018fafebaf730611c5b3e65b1be2bdbfc7e70e336f4a1ce7b5fe90c",
-  "systemsHash": "9fa38718d33a71797872ea7a498d749e95df3032bc033cc63f6c8d0b0da323aa",
+  "generatedAt": "2026-12-13T07:54:57.729Z",
+  "layoutHash": "4a8e254d7a4fcecbe44735911dadc2fff4f10a5cf649d60c37b3b6fae38f5226",
+  "systemsHash": "7709c512247450569f9f46ca138e30dc13c8b63f6ca58ac54fcad150268269af",
   "categories": [
     {
       "id": "lighting",
       "file": "lighting/register.xlsx",
-      "sha256": "314cf9ad210763bac3eb8843d5bca9c2f05b12168581c63618f2c97c0a66a310",
+      "sha256": "155724d95b1a52742bdc997ba2bf30937f8ca63506b1b665aefb0b8fdbf4f287",
       "equipment": 329,
       "routes": 417,
       "vertices": 3038
@@ -15,7 +15,7 @@
     {
       "id": "sound",
       "file": "sound/register.xlsx",
-      "sha256": "889b258148d2177600cc9c7155b342aac775296cb08da357c6a41adb12690883",
+      "sha256": "8d634d4f94e8920d059220b56dd751351bb54c88fa8b167d462911ee818bf985",
       "equipment": 46,
       "routes": 56,
       "vertices": 336
@@ -23,7 +23,7 @@
     {
       "id": "air-system",
       "file": "air-system/register.xlsx",
-      "sha256": "5edc439e76ceff88bab58f393187492a21538e6802671f78addeac86c972cf98",
+      "sha256": "486f693738fb64d308f5866273aab70a7ebbba08f7083ddd15cd3b1573ab56e1",
       "equipment": 49,
       "routes": 71,
       "vertices": 458
@@ -31,7 +31,7 @@
     {
       "id": "exit-signs",
       "file": "exit-signs/register.xlsx",
-      "sha256": "b3d8a00b1be18741b4188b458821693ea382c774d48fa1a3ade6faaa6d6bded8",
+      "sha256": "8aff2f116d6dad41b061742639ffc115895fb72463229f739cfd8a496042af51",
       "equipment": 5,
       "routes": 14,
       "vertices": 121
@@ -39,7 +39,7 @@
     {
       "id": "decoration",
       "file": "decoration/register.xlsx",
-      "sha256": "24d4822e886c977c5cfbd9be77be5499ea9a4f61547f992643b2949170c68f9d",
+      "sha256": "ebe91658073c70c9581798282855f489693a98a6b01fa7755180af630603b6a4",
       "equipment": 37,
       "routes": 0,
       "vertices": 0
@@ -47,7 +47,7 @@
     {
       "id": "distribution-controls",
       "file": "distribution-controls/register.xlsx",
-      "sha256": "2870c3626f42c10010096177f8638d96650e15523b3bb46bb707f7387ac1047b",
+      "sha256": "61a427ae1833888d408a4b184d8b38cc8ba5976fee11788b5d7099a6005d356d",
       "equipment": 12,
       "routes": 19,
       "vertices": 123
@@ -63,10 +63,10 @@
     "retiredRoutes": 142,
     "routes": 435,
     "vertices": 3149,
-    "routeMetres": 5687.496468800793,
+    "routeMetres": 5679.376468800793,
     "homeRunMetres": 2362.559836740047,
     "bundleMetres": 566.0770424894334,
-    "segmentMetres": 4921.574280773762,
+    "segmentMetres": 4913.454280773763,
     "watts": 5740.348834945366,
     "kWhService": 8.610523252418051,
     "kWhMonth": 344.420930096722,

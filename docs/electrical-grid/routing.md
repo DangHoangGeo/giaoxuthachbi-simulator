@@ -22,15 +22,22 @@ The independent electrical models replace the static service-room equipment at i
 | LC-1 | 48.895 / 1.850 / −0.550 | 200 / 900 / 800 mm | Existing lighting and scene-control enclosure |
 | FC-1 | 48.895 / 1.950 / 0.400 | 200 / 700 / 600 mm | Existing fan speed-control enclosure |
 | AV-1 | 49.275 / 0.950 / 1.400 | 800 / 1600 / 620 mm | Existing amplifier, mixer and microphone rack |
-| DB-2 | 2.730 / 1.500 / −3.300 | 160 / 620 / 460 mm | Entrance, towers, front stage and festival circuits |
+| DB-2 | 0.240 / 1.500 / +9.250 | 160 / 620 / 460 mm | H tower, entrance, front stage and supply to EB-1 |
+| EB-1 | 0.240 / 1.500 / +10.750 | 160 / 620 / 460 mm | H tower, L7 and manual P3/P4 |
 
 These envelopes reproduce the planning geometry, not approved products. The enclosure switch faces are schematic, not the actual internal breaker or rack-module layout.
 
 The two existing 600 × 600 × 30 mm service-room ceiling panels are now selectable simulator fixtures on L3. Their 3000 lm / 30 W / 4000 K category values are provisional. Existing saved layouts receive these panels once through an additive migration; other saved fixture edits are preserved. After migration, a deliberate removal stays removed.
 
+## H-side feeder revision · 13 December 2026
+
+Revision `2026-12-13-h-feeder-1` supersedes older DB-2 positions and lengths below. [Source vertices](electrical-systems.json) follow [makeRoutes and trunkPath](../../Thach_Bi_Viewer/simulator/electrical.js). From DB-1 the existing B service riser reaches X 53.016, Y 6.26, Z −3.30 m. Follow the rear wall to Z +7.36, the H wall and covered 9–10 wing roof, then rise at X 2.35 to Y 7.65. The entrance cross-run now spans 1.89 m to Z +9.25. Keep the drop and final return to DB-2. EB-1 retains its 2.70 m link.
+
+Summing Euclidean distances between consecutive model vertices gives **86.843 m** for `feeder:DB2`. The entrance traverse shrinks by 14.72 m and the rear traverse grows by 6.60 m compared with 94.963 m in b1f9ea5. The other 434 polylines and connected IDs are unchanged. This is a routing concept. The H roof support, rear-wall crossings, segregation, shared containment, access, environmental protection and electrical sizing need coordinated review. See the [comparison and holds](board-lighting-review.md).
+
 ## Routing basis
 
-Power circuits use a shared trunk with individually selectable component drops. Lighting originates at LC-1, fans at FC-1, and entrance circuits at DB-2. Local feeders join each control enclosure to DB-1. The DB-2 feeder is a single continuous path through the church perimeter. Service-room lights have local ceiling routes.
+Power circuits use a shared trunk with individually selectable component drops. Interior lighting originates at LC-1, E1 directly at DB-1, most fans at FC-1, and entrance circuits at DB-2 or EB-1. Local feeders join each control enclosure to DB-1. The DB-2 feeder is a single continuous path through the church perimeter. Service-room lights have local ceiling routes.
 
 Main side-wall bands follow the modeled ±7.360 m wall centres above the door and window openings. Drops shift to solid piers beside openings. The open 9–10 wing interrupts those walls: feeds rise in the end piers and follow the wing roof in proposed removable soffit containment. They no longer cross the open wing at wall-band height. Exterior arcade and wing fittings receive roof-level feeds and local wall descents. Entrance routes cross above the main door. Tower runs follow solid corner piers and change position at the stage ledges, avoiding louver openings. Dome washes approach behind the top cornice finish with a short local rise, not a horizontal span in front of the dome. The cornice service space remains unresolved.
 
@@ -163,7 +170,7 @@ Comparison screens with the review's method and case S1 (230 V, PF 0.9, `ΔU ≤
 | Option | Model basis | Effect | Cost and holds |
 | --- | --- | --- | --- |
 | P1/P2 socket radials in a floor duct along the inside of each side wall, instead of up to the +6.1 m band and over the wing-bay roof at +9.3 m | DB-1 down to 0.12 m below the floor, east of the microphone risers (X 49.75), across to Z ±7.0, west to each outlet, rise in the wall or the axis-10 pier line. About 36 m (B) and 40 m (H) to the mid-nave outlets, against 54.1 and 60.7 m | Drop at 2.5 mm² with 16 A at the far outlet: about 4.8 % and 5.3 % (now 7.2 % and 8.1 %); still above the 4 % screen, so 4 mm² would still be needed. Loop allowance for a C16 at 2.5 mm²: about 0.6 Ω (now 0.21 Ω). Takes two 16 A circuits out of the bunched wall band and off the timber-lined wing-bay roof | Floor build-up, duct, wet cleaning, passage under the service-room and sanctuary walls: the same holds that led to the wall route on 9 October ([record](../engineering/outlets-and-facade-statues.md)). Q44 |
-| DB-1 → DB-2 feeder in a floor duct along the nave instead of the side-B wall band, the wing-bay raceway and the entrance riser | About 50–56 m against 80.7 m (plan distance 46.2 m plus rises and the turn to DB-2) | All feeder drops fall by about a third: three phases with events at 25 mm², 1.5 % → about 1.0 %. Takes the heaviest cable out of the shared wall band and off the timber-lined raceway | Same floor holds, a draw pit at each end, and separation from the microphone home runs at the sanctuary. Q42 |
+| Historical comparison before the H-tower move. DB-1 → DB-2 feeder in a floor duct along the nave instead of the former side-B wall band, the wing-bay raceway and the entrance riser | About 50–56 m against 80.7 m (plan distance 46.2 m plus rises and the turn to DB-2) | All feeder drops fall by about a third: three phases with events at 25 mm², 1.5 % → about 1.0 %. Takes the heaviest cable out of the shared wall band and off the timber-lined raceway | Same floor holds, a draw pit at each end, and separation from the microphone home runs at the sanctuary. Q42 |
 
 The third option first calculated here, splitting V1, was adopted on 18 October 2026: see the next section.
 

@@ -117,7 +117,7 @@
     occupancy: 0.6, openings: 1, roofFinish: 'mixed', entranceFinish: 'slats', tempC: 28, rh: 75, ambientDbA: 40,
     lensDeg: 75, eyeHeight: 1.6, walkSpeed: 1.4, showTruss: false, frameStyle: 'drawn', timberTone: 'reference',
     overlay: 'none', snap: true, edit: true, talker: false, micDistance: 0.4, talkerDbA: 62,
-    serviceHours: 1.5, servicesPerMonth: 40, tariff: 2200, mixerDb: 0, seatingPlane: 0.8, servicePanelsUpgraded: false, lightingRevision: '', facadeRevision: '', entranceRevision: '', sanctuaryRevision: '', stableLightingRevision: '', wingReviewRevision: '', wingSoundRevision: '', wingArtRevision: '', naveFanRevision: '', outletRevision: '', facadeStatueRevision: '', exhaustSplitRevision: '', hiddenFittingsRevision: '', finishChandelierRevision: '', fanBeamRevision: '', daisLevelRevision: '', facadeCadRevision: '', parishMeetingRevision: '', towerPierRevision: '', naveWingLightingRevision: '', entranceFitRevision: '', sideVaultLightsRevision: '', wingRoofLightingRevision: '', columnWashRevision: '', centreReadingRevision: '', entranceInteriorRevision: '', rearSideLightsRevision: '', festivalTerraceRevision: '', festivalStringsRevision: '', goldCoveRevision: '', sanctuaryPalmsRevision: '', wingGableLightsRevision: '', beamSectionRevision: '', eveningExposureRevision: '', facadeGraceRevision: ''
+    serviceHours: 1.5, servicesPerMonth: 40, tariff: 2200, mixerDb: 0, seatingPlane: 0.8, servicePanelsUpgraded: false, lightingRevision: '', facadeRevision: '', entranceRevision: '', sanctuaryRevision: '', stableLightingRevision: '', wingReviewRevision: '', wingSoundRevision: '', wingArtRevision: '', naveFanRevision: '', outletRevision: '', facadeStatueRevision: '', exhaustSplitRevision: '', hiddenFittingsRevision: '', finishChandelierRevision: '', fanBeamRevision: '', daisLevelRevision: '', facadeCadRevision: '', parishMeetingRevision: '', towerPierRevision: '', naveWingLightingRevision: '', entranceFitRevision: '', sideVaultLightsRevision: '', wingRoofLightingRevision: '', columnWashRevision: '', centreReadingRevision: '', entranceInteriorRevision: '', rearSideLightsRevision: '', festivalTerraceRevision: '', festivalStringsRevision: '', goldCoveRevision: '', sanctuaryPalmsRevision: '', wingGableLightsRevision: '', beamSectionRevision: '', readingAimRevision: '', eveningExposureRevision: '', facadeGraceRevision: ''
   });
   const state = { items: [], settings: defaults(), selectedId: null, history: [], future: [], scene: null, customScenes: [] };
   const estimateLimits = {
@@ -1604,9 +1604,42 @@
     if (numericId) nextId = Math.max(nextId, Number(numericId[1]) + 1);
     return it;
   }
+  const downstream = it => CIRCUITS[it.circuit]?.board === 'DB2';
+  const isolated = it => downstream(it) && state.settings.db2Feed === false;
+  const maintained = it => it.circuit === 'E1' || it.type === 'exitSign';
+  const resumable = it => downstream(it) && !it.hidden && CAT.byId[it.type]?.light && CIRCUITS[it.circuit].cat === 'light';
+  SIM.switchBlocked = it => isolated(it) || maintained(it);
+  // Keep scene requests separate from actual simulated outputs. Never queue
+  // socket or motor restarts. Direct edits cannot bypass an open feeder.
+  function enforceSupply(it, request = false) {
+    if (maintained(it)) { it.on = true; it.dim = 1; }
+    if (!isolated(it)) return;
+    if (request && resumable(it) && !rehearsalBase) {
+      (state.settings.db2Memory ||= Object.create(null))[it.id] = !!it.on;
+    }
+    it.on = false;
+  }
+  SIM.setFeeder = function (on) {
+    if (rehearsalBase || typeof on !== 'boolean' || on === (state.settings.db2Feed !== false)) return;
+    batch(() => {
+      const st = state.settings;
+      st.db2Feed = on;
+      if (!on) st.db2Memory = Object.create(null);
+      for (const it of state.items.filter(downstream)) {
+        if (on) it.on = !!resumable(it) && st.db2Memory?.[it.id] === true;
+        else enforceSupply(it, true);
+        fixtures.get(it.id)?.update();
+      }
+      if (on) delete st.db2Memory;
+      markDirty();
+      emit('items', {});
+      commit(on ? 'DB-2 feeder on' : 'DB-2 feeder off');
+    });
+  };
   function addItem(raw, { record = true, select: doSelect = false } = {}) {
     const it = normalizeItem(raw);
     if (!it) return null;
+    enforceSupply(it);
     state.items.push(it);
     instantiate(it);
     if (record) commit('Add ' + it.name);
@@ -1626,8 +1659,14 @@
     const before = JSON.stringify({ params: it.params, mount: it.mount });
     const normalized = normalizeItem({ ...it, ...patch });
     if (!normalized) return null;
-    if (visitScene(state.scene) && exteriorVisitLevel(it) !== undefined && ('on' in patch || 'dim' in patch)) {
-      state.scene = null; // Explicit exterior switches take precedence over the visit presets.
+    if (isolated(normalized)) {
+      normalized.dim = it.dim;
+      if (it.speed !== undefined) normalized.speed = it.speed;
+    }
+    enforceSupply(normalized);
+    const manual = ['on', 'dim', 'speed', 'level'].some(k => k in patch && it[k] !== normalized[k]);
+    if (ready && state.scene && manual && (!visitScene(state.scene) || exteriorVisitLevel(it) !== undefined)) {
+      state.scene = null;
       emit('scene', null);
     }
     Object.assign(it, normalized);
@@ -1737,7 +1776,9 @@
   }
 
   /* ----------------------------------------------------- history & storage */
-  function snapshot() { return JSON.stringify(state.items); }
+  function snapshot(from = state) {
+    return JSON.stringify({ items: from.items, scene: from.scene, feed: from.settings.db2Feed, memory: from.settings.db2Memory });
+  }
   let lastSnapshot = '[]';
   function commit(label) {
     if (rehearsalBase) return;
@@ -1756,7 +1797,19 @@
       fixtures.clear();
       for (const [id] of colliderById) syncCollider({ id, hidden: true });
       state.items = [];
-      for (const raw of JSON.parse(items)) { const it = normalizeItem(raw); if (it) { state.items.push(it); instantiate(it); } }
+      const data = JSON.parse(items);
+      if (!Array.isArray(data)) {
+        state.scene = data.scene;
+        for (const [key, value] of [['db2Feed', data.feed], ['db2Memory', data.memory]]) {
+          if (value === undefined) delete state.settings[key];
+          else state.settings[key] = value;
+        }
+      }
+      for (const raw of Array.isArray(data) ? data : data.items) {
+        const it = normalizeItem(raw);
+        if (it) { enforceSupply(it); state.items.push(it); instantiate(it); }
+      }
+      if (!Array.isArray(data)) emit('scene', state.scene);
       lastSnapshot = snapshot();
       if (state.selectedId && !SIM.item(state.selectedId)) select(null);
       markDirty();
@@ -1796,6 +1849,14 @@
     const valid = obj.items.map(normalizeItem).filter(Boolean);
     if (!valid.length && obj.items.length) throw new Error('No recognisable fixtures in this file.');
     if (obj.settings) for (const k of Object.keys(defaults())) if (obj.settings[k] !== undefined) state.settings[k] = settingValue(k, obj.settings[k]);
+    // Import can open the feeder but cannot close an existing isolation.
+    if (state.settings.db2Feed === false || obj.settings?.db2Feed === false) {
+      state.settings.db2Feed = false;
+      const saved = obj.settings?.db2Feed === false ? obj.settings.db2Memory : null;
+      const memory = Object.create(null);
+      for (const it of valid.filter(resumable)) memory[it.id] = saved ? saved[it.id] === true : it.on;
+      state.settings.db2Memory = memory;
+    }
     if (record) state.scene = obj.scene || null;
     if (Array.isArray(obj.customScenes)) state.customScenes = obj.customScenes.filter(s => s && s.name && s.items).slice(0, 20);
     const prev = lastSnapshot;
@@ -1873,7 +1934,7 @@
     localStorage.setItem(backupKey, JSON.stringify(previous));
     try {
       // Capture the actual preceding equipment, including unrecorded slider/batch edits.
-      lastSnapshot = JSON.stringify(previous.items);
+      lastSnapshot = snapshot(previous);
       importLayout({ ...previous, items });
       state.history[state.history.length - 1].label = 'Use reviewed wing ' + side + ' lights and fans';
       state.settings.wingReviewRevision = window.CHURCH_SIM_DESIGN.wingReviewRevision;
@@ -1921,7 +1982,7 @@
     let suffix = Date.now(), backupKey; do { backupKey = STORAGE_KEY + '.before-nave-fans-adoption.' + suffix++; } while (localStorage.getItem(backupKey));
     localStorage.setItem(backupKey, JSON.stringify(previous));
     try {
-      lastSnapshot = JSON.stringify(previous.items);
+      lastSnapshot = snapshot(previous);
       importLayout({ ...previous, items });
       state.history[state.history.length - 1].label = 'Use eight wall fans on nave side ' + side;
       state.settings.naveFanRevision = D.naveFanRevision;
@@ -1959,7 +2020,7 @@
     let suffix = Date.now(), backupKey; do { backupKey = STORAGE_KEY + '.before-wing-art-adoption.' + suffix++; } while (localStorage.getItem(backupKey));
     localStorage.setItem(backupKey, JSON.stringify(previous));
     try {
-      lastSnapshot = JSON.stringify(previous.items);
+      lastSnapshot = snapshot(previous);
       importLayout({ ...previous, items });
       state.history[state.history.length - 1].label = 'Use reviewed wing ' + side + ' saints';
       state.settings.wingArtRevision = D.wingArtRevision;
@@ -2008,7 +2069,7 @@
     localStorage.setItem(backupKey, JSON.stringify(previous));
     try {
       // Capture the actual preceding equipment, including unrecorded slider/batch edits.
-      lastSnapshot = JSON.stringify(previous.items);
+      lastSnapshot = snapshot(previous);
       importLayout({ ...previous, items });
       state.history[state.history.length - 1].label = 'Use reviewed wing ' + side + ' speaker';
       state.settings.wingSoundRevision = D.wingSoundRevision;
@@ -2039,7 +2100,7 @@
   /* ------------------------------------------------------ power & energy */
   function itemWatts(it, rated = false) {
     const t = CAT.byId[it.type];
-    if (!t || it.hidden || (!rated && !it.on)) return 0;
+    if (!t || it.hidden || (!rated && (!it.on || isolated(it)))) return 0;
     const dim = P.clamp(Number.isFinite(it.dim) ? it.dim : 1, 0, 1);
     // A socket has no load of its own. Operating: the test load entered for it.
     // Rated: this point's share of its circuit rating (a planning allowance).
@@ -2085,16 +2146,17 @@
       if (outlet) { c.outlet = true; c.mcb = outlet.ratingA; c.rcdmA = outlet.rcdmA; c.overloaded = c.amps > outlet.ratingA; }
     }
     const outletRated = Object.values(byCircuit).filter(c => c.outlet).reduce((t, c) => t + c.rated, 0);
-    // Cable: each circuit runs from its board to its fittings (plan distance
-    // along the walls + 6 m up and down). DB-2 needs one feeder from DB-1.
-    const run = (b, c) => { const l = state.items.filter(i => i.circuit === c && !i.hidden); if (!l.length) return 0;
-      return l.reduce((t, i) => t + Math.abs(i.pos[0] - b[0]) + Math.abs(i.pos[2] - b[2]), 0) / l.length + 6; };
-    let saved = 0;
-    for (const c of Object.values(byCircuit)) if (CIRCUITS[c.circuit]?.board === 'DB2') { c.runDB2 = run(BOARDS.DB2.pos, c.circuit); c.runDB1 = run(BOARDS.DB1.pos, c.circuit); saved += c.runDB1 - c.runDB2; }
-    const feeder = Math.abs(BOARDS.DB1.pos[0] - BOARDS.DB2.pos[0]) + Math.abs(BOARDS.DB1.pos[2] - BOARDS.DB2.pos[2]) + 3;
+    // Use the same 3D polylines as the plan and registers. Subtotals nest:
+    // EB-1 is included in DB-2, which is already included in total.
+    const routes = SIM.electrical?.routes || [];
+    const lengthOf = id => routes.find(r => r.id === 'feeder:' + id)?.length ?? null;
+    const cable = { feeder: lengthOf('DB2'), event: lengthOf('EB1') };
+    const db2 = Object.values(byCircuit).filter(downstream).reduce((w, c) => w + c.watts, 0);
+    const event = Object.values(byCircuit).filter(c => ['P3','P4','L7'].includes(c.circuit)).reduce((w, c) => w + c.watts, 0);
+    const boards = { local: total - db2, db2, event };
     const s = state.settings;
     const kWhService = total * s.serviceHours / 1000;
-    return { byCircuit: Object.values(byCircuit).sort((a, b) => a.circuit.localeCompare(b.circuit)), total, rated, amps: total / (230 * PF), ratedAmps: rated / (230 * PF), cable: { feeder, saved }, outletRated, outletRatedAmps: outletRated / (230 * PF), kWhService, kWhMonth: kWhService * s.servicesPerMonth, costMonth: kWhService * s.servicesPerMonth * s.tariff };
+    return { byCircuit: Object.values(byCircuit).sort((a, b) => a.circuit.localeCompare(b.circuit)), total, rated, amps: total / (230 * PF), ratedAmps: rated / (230 * PF), cable, boards, outletRated, outletRatedAmps: outletRated / (230 * PF), kWhService, kWhMonth: kWhService * s.servicesPerMonth, costMonth: kWhService * s.servicesPerMonth * s.tariff };
   }
 
   /* ---------------------------------------------------------------- scenes */
@@ -2121,11 +2183,15 @@
     'Night security': { L10: 0, L9: 1, L8: 0, L7: 0, L1: 0, L2: 0, L3: 0, L4: 0.3, LA: 0, LD: 0, L5: 1, L6: 0, E1: 1, X1: 0, F1: 0, F2: 0, F3: 0, A1: 0, A2: 0, A3: 0, A4: 0, MIC: 0, F4: 0, V1: 0, V2: 0, V3: 0, A5: 0, DECOR: 1, F5: 0, LS: 0, LW: 0 },
     'All off': { L10: 0, L9: 0, L8: 0, L7: 0, L1: 0, L2: 0, L3: 0, L4: 0, LA: 0, LD: 0, L5: 0, L6: 0, E1: 1, X1: 0, F1: 0, F2: 0, F3: 0, A1: 0, A2: 0, A3: 0, A4: 0, MIC: 0, F4: 0, V1: 0, V2: 0, V3: 0, A5: 0, DECOR: 1, F5: 0, LS: 0, LW: 0 }
   };
+  const BALANCED = 'Evening Mass · balanced';
+  SCENES[BALANCED] = { ...SCENES['Full service · evening'], L6: .5, L8: .75, L10: .75, LW: .75 };
+  // Proposed independent trim within L2. Do not apply to replacements or other circuits.
+  SIM.rearTrim = it => it.circuit === 'L2' && it.type === 'readingProjector' && ['L59', 'L60', 'L61', 'L62'].includes(it.id);
   SCENES[EVENING_VISIT] = { ...SCENES['Full service · evening'], ...eveningExterior };
   SCENES[DAY_VISIT] = { ...SCENES[EVENING_VISIT], ...Object.fromEntries(Object.keys(eveningExterior).map(c => [c, 0])) };
   SIM.SCENES = SCENES;
   // Reading light each scene is meant to give on the books (lux, maintained).
-  const SCENE_LUX = { [DAY_VISIT]: 200, [EVENING_VISIT]: 200, 'Full service · evening': 200, 'Weekday Mass': 150, 'Prayer & adoration': 50, 'Christmas & festivals': 200, 'Festival · courtyard overflow': 200, 'Cleaning': 100 };
+  const SCENE_LUX = { [BALANCED]: 200, [DAY_VISIT]: 200, [EVENING_VISIT]: 200, 'Full service · evening': 200, 'Weekday Mass': 150, 'Prayer & adoration': 50, 'Christmas & festivals': 200, 'Festival · courtyard overflow': 200, 'Cleaning': 100 };
   SIM.sceneLuxTarget = () => state.scene in SCENE_LUX ? SCENE_LUX[state.scene] : state.scene && !SCENES[state.scene] ? 150 : state.scene ? null : 200;
   // One item set from a scene value: lights 0–1 (dim), fans 1/2/3 (low/normal/high), anything else on or off.
   function sceneValue(it, v) {
@@ -2139,8 +2205,12 @@
     const custom = state.customScenes.find(s => s.name === name);
     if (custom) {
       for (const it of state.items) {
+        if (CAT.byId[it.type].outlet) continue;
         const s = custom.items[it.id];
-        if (s) { it.on = s.on; if (s.dim !== undefined) it.dim = s.dim; if (s.speed !== undefined) it.speed = s.speed; if (s.level !== undefined) it.level = s.level; }
+        if (!s) continue;
+        const value = normalizeItem({ ...it, on: s.on, dim: s.dim ?? it.dim, speed: s.speed ?? it.speed, level: s.level ?? it.level });
+        for (const k of ['on', 'dim', 'speed', 'level']) if (k in value) it[k] = value[k];
+        enforceSupply(it, true);
         fixtures.get(it.id)?.update();
       }
     } else {
@@ -2150,9 +2220,9 @@
         const exterior = visitScene(name) ? exteriorVisitLevel(it) : undefined;
         let v = exterior === undefined ? sc[it.circuit] : name === DAY_VISIT ? 0 : exterior;
         if (v === undefined) continue;
-        // A sub-board without power (feeder off on DB-1) cannot switch anything on.
-        if (CIRCUITS[it.circuit]?.board === 'DB2' && state.settings.db2Feed === false) v = 0;
+        if (name === BALANCED && SIM.rearTrim(it)) v = .4;
         sceneValue(it, v);
+        enforceSupply(it, true);
         if (name === DAY_VISIT && exterior > 0) it.dim = exterior;
         fixtures.get(it.id)?.update();
       }
@@ -2166,7 +2236,11 @@
   }
   SIM.saveScene = function (name) {
     const items = {};
-    for (const it of state.items) items[it.id] = { on: it.on, dim: it.dim, speed: it.speed, level: it.level };
+    for (const it of state.items) {
+      if (CAT.byId[it.type].outlet || maintained(it)) continue;
+      const on = isolated(it) && resumable(it) ? state.settings.db2Memory?.[it.id] === true : it.on;
+      items[it.id] = { on, dim: it.dim, speed: it.speed, level: it.level };
+    }
     state.customScenes = state.customScenes.filter(s => s.name !== name);
     state.customScenes.push({ name: String(name).slice(0, 40), items });
     state.scene = name;
@@ -2258,6 +2332,8 @@
 
   /* ---------------------------------------------------- settings & camera */
   function setSetting(key, value) {
+    if (key === 'db2Feed') return SIM.setFeeder(value);
+    if (key === 'db2Memory') return;
     if (!(key in state.settings)) return;
     value = settingValue(key, value);
     state.settings[key] = value;
@@ -2328,8 +2404,8 @@
       for (const it of state.items) {
         const level = exteriorVisitLevel(it);
         if (level === undefined) continue;
-        const unpowered = CIRCUITS[it.circuit].board === 'DB2' && state.settings.db2Feed === false;
-        sceneValue(it, unpowered || next === DAY_VISIT ? 0 : level);
+        sceneValue(it, next === DAY_VISIT ? 0 : level);
+        enforceSupply(it, true);
       }
       state.scene = next;
       lastSnapshot = snapshot();
@@ -2764,6 +2840,7 @@
       ['sanctuaryPalmsRevision', D.sanctuaryPalmsRevision, '.before-sanctuary-palms', D.upgradeSanctuaryPalms],
       ['wingGableLightsRevision', D.wingGableLightsRevision, '.before-wing-gable-lights', D.upgradeWingGableLights],
       ['beamSectionRevision', D.beamSectionRevision, '.before-stronger-beams', D.upgradeBeamSections],
+      ['readingAimRevision', D.readingAimRevision, '.before-reading-aim', D.upgradeReadingAim],
       ['facadeGraceRevision', D.facadeGraceRevision, '.before-our-lady-of-grace', (items, design) => D.upgradeFacadeGrace(items, design, state.settings.facadeGraceRevision)]
     ]) {
       if (!loaded) { state.settings[field] = revision; continue; }

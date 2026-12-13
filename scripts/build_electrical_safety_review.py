@@ -24,7 +24,7 @@ from electrical_review import B2, BREAKERS, RHO, REACTANCE, current, vd_bound  #
 REPORT = ROOT / 'docs/electrical-grid/safety-efficiency-review.md'
 EVIDENCE = ROOT / 'review/electrical-safety-2026-10-09'
 INPUTS = ROOT / 'docs/electrical-grid/cable-design-inputs.json'
-ISSUE_DATE = '9 October 2026'
+ISSUE_DATE = '13 December 2026'
 
 # Explicit screen assumptions. None is a confirmed project value.
 RESERVE = 1.25             # planning reserve on fixed catalogue load, as in cable-design-inputs.json

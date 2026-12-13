@@ -36,11 +36,14 @@
   // a tie head aimed toward a bay with a side-aisle fan tilts 5° along the nave (8° otherwise).
   const TIE_Z = { fwd: 0.9, twin: 2.48 }, TIE_AIM_Z = { fwd: 1.0, twin: 2.4 }, TIE_BEAM = { fwd: 36, twin: 28 };
   const facesBeamFan = (k, dir) => dir > 0 ? +k <= 8 : +k >= 4;
-  function readingPlacement(A, k, s, block, dir, B = BEAMS) {
+  function readingPlacement(A, k, s, block, dir, B = BEAMS, balanced = B === BEAMS) {
     const tie = block === 'central', soffit = tie ? B.tieSoffit : B.sideSoffit, faceX = A[k] + (tie ? B.tieHalf : B.sideHalf);
     const which = dir > 0 ? 'fwd' : 'twin', z = tie ? s * TIE_Z[which] : s * (dir > 0 ? 6.09 : 4.84), fan = tie && facesBeamFan(k, dir);
     const along = Math.tan((fan ? 5 : 8) * Math.PI / 180) * (soffit - 0.8);
-    const target = [A[k] + dir * along, 0.8, s * (tie ? TIE_AIM_Z[which] : 5.6)];
+    // Book plane, both seating layouts. Keep the longitudinal aim and the old
+    // transverse targets available for identifying unedited saved layouts.
+    const aimZ = tie ? (balanced && dir > 0 ? 1.6 : TIE_AIM_Z[which]) : (balanced && dir < 0 ? 5.2 : 5.6);
+    const target = [A[k] + dir * along, 0.8, s * aimZ];
     return { name: `Reading light · axis ${k} · ${side(s)} ${block}${dir > 0 ? '' : ' · twin'}`, circuit: tie ? 'L1' : 'L2', beam: tie ? TIE_BEAM[which] : 36,
       lumens: tie ? (which === 'fwd' ? 2800 : 1500) : 2300, pos: [faceX, soffit + 0.18, z], anchorY: soffit, ...aim([faceX + 0.085, soffit, z], target) };
   }
@@ -57,6 +60,21 @@
       const old = readingPlacement(A, m[1], m[2] === 'B' ? -1 : 1, m[3], m[4] ? -1 : 1, BEAMS_BEFORE);
       const same = it.pos.every((v, i) => Math.abs(v - old.pos[i]) < 0.005) && Math.abs((it.yaw ?? 0) - old.yaw) < 0.05 && Math.abs((it.tilt ?? 0) - old.tilt) < 0.05;
       return same ? { ...it, pos: [...raw.pos], yaw: raw.yaw, tilt: raw.tilt, anchorY: raw.anchorY } : it;
+    });
+  }
+  const readingAimRevision = '2026-12-13-reading-aim-1';
+  function upgradeReadingAim(items, design, geo) {
+    const next = new Map(design.map(it => [it.id, it]));
+    return items.map(it => {
+      const m = /^Reading light · axis (\d+) · ([BH]) (central|outer)( · twin)?$/.exec(it.name || '');
+      const raw = next.get(it.id);
+      if (!m || !geo?.axes || !raw || it.hidden || it.type !== 'readingProjector' ||
+          ['type', 'name', 'circuit', 'mount', 'mountYaw', 'anchorY', 'beam', 'lumens', 'cct'].some(k => it[k] !== raw[k]) ||
+          it.params?.finish !== raw.params?.finish) return it;
+      const old = readingPlacement(geo.axes, m[1], m[2] === 'B' ? -1 : 1, m[3], m[4] ? -1 : 1, BEAMS, false);
+      const same = (a, b) => Math.abs(a - b) < 1e-7;
+      if (!it.pos.every((v, i) => same(v, old.pos[i])) || !same(it.yaw, old.yaw) || !same(it.tilt, old.tilt)) return it;
+      return { ...it, yaw: raw.yaw, tilt: raw.tilt };
     });
   }
   // Shrine lights under the gilded side vaults (1 Nov 2026, owner): X, |Z|, the rib underside (anchorY)
@@ -1621,5 +1639,5 @@
     return items.filter(it => !retired.has(it.id)).map(it => replacements.get(it.id) || it);
   }
 
-  window.CHURCH_SIM_DESIGN = { beamSectionRevision, upgradeBeamSections, BEAMS, BEAMS_BEFORE, readingPlacement, wingGableLightsRevision, upgradeWingGableLights, WING_GABLE_UPLIGHT, sanctuaryPalmsRevision, upgradeSanctuaryPalms, goldCoveRevision, goldCoveNames, goldCoveBefore, upgradeGoldCove, festivalStringsRevision, upgradeFestivalStrings, festivalTerraceRevision, upgradeFestivalTerrace, rearSideLightsRevision, upgradeRearSideLights, entranceInteriorRevision, upgradeEntranceInterior, centreReadingRevision, upgradeCentreReading, columnWashRevision, columnWashIds, upgradeColumnWash, wingRoofLightingRevision, wingRoofLightingBefore, upgradeWingRoofLighting, entranceFitRevision, entranceFitBefore, upgradeEntranceFit, sideVaultLightsRevision, sideVaultLightsBefore, upgradeSideVaultLights, naveWingLightingRevision, naveCentreBefore, wingChandelierBefore, naveWingLightIds, upgradeNaveWingLighting, WING_DOWNLIGHT, towerPierRevision, towerPierBefore, upgradeTowerPiers, parishMeetingRevision, parishMeetingBefore, parishMeetingAdded, upgradeParishMeeting, facadeCadRevision, upgradeFacadeCad, facadeGraceRevision, facadeGraceLossy, upgradeFacadeGrace, facadeNicheAssumption, facadeNiches, facadeNichesBefore, daisLevelRevision, upgradeDaisLevel, DAIS_Y, DAIS_BEFORE_Y, fanBeamRevision, upgradeFanBeams, finishChandelierRevision, upgradeFinishChandeliers, NAVE_CHANDELIER_BEFORE_Y, hiddenFittingsRevision, hiddenFittingsBefore, upgradeHiddenFittings, exhaustSplitRevision, upgradeExhaustSplit, facadeStatueRevision, facadeStatueIds, upgradeFacadeStatues, outletRevision, outletIds, upgradeOutlets, naveFanRevision, naveFanLegacyIds, naveFanTargets, upgradeNaveFans, wingArtRevision, wingArtTargets, upgradeWingArt, wingReviewRetiredIds, wingReviewScope, wingSoundRevision, wingSoundRetiredIds, wingSoundTargets, upgradeWingSound, wingReviewRevision, upgradeWingReview, wingReviewTargets, sanctuaryRevision, upgradeSanctuary, recommended, aim, upgradeLighting, lightingRevision, upgradeFacade, facadeRevision, upgradeEntrance, entranceRevision, version: '2026-10-16-tower-board' };
+  window.CHURCH_SIM_DESIGN = { readingAimRevision, upgradeReadingAim, beamSectionRevision, upgradeBeamSections, BEAMS, BEAMS_BEFORE, readingPlacement, wingGableLightsRevision, upgradeWingGableLights, WING_GABLE_UPLIGHT, sanctuaryPalmsRevision, upgradeSanctuaryPalms, goldCoveRevision, goldCoveNames, goldCoveBefore, upgradeGoldCove, festivalStringsRevision, upgradeFestivalStrings, festivalTerraceRevision, upgradeFestivalTerrace, rearSideLightsRevision, upgradeRearSideLights, entranceInteriorRevision, upgradeEntranceInterior, centreReadingRevision, upgradeCentreReading, columnWashRevision, columnWashIds, upgradeColumnWash, wingRoofLightingRevision, wingRoofLightingBefore, upgradeWingRoofLighting, entranceFitRevision, entranceFitBefore, upgradeEntranceFit, sideVaultLightsRevision, sideVaultLightsBefore, upgradeSideVaultLights, naveWingLightingRevision, naveCentreBefore, wingChandelierBefore, naveWingLightIds, upgradeNaveWingLighting, WING_DOWNLIGHT, towerPierRevision, towerPierBefore, upgradeTowerPiers, parishMeetingRevision, parishMeetingBefore, parishMeetingAdded, upgradeParishMeeting, facadeCadRevision, upgradeFacadeCad, facadeGraceRevision, facadeGraceLossy, upgradeFacadeGrace, facadeNicheAssumption, facadeNiches, facadeNichesBefore, daisLevelRevision, upgradeDaisLevel, DAIS_Y, DAIS_BEFORE_Y, fanBeamRevision, upgradeFanBeams, finishChandelierRevision, upgradeFinishChandeliers, NAVE_CHANDELIER_BEFORE_Y, hiddenFittingsRevision, hiddenFittingsBefore, upgradeHiddenFittings, exhaustSplitRevision, upgradeExhaustSplit, facadeStatueRevision, facadeStatueIds, upgradeFacadeStatues, outletRevision, outletIds, upgradeOutlets, naveFanRevision, naveFanLegacyIds, naveFanTargets, upgradeNaveFans, wingArtRevision, wingArtTargets, upgradeWingArt, wingReviewRetiredIds, wingReviewScope, wingSoundRevision, wingSoundRetiredIds, wingSoundTargets, upgradeWingSound, wingReviewRevision, upgradeWingReview, wingReviewTargets, sanctuaryRevision, upgradeSanctuary, recommended, aim, upgradeLighting, lightingRevision, upgradeFacade, facadeRevision, upgradeEntrance, entranceRevision, version: '2026-10-16-tower-board' };
 })();
